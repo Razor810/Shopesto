@@ -16,6 +16,8 @@ Voer deze commando's uit in `C:\Users\stage\venobot\shopesto`, niet in de hoofdm
 
 De routes zijn `/`, `/categorie/[slug]`, `/product/[id]`, `/winkelmand`, `/afrekenen` en `/bevestiging`. De winkelmand en kortingscode `DEAL10` staan alleen in de browser. De bevestiging is een demo: er is geen betaalfunctie, serverbestelling of e-mail.
 
+De productafbeeldingen zijn originele AI-illustraties voor deze demo, geen foto's van specifieke merken of van de aangeboden artikelen. De aangeleverde HTML bevatte alleen `productfoto`-placeholders. De illustratievellen staan lokaal in `public/products`, zodat ze ook zonder externe afbeeldingsdienst laden.
+
 ## Publiceren
 
 Deze map is een zelfstandige Git-repository voor [Razor810/Shopesto](https://github.com/Razor810/Shopesto). Importeer die repository in Vercel als **Next.js** project met de root directory op `/`. Er zijn geen omgevingsvariabelen nodig. Controleer na publicatie de productpagina, winkelmand, korting en demo bevestiging op telefoon en laptop.

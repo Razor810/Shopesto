@@ -47,3 +47,11 @@
 **Aanpak:** Aangemeld via de Vercel device flow, project `shopesto` in Vercel-team Shopesto aangemaakt en de productieversie via Vercel CLI gepubliceerd. De automatische GitHub-koppeling is geprobeerd, maar Vercel krijgt nog geen toegang tot de repository.
 
 **Controle:** De Vercel-build is geslaagd. `https://shopesto.vercel.app` en alle zes webshoproutes geven publiek HTTP 200.
+
+## 2026-10-02 · productafbeeldingen
+
+**Melding:** Op de webshop stonden overal `productfoto`-placeholders.
+
+**Aanpak:** Vier bij elkaar passende illustratievellen gegenereerd voor de 14 demo-producten. Ze zijn lokaal als WebP opgeslagen en via één gedeelde component gekoppeld aan home, categorie, productdetail, winkelmand en afrekenen.
+
+**Controle:** Alle 14 product-ID's hebben een afbeeldingspaneel en er staan geen `productfoto`-placeholders meer in de Next.js-schermen. TypeScript, lint en productiebuild zijn geslaagd.
