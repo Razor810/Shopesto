@@ -1,0 +1,41 @@
+# Promptlogboek
+
+## 2026-10-02
+
+**Vraag:** Zet het Shopesto design en de stageopdracht om naar een Next.js project.
+
+**Aanpak:** De zes HTML schermen en `shopesto-data.js` bekeken. De productdata naar JSON omgezet, App Router routes gebouwd, gedeelde componenten gemaakt en een winkelmand met `localStorage` toegevoegd. De betaalstap uit het ontwerp is vervangen door een demo bevestiging zonder betaalmethode.
+
+**Controle:** `npm run typecheck`, `npm run lint` en de productiebuild met webpack zijn geslaagd. De build toont alle zes routes. Voor de lokale controle is tijdelijk de al aanwezige Next.js installatie uit `frontend` gebruikt; een normale installatie in `shopesto` loopt via `npm ci`.
+
+## 2026-10-02 · installatie herstellen
+
+**Melding:** `npm.cmd ci` gaf fouten bij de gebruiker.
+
+**Aanpak:** Installatie in de projectmap opnieuw uitgevoerd; die slaagde met 358 pakketten. De build bleek afhankelijk van het ophalen van Google Fonts. Geist en Geist Mono zijn nu lokaal opgenomen; Instrument Serif heeft een CSS fallback wanneer Google Fonts niet bereikbaar is.
+
+**Controle:** `npm.cmd run build` slaagt met de eigen `node_modules` installatie en toont alle zes routes.
+
+## 2026-10-02 · mobiel ontwerp
+
+**Vraag:** Maak de webshop responsive voor telefoons.
+
+**Aanpak:** De bestaande breekpunten uitgebreid voor schermen tot 720 en 480 px. De navigatie blijft horizontaal bereikbaar, productkaarten krijgen op smalle telefoons één kolom, en winkelmand, productkeuze, afrekenen en bevestiging stapelen zonder brede zijbalk.
+
+**Controle:** TypeScript, lint en productiebuild zijn geslaagd. De weergave op een echt toestel of in browserapparaatmodus moet nog visueel worden nagelopen.
+
+## 2026-10-02 · mobiele header
+
+**Melding:** De header bleef op telefoon een brede desktoprij.
+
+**Aanpak:** Onder 900 px staat het logo bovenaan naast menu en winkelmand, met het zoekveld op een eigen rij. De categorieën zitten achter een uitklapbaar menu. Onder 480 px verdwijnt het woord "Winkelmand" om de bovenrij compact te houden.
+
+**Controle:** TypeScript, lint en productiebuild zijn geslaagd.
+
+## 2026-10-02 · klantreis controleren
+
+**Vraag:** Ga verder nadat de mobiele weergave is gecontroleerd.
+
+**Aanpak:** Categoriepagina opnieuw laten starten bij wijzigingen in route of URL-filter. Opgeslagen winkelmandaantallen worden begrensd op de beschikbare voorraad.
+
+**Controle:** TypeScript, lint en productiebuild slagen. Alle acht gecontroleerde URL's geven HTTP 200. Rekenvoorbeelden voor standaardverzending onder en boven €25, `DEAL10` en avondbezorging geven de verwachte totalen. Interactieve browsercontrole is in deze omgeving niet beschikbaar.

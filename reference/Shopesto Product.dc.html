@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="shopesto-data.js"></script>
+<style>
+body{margin:0;background:#ffffff;color:#14281f;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#1e5b43;text-decoration:none}
+a:hover{color:#14281f}
+button,input,select{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#ffffff">
+<div style="background:#1e5b43;color:#eaf5ee;font-size:13px;padding:10px 24px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;text-align:center"><span>Gratis verzending vanaf €25</span><span style="opacity:.5">•</span><span>30 dagen bedenktijd</span><span style="opacity:.5">•</span><span>12 maanden garantie, ook op bijna nieuw</span></div>
+<header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e6ece7">
+<div style="max-width:1320px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:32px">
+<a href="Shopesto%20Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#14281f;flex-shrink:0"><span style="width:34px;height:34px;border-radius:11px;background:#1e5b43;display:grid;place-items:center;color:#d9f0e1;font-family:'Instrument Serif',serif;font-size:24px;line-height:1">S</span><span style="font-size:22px;font-weight:600;letter-spacing:-.03em">Shopesto</span></a>
+<div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:#f3f7f4;border:1px solid #e3ebe5;border-radius:999px;padding:0 6px 0 20px;height:48px"><input placeholder="Zoek in 2.400+ deals, merken of categorieën" style="flex:1;min-width:0;border:0;background:transparent;font-size:15px;color:#14281f;outline:none"><button style="height:36px;padding:0 18px;border-radius:999px;border:0;background:#1e5b43;color:#fff;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#174a36">Zoeken</button></div>
+<a href="Shopesto%20Winkelmand.dc.html" style="flex-shrink:0;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:#e3f1e7;font-size:14px;color:#14281f;font-weight:500" style-hover="background:#d5eadc">Winkelmand<span style="min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#1e5b43;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600">{{ cartCount }}</span></a>
+</div>
+<div style="max-width:1320px;margin:0 auto;padding:0 32px 12px;display:flex;gap:4px;flex-wrap:wrap;font-size:14px">
+<a href="Shopesto%20Home.dc.html#deals" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Dagdeals</a>
+<a href="Shopesto%20Categorie.dc.html?cat=Elektronica" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Elektronica</a>
+<a href="Shopesto%20Categorie.dc.html?cat=Huishouden" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Huishouden</a>
+<a href="Shopesto%20Categorie.dc.html?cat=Keuken" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Keuken</a>
+<a href="Shopesto%20Categorie.dc.html?cat=Verzorging" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Verzorging</a>
+<a href="Shopesto%20Categorie.dc.html?cat=Tuin%20%26%20klussen" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Tuin &amp; klussen</a>
+<a href="Shopesto%20Categorie.dc.html?cat=Sport" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Sport</a>
+<a href="Shopesto%20Categorie.dc.html?cond=used" style="padding:8px 14px;border-radius:999px;color:#1e5b43;font-weight:500;display:flex;align-items:center;gap:8px" style-hover="background:#f0f6f2"><span style="width:8px;height:8px;border-radius:50%;background:#7cc49a"></span>Bijna nieuw</a>
+</div>
+</header>
+
+<main data-screen-label="Product" style="max-width:1320px;margin:0 auto;padding:28px 32px 72px">
+<div style="display:flex;gap:8px;font-size:13px;color:#5b6b62;flex-wrap:wrap"><a href="Shopesto%20Home.dc.html">Home</a><span>/</span><a href="{{ catHref }}">{{ p.cat }}</a><span>/</span><span style="color:#14281f">{{ p.name }}</span></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:48px;margin-top:22px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:12px;position:sticky;top:150px">
+<div style="position:relative;aspect-ratio:1;border-radius:28px;background:repeating-linear-gradient(135deg,#e6f0e9 0 12px,#eef5f0 12px 24px);display:grid;place-items:center">
+<span style="font-family:'Geist Mono',monospace;font-size:13px;color:#3d6a52;background:rgba(255,255,255,.7);padding:6px 12px;border-radius:8px">{{ mainImgLabel }}</span>
+<span style="position:absolute;top:18px;left:18px;font-size:14px;font-weight:700;background:#fff;color:#1e5b43;padding:7px 12px;border-radius:999px">−{{ sel.pct }}%</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+<sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.pick }}" style="aspect-ratio:1;border-radius:16px;border:2px solid {{ t.border }};background:repeating-linear-gradient(135deg,#ecf3ee 0 8px,#f3f8f4 8px 16px);cursor:pointer;display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:10px;color:#6a8a76;padding:0">{{ t.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:12px;font-size:14px;color:#5b6b62;flex-wrap:wrap"><span>{{ p.sub }}</span><span>·</span><span><span style="color:#2f7a55">★★★★★</span> {{ p.rating }} · {{ p.reviews }} reviews</span></div>
+<h1 style="margin:0;font-size:clamp(30px,3.2vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:600;text-wrap:balance">{{ p.name }}</h1>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3f8a68">Kies conditie</span>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ offers }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;border:2px solid {{ o.border }};background:{{ o.bg }};cursor:pointer;text-align:left;color:#14281f;transition:border-color .15s">
+<span style="width:20px;height:20px;border-radius:50%;border:2px solid {{ o.ring }};display:grid;place-items:center;flex-shrink:0"><span style="width:10px;height:10px;border-radius:50%;background:{{ o.dot }}"></span></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">
+<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:600;font-size:15px">{{ o.label }}</span><span style="font-size:12px;color:#5b6b62">{{ o.stockTxt }}</span></span>
+<span style="font-size:13px;color:#5b6b62;line-height:1.4">{{ o.info }}</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0"><span style="font-size:19px;font-weight:700;letter-spacing:-.02em">{{ o.priceTxt }}</span><span style="font-size:12px;color:#1e5b43;font-weight:600">−{{ o.pct }}%</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="background:#f2f8f4;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+<span style="font-size:42px;font-weight:700;letter-spacing:-.04em;line-height:1">{{ sel.priceTxt }}</span>
+<span style="font-size:16px;color:#7b8a81;text-decoration:line-through">{{ oldTxt }}</span>
+<span style="font-size:14px;font-weight:600;color:#1e5b43;background:#fff;padding:4px 10px;border-radius:999px">Je bespaart {{ sel.saveTxt }}</span>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;background:#fff;border-radius:999px;border:1px solid #d7e3da;height:54px">
+<button onClick="{{ dec }}" style="width:48px;height:100%;border:0;background:transparent;font-size:20px;cursor:pointer;color:#14281f">−</button>
+<span style="min-width:28px;text-align:center;font-weight:600;font-size:16px">{{ qty }}</span>
+<button onClick="{{ inc }}" style="width:48px;height:100%;border:0;background:transparent;font-size:20px;cursor:pointer;color:#14281f">+</button>
+</div>
+<button onClick="{{ addToCart }}" style="flex:1;min-width:200px;height:54px;border-radius:999px;border:0;background:#1e5b43;color:#fff;font-size:16px;font-weight:600;cursor:pointer" style-hover="background:#174a36">In winkelmand · {{ lineTxt }}</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-size:14px">
+<div style="display:flex;gap:10px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#3f9a6b;flex-shrink:0"></span><span><b style="font-weight:600">Morgen in huis</b> · voor 23:00 besteld</span></div>
+<div style="display:flex;gap:10px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#3f9a6b;flex-shrink:0"></span><span><b style="font-weight:600">12 maanden</b> garantie</span></div>
+<div style="display:flex;gap:10px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#3f9a6b;flex-shrink:0"></span><span><b style="font-weight:600">30 dagen</b> gratis retour</span></div>
+<div style="display:flex;gap:10px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#3f9a6b;flex-shrink:0"></span><span><b style="font-weight:600">Gratis verzending</b> vanaf €25</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;border-top:1px solid #e6ece7">
+<sc-for list="{{ sections }}" as="s" hint-placeholder-count="3">
+<div style="border-bottom:1px solid #e6ece7">
+<button onClick="{{ s.toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;border:0;background:transparent;cursor:pointer;font-size:17px;font-weight:600;color:#14281f;text-align:left">{{ s.title }}<span style="font-size:22px;font-weight:400;color:#1e5b43">{{ s.icon }}</span></button>
+<sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 0 22px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{ s.hasText }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:15px;line-height:1.65;color:#4c5e54;text-wrap:pretty">{{ s.text }}</p></sc-if>
+<sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="0">
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:10px 0;border-bottom:1px dashed #e6ece7"><span style="color:#5b6b62">{{ r.k }}</span><span style="font-weight:500;text-align:right">{{ r.v }}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<section style="margin-top:80px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+<h2 style="margin:0;font-size:30px;letter-spacing:-.03em;font-weight:600">Meer deals in {{ p.cat }}</h2>
+<a href="{{ catHref }}" style="font-size:15px;font-weight:500">Bekijk alles →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px">
+<sc-for list="{{ related }}" as="r" hint-placeholder-count="4">
+<a href="{{ r.href }}" style="background:#fff;border:1px solid #e6ece7;border-radius:24px;padding:10px;display:flex;flex-direction:column;color:#14281f;transition:border-color .2s" style-hover="border-color:#c6dfcf;color:#14281f">
+<div style="position:relative;aspect-ratio:1.2;border-radius:18px;background:repeating-linear-gradient(135deg,#ecf3ee 0 10px,#f3f8f4 10px 20px);display:grid;place-items:center"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6a8a76">productfoto</span><span style="position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:{{ r.badgeBg }};color:{{ r.badgeColor }};padding:5px 10px;border-radius:999px">{{ r.condLabel }}</span></div>
+<div style="padding:14px 10px 10px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:15px;font-weight:600;line-height:1.3">{{ r.name }}</span>
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:20px;font-weight:700;letter-spacing:-.02em">{{ r.priceTxt }}</span><span style="font-size:13px;color:#7b8a81;text-decoration:line-through">{{ r.oldTxt }}</span></div>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+</main>
+
+<footer style="border-top:1px solid #e6ece7;background:#fafcfa">
+<div style="max-width:1320px;margin:0 auto;padding:28px 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#5b6b62"><span>© 2026 Shopesto</span><span>Privacy · Voorwaarden · Cookies</span></div>
+</footer>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;background:#14281f;color:#fff;border-radius:999px;padding:12px 12px 12px 22px;display:flex;align-items:center;gap:16px;font-size:14px;box-shadow:0 16px 40px -16px rgba(0,0,0,.4)">
+<span><span style="color:#9fdcb5">✓</span> Toegevoegd aan winkelmand</span>
+<a href="Shopesto%20Winkelmand.dc.html" style="background:#dcefe2;color:#14281f;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px">Naar winkelmand</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const q = new URLSearchParams(window.location.search);
+    this.state = { id: q.get('id') || 'koptelefoon', cond: q.get('c'), qty: 1, img: 0, open: { desc: true }, toast: false, ready: !!window.SHOPESTO };
+  }
+  componentDidMount() {
+    const go = () => window.SHOPESTO ? this.setState({ ready: true }) : (this.w = setTimeout(go, 30));
+    go();
+    this.h = () => this.forceUpdate();
+    window.addEventListener('shopesto-cart', this.h);
+    window.addEventListener('storage', this.h);
+  }
+  componentWillUnmount() { clearTimeout(this.w); clearTimeout(this.tt); window.removeEventListener('shopesto-cart', this.h); window.removeEventListener('storage', this.h); }
+  renderVals() {
+    const S = window.SHOPESTO;
+    if (!S) return { p: {}, sel: {}, offers: [], thumbs: [], sections: [], related: [], cartCount: 0 };
+    const p = S.find(this.state.id) || S.products[0];
+    const cond = p.offers[this.state.cond] ? this.state.cond : p.primary;
+    const o = p.offers[cond];
+    const qty = Math.min(this.state.qty, o.stock);
+    const offers = ['new', 'A', 'B'].filter(c => p.offers[c]).map(c => {
+      const on = c === cond, of = p.offers[c];
+      return { label: S.COND[c].label, info: S.COND[c].info, priceTxt: S.eur(of.price), pct: S.pct(of.price, p.old), stockTxt: of.stock <= 5 ? 'Nog ' + of.stock + ' beschikbaar' : 'Op voorraad',
+        border: on ? '#1e5b43' : '#e3ebe5', bg: on ? '#f6fbf7' : '#fff', ring: on ? '#1e5b43' : '#c5d4ca', dot: on ? '#1e5b43' : 'transparent',
+        pick: () => this.setState({ cond: c, qty: 1 }) };
+    });
+    const imgs = cond === 'new' ? ['voorkant', 'zijkant', 'in gebruik', 'verpakking'] : ['voorkant', 'zijkant', 'detail conditie', 'accessoires'];
+    const thumbs = imgs.map((l, i) => ({ label: l, border: i === this.state.img ? '#1e5b43' : 'transparent', pick: () => this.setState({ img: i }) }));
+    const tog = k => () => this.setState(s => ({ open: { ...s.open, [k]: !s.open[k] } }));
+    const sec = (k, title, text, rows) => ({ title, text, hasText: !!text, rows: rows || [], open: !!this.state.open[k], icon: this.state.open[k] ? '−' : '+', toggle: tog(k) });
+    const condRows = cond === 'new'
+      ? [{ k: 'Verpakking', v: 'Ongeopend, origineel' }, { k: 'Garantie', v: '12 maanden' }, { k: 'Retour', v: '30 dagen bedenktijd' }]
+      : [{ k: 'Verpakking', v: cond === 'A' ? 'Geopend, origineel' : 'Neutrale verpakking' }, { k: 'Getest', v: '40-puntencontrole' }, { k: 'Accessoires', v: 'Compleet' }, { k: 'Garantie', v: '12 maanden' }, { k: 'Retour', v: '30 dagen bedenktijd' }];
+    const sections = [
+      sec('desc', 'Beschrijving', p.desc),
+      sec('specs', 'Specificaties', '', p.specs.map(([k, v]) => ({ k, v }))),
+      sec('cond', 'Conditie & garantie', S.COND[cond].info, condRows)
+    ];
+    const related = S.products.filter(r => r.cat === p.cat && r.id !== p.id).concat(S.products.filter(r => r.cat !== p.cat)).slice(0, 4).map(r => {
+      const ro = r.offers[r.primary];
+      return { name: r.name, priceTxt: S.eur(ro.price), oldTxt: S.eur(r.old), condLabel: S.COND[r.primary].label, badgeBg: r.primary === 'new' ? '#1e5b43' : '#d5ecdd', badgeColor: r.primary === 'new' ? '#fff' : '#1e5b43', href: 'Shopesto%20Product.dc.html?id=' + r.id + '&c=' + r.primary };
+    });
+    return {
+      p, offers, thumbs, sections, related, qty,
+      cartCount: S.count(),
+      catHref: 'Shopesto%20Categorie.dc.html?cat=' + encodeURIComponent(p.cat),
+      mainImgLabel: 'productfoto · ' + imgs[this.state.img],
+      sel: { priceTxt: S.eur(o.price), pct: S.pct(o.price, p.old), saveTxt: S.eur(p.old - o.price) },
+      oldTxt: S.eur(p.old),
+      lineTxt: S.eur(o.price * qty),
+      dec: () => this.setState(s => ({ qty: Math.max(1, s.qty - 1) })),
+      inc: () => this.setState(s => ({ qty: Math.min(o.stock, s.qty + 1) })),
+      addToCart: () => { S.add(p.id, cond, qty); clearTimeout(this.tt); this.setState({ toast: true }); this.tt = setTimeout(() => this.setState({ toast: false }), 2400); },
+      toastOn: this.state.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
