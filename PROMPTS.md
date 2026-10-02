@@ -39,3 +39,11 @@
 **Aanpak:** Categoriepagina opnieuw laten starten bij wijzigingen in route of URL-filter. Opgeslagen winkelmandaantallen worden begrensd op de beschikbare voorraad.
 
 **Controle:** TypeScript, lint en productiebuild slagen. Alle acht gecontroleerde URL's geven HTTP 200. Rekenvoorbeelden voor standaardverzending onder en boven €25, `DEAL10` en avondbezorging geven de verwachte totalen. Interactieve browsercontrole is in deze omgeving niet beschikbaar.
+
+## 2026-10-02 · Vercel-publicatie
+
+**Vraag:** Upload de webshop naar Vercel.
+
+**Aanpak:** Aangemeld via de Vercel device flow, project `shopesto` in Vercel-team Shopesto aangemaakt en de productieversie via Vercel CLI gepubliceerd. De automatische GitHub-koppeling is geprobeerd, maar Vercel krijgt nog geen toegang tot de repository.
+
+**Controle:** De Vercel-build is geslaagd. `https://shopesto.vercel.app` en alle zes webshoproutes geven publiek HTTP 200.

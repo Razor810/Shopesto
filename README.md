@@ -19,3 +19,5 @@ De routes zijn `/`, `/categorie/[slug]`, `/product/[id]`, `/winkelmand`, `/afrek
 ## Publiceren
 
 Deze map is een zelfstandige Git-repository voor [Razor810/Shopesto](https://github.com/Razor810/Shopesto). Importeer die repository in Vercel als **Next.js** project met de root directory op `/`. Er zijn geen omgevingsvariabelen nodig. Controleer na publicatie de productpagina, winkelmand, korting en demo bevestiging op telefoon en laptop.
+
+De productieversie staat op [shopesto.vercel.app](https://shopesto.vercel.app). De eerste versie is rechtstreeks met Vercel CLI gepubliceerd. Automatische deployments vanaf GitHub werken pas nadat de Vercel GitHub-integratie toegang heeft gekregen tot `Razor810/Shopesto` en de repository in het Vercel-project is verbonden.
