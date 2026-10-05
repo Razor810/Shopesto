@@ -71,3 +71,11 @@
 **Aanpak:** Prijzen van alle 22 producten nagelopen. De nieuwe en gebruikte conditieprijzen liggen nu dichter bij de vergelijkprijs. Voor de dumbbellset is de vergelijkprijs €69, nieuw €59, bijna nieuw A €54 en bijna nieuw B €49. Vergelijkbare Nederlandse winkelprijzen zijn gebruikt als grove referentie; alle prijzen blijven fictieve demo-gegevens.
 
 **Controle:** Elk conditieaanbod is goedkoper dan de vergelijkprijs en de prijs daalt van nieuw naar A naar B. Het hoogste getoonde kortingspercentage is 41%.
+
+## 2026-10-05 · DEAL10-advertentie
+
+**Vraag:** Maak een advertentie voor extra goedkope dealtjes met code `DEAL10` en zet er direct onder dat de webshop een demo is waarin niets echt wordt verkocht.
+
+**Aanpak:** Een promotiebanner op de homepage toegevoegd met de bestaande kortingscode, een link naar de catalogus en een expliciete demomelding eronder. De banner is met HTML en CSS gemaakt.
+
+**Controle:** Tekst, link en demomelding gecontroleerd op 320 px, 390 px en desktop. Geen horizontale overflow op deze breedtes.

@@ -427,6 +427,84 @@ em {
   margin: 5px 0 12px
 }
 
+.promo-section {
+  padding-top: 28px
+}
+
+.promo-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  padding: 36px 42px;
+  border-radius: 28px;
+  background: linear-gradient(120deg, #173d2d, #246648);
+  color: #fff
+}
+
+.promo-kicker {
+  color: #c4eccf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase
+}
+
+.promo-copy h2 {
+  max-width: 720px;
+  margin: 10px 0;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.12
+}
+
+.promo-copy h2 span {
+  color: #c4eccf;
+  white-space: nowrap
+}
+
+.promo-copy p {
+  margin: 0;
+  color: #e0f0e5
+}
+
+.promo-action {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 190px
+}
+
+.promo-code {
+  display: block;
+  padding: 12px 20px;
+  border: 2px dashed #b8dfc3;
+  border-radius: 14px;
+  color: #fff;
+  text-align: center;
+  font: 700 23px var(--font-mono), monospace;
+  letter-spacing: .08em
+}
+
+.promo-button {
+  background: #fff;
+  color: var(--green);
+  border-color: #fff;
+  white-space: nowrap
+}
+
+.promo-button:hover {
+  background: #e3f1e7;
+  color: var(--green)
+}
+
+.promo-disclaimer {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5
+}
+
 .price {
   display: flex;
   align-items: baseline;
@@ -1426,6 +1504,22 @@ em {
 }
 
 @media(max-width:720px) {
+  .promo-banner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px
+  }
+
+  .promo-action {
+    flex-direction: row;
+    align-items: center;
+    min-width: 0
+  }
+
+  .promo-action>* {
+    flex: 1
+  }
+
   .container {
     padding-left: 18px;
     padding-right: 18px
@@ -1754,6 +1848,20 @@ em {
 }
 
 @media(max-width:480px) {
+  .promo-banner {
+    padding: 25px 22px;
+    border-radius: 24px
+  }
+
+  .promo-copy h2 {
+    font-size: 30px
+  }
+
+  .promo-action {
+    flex-direction: column;
+    align-items: stretch
+  }
+
   .announcement {
     justify-content: center;
     text-align: center;
