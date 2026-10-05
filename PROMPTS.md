@@ -63,3 +63,11 @@
 **Aanpak:** Acht demo-producten toegevoegd aan `data/products.json`, verspreid over de zes categorieën. Twee nieuwe 2×2 illustratievellen gemaakt en gekoppeld via `components/product-visual.tsx`. Voor beide vellen is de prompt gebruikt: vier losstaande producten in gelijke kwadranten, zachte studioverlichting, licht mintgrijze achtergrond, zonder mensen, tekst of logo's. Vel 5 toont laptopstandaards, luchtreiniger, waterkoker en scheerapparaat; vel 6 toont solarlampen, dumbbells, oplaadstation en rijstkoker.
 
 **Controle:** De catalogus bevat 22 unieke producten. Alle acht nieuwe detailpagina's geven HTTP 200 en blijven op 320 px binnen het scherm; afbeelding en voorraad zijn per product gecontroleerd. Prijzen, voorraad, beoordelingen en specificaties zijn demo-gegevens.
+
+## 2026-10-05 · geloofwaardigere demo-prijzen
+
+**Vraag:** Maak de prijsverschillen realistischer; de dumbbellset stond bijvoorbeeld voor €49 met €119 als doorgestreepte prijs.
+
+**Aanpak:** Prijzen van alle 22 producten nagelopen. De nieuwe en gebruikte conditieprijzen liggen nu dichter bij de vergelijkprijs. Voor de dumbbellset is de vergelijkprijs €69, nieuw €59, bijna nieuw A €54 en bijna nieuw B €49. Vergelijkbare Nederlandse winkelprijzen zijn gebruikt als grove referentie; alle prijzen blijven fictieve demo-gegevens.
+
+**Controle:** Elk conditieaanbod is goedkoper dan de vergelijkprijs en de prijs daalt van nieuw naar A naar B. Het hoogste getoonde kortingspercentage is 41%.

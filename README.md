@@ -16,7 +16,7 @@ Voer deze commando's uit in `C:\Users\stage\venobot\shopesto`, niet in de hoofdm
 
 De routes zijn `/`, `/categorie/[slug]`, `/product/[id]`, `/winkelmand`, `/afrekenen` en `/bevestiging`. De winkelmand en kortingscode `DEAL10` staan alleen in de browser. De bevestiging is een demo: er is geen betaalfunctie, serverbestelling of e-mail.
 
-De catalogus bevat 22 demo-producten. De productafbeeldingen zijn originele AI-illustraties voor deze demo, geen foto's van specifieke merken of van de aangeboden artikelen. De aangeleverde HTML bevatte alleen `productfoto`-placeholders. De illustratievellen staan lokaal in `public/products`, zodat ze ook zonder externe afbeeldingsdienst laden. Prijzen, voorraad, beoordelingen en specificaties zijn voorbeeldgegevens.
+De catalogus bevat 22 demo-producten. De productafbeeldingen zijn originele AI-illustraties voor deze demo, geen foto's van specifieke merken of van de aangeboden artikelen. De aangeleverde HTML bevatte alleen `productfoto`-placeholders. De illustratievellen staan lokaal in `public/products`, zodat ze ook zonder externe afbeeldingsdienst laden. Prijzen, voorraad, beoordelingen en specificaties zijn voorbeeldgegevens; doorgestreepte prijzen zijn fictieve vergelijkprijzen, geen echte historische prijzen.
 
 ## Publiceren
 

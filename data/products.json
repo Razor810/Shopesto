@@ -4,22 +4,22 @@
     "name": "Draadloze noise-cancelling koptelefoon",
     "cat": "Elektronica",
     "sub": "Audio",
-    "old": 249,
+    "old": 179,
     "rating": "4,7",
     "reviews": 812,
     "sold": 76,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 129,
+        "price": 149,
         "stock": 24
       },
       "A": {
-        "price": 104,
+        "price": 129,
         "stock": 7
       },
       "B": {
-        "price": 89,
+        "price": 109,
         "stock": 3
       }
     },
@@ -48,22 +48,22 @@
     "name": "Airfryer XL 5,5 liter",
     "cat": "Keuken",
     "sub": "Airfryers",
-    "old": 119,
+    "old": 109,
     "rating": "4,6",
     "reviews": 1204,
     "sold": 88,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 79,
+        "price": 89,
         "stock": 31
       },
       "A": {
-        "price": 59,
+        "price": 75,
         "stock": 9
       },
       "B": {
-        "price": 49,
+        "price": 65,
         "stock": 4
       }
     },
@@ -92,18 +92,18 @@
     "name": "Smartwatch met GPS en hartslagmeter",
     "cat": "Elektronica",
     "sub": "Wearables",
-    "old": 229,
+    "old": 199,
     "rating": "4,5",
     "reviews": 431,
     "sold": 52,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 149,
+        "price": 169,
         "stock": 41
       },
       "A": {
-        "price": 119,
+        "price": 139,
         "stock": 5
       }
     },
@@ -132,22 +132,22 @@
     "name": "Steelstofzuiger 2-in-1 draadloos",
     "cat": "Huishouden",
     "sub": "Stofzuigers",
-    "old": 279,
+    "old": 229,
     "rating": "4,4",
     "reviews": 296,
     "sold": 91,
     "primary": "B",
     "offers": {
       "new": {
-        "price": 159,
+        "price": 189,
         "stock": 14
       },
       "A": {
-        "price": 119,
+        "price": 159,
         "stock": 6
       },
       "B": {
-        "price": 89,
+        "price": 139,
         "stock": 6
       }
     },
@@ -176,22 +176,22 @@
     "name": "Espressomachine met melkopschuimer",
     "cat": "Keuken",
     "sub": "Koffie",
-    "old": 349,
+    "old": 299,
     "rating": "4,8",
     "reviews": 588,
     "sold": 70,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 219,
+        "price": 249,
         "stock": 10
       },
       "A": {
-        "price": 169,
+        "price": 209,
         "stock": 12
       },
       "B": {
-        "price": 139,
+        "price": 179,
         "stock": 2
       }
     },
@@ -220,14 +220,14 @@
     "name": "Elektrische tandenborstel met app",
     "cat": "Verzorging",
     "sub": "Mondverzorging",
-    "old": 99,
+    "old": 79,
     "rating": "4,6",
     "reviews": 2031,
     "sold": 44,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 49,
+        "price": 65,
         "stock": 63
       }
     },
@@ -256,22 +256,22 @@
     "name": "Waterdichte bluetooth speaker",
     "cat": "Elektronica",
     "sub": "Audio",
-    "old": 89,
+    "old": 75,
     "rating": "4,5",
     "reviews": 742,
     "sold": 67,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 55,
+        "price": 62,
         "stock": 20
       },
       "A": {
-        "price": 39,
+        "price": 52,
         "stock": 18
       },
       "B": {
-        "price": 32,
+        "price": 45,
         "stock": 5
       }
     },
@@ -300,18 +300,18 @@
     "name": "Accuboormachine 18V met 2 accu’s",
     "cat": "Tuin & klussen",
     "sub": "Gereedschap",
-    "old": 139,
+    "old": 119,
     "rating": "4,7",
     "reviews": 365,
     "sold": 58,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 79,
+        "price": 99,
         "stock": 27
       },
       "A": {
-        "price": 64,
+        "price": 84,
         "stock": 4
       }
     },
@@ -340,22 +340,22 @@
     "name": "Robotstofzuiger met dweilfunctie",
     "cat": "Huishouden",
     "sub": "Stofzuigers",
-    "old": 449,
+    "old": 399,
     "rating": "4,6",
     "reviews": 973,
     "sold": 62,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 249,
+        "price": 329,
         "stock": 38
       },
       "A": {
-        "price": 199,
+        "price": 279,
         "stock": 8
       },
       "B": {
-        "price": 169,
+        "price": 239,
         "stock": 3
       }
     },
@@ -384,18 +384,18 @@
     "name": "Krachtige blender 1,8 liter",
     "cat": "Keuken",
     "sub": "Blenders",
-    "old": 129,
+    "old": 109,
     "rating": "4,5",
     "reviews": 418,
     "sold": 39,
     "primary": "B",
     "offers": {
       "new": {
-        "price": 79,
+        "price": 89,
         "stock": 16
       },
       "B": {
-        "price": 52,
+        "price": 65,
         "stock": 7
       }
     },
@@ -424,18 +424,18 @@
     "name": "Ionische haardroger met diffuser",
     "cat": "Verzorging",
     "sub": "Haarverzorging",
-    "old": 79,
+    "old": 69,
     "rating": "4,4",
     "reviews": 302,
     "sold": 48,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 45,
+        "price": 57,
         "stock": 22
       },
       "A": {
-        "price": 34,
+        "price": 49,
         "stock": 9
       }
     },
@@ -464,18 +464,18 @@
     "name": "Fitness tracker met slaapanalyse",
     "cat": "Sport",
     "sub": "Wearables",
-    "old": 69,
+    "old": 59,
     "rating": "4,3",
     "reviews": 655,
     "sold": 71,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 34,
+        "price": 49,
         "stock": 58
       },
       "A": {
-        "price": 27,
+        "price": 41,
         "stock": 11
       }
     },
@@ -504,22 +504,22 @@
     "name": "Hogedrukreiniger 135 bar",
     "cat": "Tuin & klussen",
     "sub": "Tuin",
-    "old": 199,
+    "old": 179,
     "rating": "4,5",
     "reviews": 287,
     "sold": 55,
     "primary": "B",
     "offers": {
       "new": {
-        "price": 129,
+        "price": 149,
         "stock": 12
       },
       "A": {
-        "price": 104,
+        "price": 125,
         "stock": 3
       },
       "B": {
-        "price": 89,
+        "price": 109,
         "stock": 5
       }
     },
@@ -548,14 +548,14 @@
     "name": "Extra dikke yogamat met draagband",
     "cat": "Sport",
     "sub": "Fitness",
-    "old": 49,
+    "old": 39,
     "rating": "4,6",
     "reviews": 518,
     "sold": 34,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 24,
+        "price": 32,
         "stock": 74
       }
     },
@@ -584,140 +584,339 @@
     "name": "Set verstelbare laptopstandaards (2 stuks)",
     "cat": "Elektronica",
     "sub": "Kantoor",
-    "old": 69,
+    "old": 59,
     "rating": "4,6",
     "reviews": 213,
     "sold": 38,
     "primary": "new",
     "offers": {
-      "new": {"price": 39, "stock": 37},
-      "A": {"price": 31, "stock": 8},
-      "B": {"price": 26, "stock": 3}
+      "new": {
+        "price": 49,
+        "stock": 37
+      },
+      "A": {
+        "price": 41,
+        "stock": 8
+      },
+      "B": {
+        "price": 35,
+        "stock": 3
+      }
     },
     "desc": "Twee inklapbare aluminium standaards waarmee je laptops op een prettige kijkhoogte zet. Met antislipvlakken en verstelbare hoek.",
-    "specs": [["Materiaal", "Aluminium"], ["Aantal", "2 standaards"], ["Hoek", "Verstelbaar"], ["Opvouwbaar", "Ja"]]
+    "specs": [
+      [
+        "Materiaal",
+        "Aluminium"
+      ],
+      [
+        "Aantal",
+        "2 standaards"
+      ],
+      [
+        "Hoek",
+        "Verstelbaar"
+      ],
+      [
+        "Opvouwbaar",
+        "Ja"
+      ]
+    ]
   },
   {
     "id": "luchtreiniger",
     "name": "Compacte luchtreiniger voor thuis",
     "cat": "Huishouden",
     "sub": "Luchtkwaliteit",
-    "old": 179,
+    "old": 149,
     "rating": "4,5",
     "reviews": 386,
     "sold": 55,
     "primary": "A",
     "offers": {
-      "new": {"price": 119, "stock": 18},
-      "A": {"price": 94, "stock": 6},
-      "B": {"price": 79, "stock": 2}
+      "new": {
+        "price": 125,
+        "stock": 18
+      },
+      "A": {
+        "price": 104,
+        "stock": 6
+      },
+      "B": {
+        "price": 89,
+        "stock": 2
+      }
     },
     "desc": "Stille luchtreiniger met meerdere ventilatiestanden en vervangbaar filter voor kleine woon- of slaapkamers.",
-    "specs": [["Geschikt voor", "Tot 25 m²"], ["Filter", "Vervangbaar"], ["Standen", "3"], ["Timer", "Ja"]]
+    "specs": [
+      [
+        "Geschikt voor",
+        "Tot 25 m²"
+      ],
+      [
+        "Filter",
+        "Vervangbaar"
+      ],
+      [
+        "Standen",
+        "3"
+      ],
+      [
+        "Timer",
+        "Ja"
+      ]
+    ]
   },
   {
     "id": "waterkoker",
     "name": "Glazen waterkoker 1,7 liter",
     "cat": "Keuken",
     "sub": "Waterkokers",
-    "old": 79,
+    "old": 49,
     "rating": "4,7",
     "reviews": 642,
     "sold": 72,
     "primary": "new",
     "offers": {
-      "new": {"price": 44, "stock": 46},
-      "A": {"price": 35, "stock": 11},
-      "B": {"price": 29, "stock": 4}
+      "new": {
+        "price": 42,
+        "stock": 46
+      },
+      "A": {
+        "price": 35,
+        "stock": 11
+      },
+      "B": {
+        "price": 30,
+        "stock": 4
+      }
     },
     "desc": "Glazen waterkoker met verlichte kan, automatische uitschakeling en draaibare basis voor dagelijks gebruik.",
-    "specs": [["Inhoud", "1,7 liter"], ["Vermogen", "2200 W"], ["Uitschakeling", "Automatisch"], ["Basis", "360° draaibaar"]]
+    "specs": [
+      [
+        "Inhoud",
+        "1,7 liter"
+      ],
+      [
+        "Vermogen",
+        "2200 W"
+      ],
+      [
+        "Uitschakeling",
+        "Automatisch"
+      ],
+      [
+        "Basis",
+        "360° draaibaar"
+      ]
+    ]
   },
   {
     "id": "scheerapparaat",
     "name": "Oplaadbaar scheerapparaat met 3 koppen",
     "cat": "Verzorging",
     "sub": "Scheren",
-    "old": 129,
+    "old": 99,
     "rating": "4,4",
     "reviews": 297,
     "sold": 49,
     "primary": "new",
     "offers": {
-      "new": {"price": 69, "stock": 23}
+      "new": {
+        "price": 82,
+        "stock": 23
+      }
     },
     "desc": "Draadloos scheerapparaat met drie meebewegende scheerkoppen en afspoelbare behuizing.",
-    "specs": [["Scheerkoppen", "3"], ["Gebruik", "Draadloos"], ["Reiniging", "Afspoelbaar"], ["Accuduur", "Tot 50 min"]]
+    "specs": [
+      [
+        "Scheerkoppen",
+        "3"
+      ],
+      [
+        "Gebruik",
+        "Draadloos"
+      ],
+      [
+        "Reiniging",
+        "Afspoelbaar"
+      ],
+      [
+        "Accuduur",
+        "Tot 50 min"
+      ]
+    ]
   },
   {
     "id": "solarlampen",
     "name": "Solar tuinlampen set van 3",
     "cat": "Tuin & klussen",
     "sub": "Tuin",
-    "old": 59,
+    "old": 49,
     "rating": "4,5",
     "reviews": 328,
     "sold": 67,
     "primary": "A",
     "offers": {
-      "new": {"price": 34, "stock": 52},
-      "A": {"price": 27, "stock": 13},
-      "B": {"price": 22, "stock": 5}
+      "new": {
+        "price": 41,
+        "stock": 52
+      },
+      "A": {
+        "price": 34,
+        "stock": 13
+      },
+      "B": {
+        "price": 30,
+        "stock": 5
+      }
     },
     "desc": "Drie tuinlampen op zonne-energie met grondpennen. Ze schakelen bij schemer automatisch in.",
-    "specs": [["Aantal", "3 lampen"], ["Voeding", "Zonne-energie"], ["Schakelaar", "Automatisch"], ["Plaatsing", "Grondpen"]]
+    "specs": [
+      [
+        "Aantal",
+        "3 lampen"
+      ],
+      [
+        "Voeding",
+        "Zonne-energie"
+      ],
+      [
+        "Schakelaar",
+        "Automatisch"
+      ],
+      [
+        "Plaatsing",
+        "Grondpen"
+      ]
+    ]
   },
   {
     "id": "dumbbells",
     "name": "Verstelbare dumbbellset met schijven",
     "cat": "Sport",
     "sub": "Fitness",
-    "old": 119,
+    "old": 69,
     "rating": "4,7",
     "reviews": 478,
     "sold": 64,
     "primary": "B",
     "offers": {
-      "new": {"price": 79, "stock": 29},
-      "A": {"price": 64, "stock": 8},
-      "B": {"price": 49, "stock": 3}
+      "new": {
+        "price": 59,
+        "stock": 29
+      },
+      "A": {
+        "price": 54,
+        "stock": 8
+      },
+      "B": {
+        "price": 49,
+        "stock": 3
+      }
     },
     "desc": "Set van twee dumbbells met verwisselbare halterschijven voor krachttraining thuis.",
-    "specs": [["Aantal", "2 dumbbells"], ["Gewicht", "Verstelbaar"], ["Materiaal", "Metaal en kunststof"], ["Sluiting", "Schroefsluiting"]]
+    "specs": [
+      [
+        "Aantal",
+        "2 dumbbells"
+      ],
+      [
+        "Gewicht",
+        "Verstelbaar"
+      ],
+      [
+        "Materiaal",
+        "Metaal en kunststof"
+      ],
+      [
+        "Sluiting",
+        "Schroefsluiting"
+      ]
+    ]
   },
   {
     "id": "oplaadstation",
     "name": "Draadloos oplaadstation 3-in-1",
     "cat": "Elektronica",
     "sub": "Accessoires",
-    "old": 89,
+    "old": 79,
     "rating": "4,6",
     "reviews": 556,
     "sold": 80,
     "primary": "new",
     "offers": {
-      "new": {"price": 49, "stock": 33},
-      "A": {"price": 39, "stock": 7},
-      "B": {"price": 32, "stock": 4}
+      "new": {
+        "price": 66,
+        "stock": 33
+      },
+      "A": {
+        "price": 55,
+        "stock": 7
+      },
+      "B": {
+        "price": 48,
+        "stock": 4
+      }
     },
     "desc": "Compact laadstation met drie draadloze laadplekken voor compatibele telefoon, horloge en oordopjes.",
-    "specs": [["Laadplekken", "3"], ["Techniek", "Draadloos"], ["Aansluiting", "USB-C"], ["Kleur", "Zwart"]]
+    "specs": [
+      [
+        "Laadplekken",
+        "3"
+      ],
+      [
+        "Techniek",
+        "Draadloos"
+      ],
+      [
+        "Aansluiting",
+        "USB-C"
+      ],
+      [
+        "Kleur",
+        "Zwart"
+      ]
+    ]
   },
   {
     "id": "rijstkoker",
     "name": "Compacte rijstkoker voor 2 personen",
     "cat": "Keuken",
     "sub": "Koken",
-    "old": 99,
+    "old": 69,
     "rating": "4,5",
     "reviews": 264,
     "sold": 44,
     "primary": "A",
     "offers": {
-      "new": {"price": 59, "stock": 21},
-      "A": {"price": 46, "stock": 6}
+      "new": {
+        "price": 59,
+        "stock": 21
+      },
+      "A": {
+        "price": 49,
+        "stock": 6
+      }
     },
     "desc": "Kleine elektrische rijstkoker met antiaanbakpan en warmhoudfunctie voor snelle maaltijden.",
-    "specs": [["Inhoud", "0,8 liter"], ["Porties", "1 tot 2"], ["Warmhouden", "Ja"], ["Binnenpan", "Uitneembaar"]]
+    "specs": [
+      [
+        "Inhoud",
+        "0,8 liter"
+      ],
+      [
+        "Porties",
+        "1 tot 2"
+      ],
+      [
+        "Warmhouden",
+        "Ja"
+      ],
+      [
+        "Binnenpan",
+        "Uitneembaar"
+      ]
+    ]
   }
 ]
