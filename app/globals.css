@@ -706,6 +706,13 @@ em {
   color: var(--muted)
 }
 
+.filter-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5
+}
+
 .filter-category {
   display: flex;
   justify-content: space-between;
