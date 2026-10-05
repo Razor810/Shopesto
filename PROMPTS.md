@@ -55,3 +55,11 @@
 **Aanpak:** Vier bij elkaar passende illustratievellen gegenereerd voor de 14 demo-producten. Ze zijn lokaal als WebP opgeslagen en via één gedeelde component gekoppeld aan home, categorie, productdetail, winkelmand en afrekenen.
 
 **Controle:** Alle 14 product-ID's hebben een afbeeldingspaneel en er staan geen `productfoto`-placeholders meer in de Next.js-schermen. TypeScript, lint en productiebuild zijn geslaagd.
+
+## 2026-10-05 · extra demo-producten
+
+**Vraag:** Voeg meer producten toe met een afbeelding, voorraad en dezelfde velden als de bestaande catalogus.
+
+**Aanpak:** Acht demo-producten toegevoegd aan `data/products.json`, verspreid over de zes categorieën. Twee nieuwe 2×2 illustratievellen gemaakt en gekoppeld via `components/product-visual.tsx`. Voor beide vellen is de prompt gebruikt: vier losstaande producten in gelijke kwadranten, zachte studioverlichting, licht mintgrijze achtergrond, zonder mensen, tekst of logo's. Vel 5 toont laptopstandaards, luchtreiniger, waterkoker en scheerapparaat; vel 6 toont solarlampen, dumbbells, oplaadstation en rijstkoker.
+
+**Controle:** De catalogus bevat 22 unieke producten. Alle acht nieuwe detailpagina's geven HTTP 200 en blijven op 320 px binnen het scherm; afbeelding en voorraad zijn per product gecontroleerd. Prijzen, voorraad, beoordelingen en specificaties zijn demo-gegevens.

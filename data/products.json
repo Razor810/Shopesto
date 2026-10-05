@@ -578,5 +578,146 @@
         "Draagband"
       ]
     ]
+  },
+  {
+    "id": "laptopstandaard",
+    "name": "Set verstelbare laptopstandaards (2 stuks)",
+    "cat": "Elektronica",
+    "sub": "Kantoor",
+    "old": 69,
+    "rating": "4,6",
+    "reviews": 213,
+    "sold": 38,
+    "primary": "new",
+    "offers": {
+      "new": {"price": 39, "stock": 37},
+      "A": {"price": 31, "stock": 8},
+      "B": {"price": 26, "stock": 3}
+    },
+    "desc": "Twee inklapbare aluminium standaards waarmee je laptops op een prettige kijkhoogte zet. Met antislipvlakken en verstelbare hoek.",
+    "specs": [["Materiaal", "Aluminium"], ["Aantal", "2 standaards"], ["Hoek", "Verstelbaar"], ["Opvouwbaar", "Ja"]]
+  },
+  {
+    "id": "luchtreiniger",
+    "name": "Compacte luchtreiniger voor thuis",
+    "cat": "Huishouden",
+    "sub": "Luchtkwaliteit",
+    "old": 179,
+    "rating": "4,5",
+    "reviews": 386,
+    "sold": 55,
+    "primary": "A",
+    "offers": {
+      "new": {"price": 119, "stock": 18},
+      "A": {"price": 94, "stock": 6},
+      "B": {"price": 79, "stock": 2}
+    },
+    "desc": "Stille luchtreiniger met meerdere ventilatiestanden en vervangbaar filter voor kleine woon- of slaapkamers.",
+    "specs": [["Geschikt voor", "Tot 25 m²"], ["Filter", "Vervangbaar"], ["Standen", "3"], ["Timer", "Ja"]]
+  },
+  {
+    "id": "waterkoker",
+    "name": "Glazen waterkoker 1,7 liter",
+    "cat": "Keuken",
+    "sub": "Waterkokers",
+    "old": 79,
+    "rating": "4,7",
+    "reviews": 642,
+    "sold": 72,
+    "primary": "new",
+    "offers": {
+      "new": {"price": 44, "stock": 46},
+      "A": {"price": 35, "stock": 11},
+      "B": {"price": 29, "stock": 4}
+    },
+    "desc": "Glazen waterkoker met verlichte kan, automatische uitschakeling en draaibare basis voor dagelijks gebruik.",
+    "specs": [["Inhoud", "1,7 liter"], ["Vermogen", "2200 W"], ["Uitschakeling", "Automatisch"], ["Basis", "360° draaibaar"]]
+  },
+  {
+    "id": "scheerapparaat",
+    "name": "Oplaadbaar scheerapparaat met 3 koppen",
+    "cat": "Verzorging",
+    "sub": "Scheren",
+    "old": 129,
+    "rating": "4,4",
+    "reviews": 297,
+    "sold": 49,
+    "primary": "new",
+    "offers": {
+      "new": {"price": 69, "stock": 23}
+    },
+    "desc": "Draadloos scheerapparaat met drie meebewegende scheerkoppen en afspoelbare behuizing.",
+    "specs": [["Scheerkoppen", "3"], ["Gebruik", "Draadloos"], ["Reiniging", "Afspoelbaar"], ["Accuduur", "Tot 50 min"]]
+  },
+  {
+    "id": "solarlampen",
+    "name": "Solar tuinlampen set van 3",
+    "cat": "Tuin & klussen",
+    "sub": "Tuin",
+    "old": 59,
+    "rating": "4,5",
+    "reviews": 328,
+    "sold": 67,
+    "primary": "A",
+    "offers": {
+      "new": {"price": 34, "stock": 52},
+      "A": {"price": 27, "stock": 13},
+      "B": {"price": 22, "stock": 5}
+    },
+    "desc": "Drie tuinlampen op zonne-energie met grondpennen. Ze schakelen bij schemer automatisch in.",
+    "specs": [["Aantal", "3 lampen"], ["Voeding", "Zonne-energie"], ["Schakelaar", "Automatisch"], ["Plaatsing", "Grondpen"]]
+  },
+  {
+    "id": "dumbbells",
+    "name": "Verstelbare dumbbellset met schijven",
+    "cat": "Sport",
+    "sub": "Fitness",
+    "old": 119,
+    "rating": "4,7",
+    "reviews": 478,
+    "sold": 64,
+    "primary": "B",
+    "offers": {
+      "new": {"price": 79, "stock": 29},
+      "A": {"price": 64, "stock": 8},
+      "B": {"price": 49, "stock": 3}
+    },
+    "desc": "Set van twee dumbbells met verwisselbare halterschijven voor krachttraining thuis.",
+    "specs": [["Aantal", "2 dumbbells"], ["Gewicht", "Verstelbaar"], ["Materiaal", "Metaal en kunststof"], ["Sluiting", "Schroefsluiting"]]
+  },
+  {
+    "id": "oplaadstation",
+    "name": "Draadloos oplaadstation 3-in-1",
+    "cat": "Elektronica",
+    "sub": "Accessoires",
+    "old": 89,
+    "rating": "4,6",
+    "reviews": 556,
+    "sold": 80,
+    "primary": "new",
+    "offers": {
+      "new": {"price": 49, "stock": 33},
+      "A": {"price": 39, "stock": 7},
+      "B": {"price": 32, "stock": 4}
+    },
+    "desc": "Compact laadstation met drie draadloze laadplekken voor compatibele telefoon, horloge en oordopjes.",
+    "specs": [["Laadplekken", "3"], ["Techniek", "Draadloos"], ["Aansluiting", "USB-C"], ["Kleur", "Zwart"]]
+  },
+  {
+    "id": "rijstkoker",
+    "name": "Compacte rijstkoker voor 2 personen",
+    "cat": "Keuken",
+    "sub": "Koken",
+    "old": 99,
+    "rating": "4,5",
+    "reviews": 264,
+    "sold": 44,
+    "primary": "A",
+    "offers": {
+      "new": {"price": 59, "stock": 21},
+      "A": {"price": 46, "stock": 6}
+    },
+    "desc": "Kleine elektrische rijstkoker met antiaanbakpan en warmhoudfunctie voor snelle maaltijden.",
+    "specs": [["Inhoud", "0,8 liter"], ["Porties", "1 tot 2"], ["Warmhouden", "Ja"], ["Binnenpan", "Uitneembaar"]]
   }
 ]

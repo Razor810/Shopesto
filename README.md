@@ -16,10 +16,10 @@ Voer deze commando's uit in `C:\Users\stage\venobot\shopesto`, niet in de hoofdm
 
 De routes zijn `/`, `/categorie/[slug]`, `/product/[id]`, `/winkelmand`, `/afrekenen` en `/bevestiging`. De winkelmand en kortingscode `DEAL10` staan alleen in de browser. De bevestiging is een demo: er is geen betaalfunctie, serverbestelling of e-mail.
 
-De productafbeeldingen zijn originele AI-illustraties voor deze demo, geen foto's van specifieke merken of van de aangeboden artikelen. De aangeleverde HTML bevatte alleen `productfoto`-placeholders. De illustratievellen staan lokaal in `public/products`, zodat ze ook zonder externe afbeeldingsdienst laden.
+De catalogus bevat 22 demo-producten. De productafbeeldingen zijn originele AI-illustraties voor deze demo, geen foto's van specifieke merken of van de aangeboden artikelen. De aangeleverde HTML bevatte alleen `productfoto`-placeholders. De illustratievellen staan lokaal in `public/products`, zodat ze ook zonder externe afbeeldingsdienst laden. Prijzen, voorraad, beoordelingen en specificaties zijn voorbeeldgegevens.
 
 ## Publiceren
 
 Deze map is een zelfstandige Git-repository voor [Razor810/Shopesto](https://github.com/Razor810/Shopesto). Importeer die repository in Vercel als **Next.js** project met de root directory op `/`. Er zijn geen omgevingsvariabelen nodig. Controleer na publicatie de productpagina, winkelmand, korting en demo bevestiging op telefoon en laptop.
 
-De productieversie staat op [shopesto.vercel.app](https://shopesto.vercel.app). De eerste versie is rechtstreeks met Vercel CLI gepubliceerd. Automatische deployments vanaf GitHub werken pas nadat de Vercel GitHub-integratie toegang heeft gekregen tot `Razor810/Shopesto` en de repository in het Vercel-project is verbonden.
+De productieversie staat op [shopesto.vercel.app](https://shopesto.vercel.app). Nieuwe commits op `main` worden via de gekoppelde GitHub-repository automatisch door Vercel gepubliceerd.

@@ -15,6 +15,14 @@ const imagePanels:Record<string,[number,string]>={
   fitnesstracker:[3,'right bottom'],
   hogedrukreiniger:[4,'left top'],
   yogamat:[4,'right top'],
+  laptopstandaard:[5,'left top'],
+  luchtreiniger:[5,'right top'],
+  waterkoker:[5,'left bottom'],
+  scheerapparaat:[5,'right bottom'],
+  solarlampen:[6,'left top'],
+  dumbbells:[6,'right top'],
+  oplaadstation:[6,'left bottom'],
+  rijstkoker:[6,'right bottom'],
 };
 
 export function ProductVisual({id,name}:{id:string;name:string}){
