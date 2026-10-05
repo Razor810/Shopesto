@@ -1476,7 +1476,12 @@ em {
   .detail-layout,
   .cart-layout,
   .checkout-layout {
-    grid-template-columns: 1fr
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .cart-items,
+  .cart-layout .summary {
+    min-width: 0
   }
 
   .detail-photo {
