@@ -937,26 +937,53 @@ em {
 }
 
 .pickup-selector {
-  margin-top: 20px;
-}
-.pickup-selector label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-.pickup-selector select {
-  width: 100%;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
   min-width: 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: white;
-  color: var(--ink);
-  font: inherit;
 }
-.pickup-selector select:focus-visible {
+.pickup-selector legend {
+  font-weight: 700;
+  padding: 0;
+}
+.pickup-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pickup-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  background: white;
+}
+.pickup-option.selected {
+  border-color: var(--green);
+  background: #f2f8f4;
+}
+.pickup-option:focus-within {
   outline: 2px solid #286f4d;
   outline-offset: 2px;
+}
+.pickup-option input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+.pickup-option span {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pickup-option small {
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .filter-toggle {

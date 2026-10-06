@@ -195,30 +195,39 @@ export default function CheckoutPage() {
                   ))}
                 </div>
                 {shipping === 'pick' && (
-                  <div className="pickup-selector">
-                    <label htmlFor="pickup-point">Kies een afhaalpunt</label>
-                    <select
-                      id="pickup-point"
-                      name="pickup"
-                      value={pickupId}
-                      onChange={(event) => {
-                        setPickupId(event.target.value);
-                        setFormError('');
-                      }}
-                      required
-                    >
-                      <option value="">Selecteer een afhaalpunt</option>
-                      {pickupPoints.map((point) => (
-                        <option key={point.id} value={point.id}>
-                          {point.name} — {point.address}
-                        </option>
-                      ))}
-                    </select>
-                    <p className="small muted">
-                      Dit zijn fictieve afhaalpunten voor de demo; er vindt geen echte afhaling
-                      plaats.
+                  <fieldset className="pickup-selector">
+                    <legend>Kies je afhaalpunt</legend>
+                    <p className="small muted" id="pickup-demo-notice">
+                      Voorbeeldlocaties voor de demo. Er vindt geen echte afhaling plaats.
                     </p>
-                  </div>
+                    <div className="pickup-options">
+                      {pickupPoints.map((point) => (
+                        <label
+                          key={point.id}
+                          className={
+                            pickupId === point.id ? 'pickup-option selected' : 'pickup-option'
+                          }
+                        >
+                          <input
+                            type="radio"
+                            name="pickup"
+                            value={point.id}
+                            checked={pickupId === point.id}
+                            onChange={() => {
+                              setPickupId(point.id);
+                              setFormError('');
+                            }}
+                            aria-describedby="pickup-demo-notice"
+                            required
+                          />
+                          <span>
+                            <b>{point.name}</b>
+                            <small>{point.address}</small>
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
                 )}
               </section>
               <section className="checkout-panel demo-panel">
