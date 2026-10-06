@@ -1,0 +1,50 @@
+'use client';
+
+import Image from 'next/image';
+import {useState} from 'react';
+import type {Condition, Product} from '@/lib/store';
+import {conditionLabels} from '@/lib/store';
+import {ProductVisual} from './product-visual';
+
+const overviewLabels: Record<string, string> = {
+  boormachine: 'Boormachine met twee accu’s, lader en koffer',
+  laptopstandaard: 'Twee verstelbare laptopstandaards',
+  solarlampen: 'Drie solar tuinlampen samen',
+  dumbbells: 'Twee dumbbells met losse schijven',
+  tandenborstel: 'Tandenborstel met twee opzetborstels en lader',
+  haardroger: 'Haardroger met diffuser en blaasmond',
+  hogedrukreiniger: 'Hogedrukreiniger met slang en terrasreiniger',
+  robotstofzuiger: 'Robotstofzuiger met dweildoek en laadstation',
+  oplaadstation: 'Drie laadplekken in gebruik; apparaten niet inbegrepen',
+};
+
+export function ProductGallery({product, condition}: {product: Product; condition: Condition}) {
+  const [active, setActive] = useState(0);
+  const overviewLabel = overviewLabels[product.id] ?? `${product.name} van een andere kant`;
+  const overviewSrc = `/products/detail/${product.id}.webp`;
+
+  return (
+    <div className="detail-gallery">
+      <div className="detail-photo photo">
+        {active === 0 ? (
+          <ProductVisual id={product.id} name={product.name} />
+        ) : (
+          <Image className="gallery-image" src={overviewSrc} alt={`Illustratie: ${overviewLabel}`} fill sizes="(max-width: 720px) 100vw, 50vw" />
+        )}
+        <span className="photo-badge">{conditionLabels[condition]}</span>
+        <button type="button" className="gallery-arrow gallery-arrow-prev" onClick={() => setActive((active + 1) % 2)} aria-label="Vorige afbeelding">←</button>
+        <button type="button" className="gallery-arrow gallery-arrow-next" onClick={() => setActive((active + 1) % 2)} aria-label="Volgende afbeelding">→</button>
+      </div>
+      <div className="gallery-thumbnails" role="group" aria-label="Productafbeeldingen">
+        <button type="button" className={`gallery-thumb ${active === 0 ? 'is-active' : ''}`} onClick={() => setActive(0)} aria-label="Bekijk close-up" aria-pressed={active === 0}>
+          <ProductVisual id={product.id} name={product.name} />
+        </button>
+        <button type="button" className={`gallery-thumb ${active === 1 ? 'is-active' : ''}`} onClick={() => setActive(1)} aria-label={`Bekijk overzicht: ${overviewLabel}`} aria-pressed={active === 1}>
+          <Image src={overviewSrc} alt="" fill sizes="80px" />
+        </button>
+        <span className="gallery-caption" aria-live="polite">{active === 0 ? '1 / 2 · Product dichtbij' : `2 / 2 · ${overviewLabel}`}</span>
+      </div>
+      <p className="gallery-disclaimer">Illustraties van demo-producten; geen exacte merkmodellen.</p>
+    </div>
+  );
+}
