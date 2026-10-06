@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 import { categories, categoryHref } from '@/lib/store';
+import { company } from '@/lib/company';
 import { useCart } from './cart-provider';
 export function Header({ compact = false }: { compact?: boolean }) {
   const { count } = useCart();
@@ -113,6 +114,21 @@ export function Footer() {
           <span>30 dagen bedenktijd</span>
           <span>12 maanden garantie</span>
           <span>Gratis verzending vanaf €25</span>
+        </div>
+        <div className="footer-company">
+          <b>Bedrijfsgegevens</b>
+          <span>{company.name}</span>
+          <address>
+            {company.street}
+            <br />
+            {company.postalCode} {company.city}
+            <br />
+            {company.country}
+          </address>
+          <span>KvK: {company.kvk}</span>
+          <span>Btw-id: {company.vat}</span>
+          <span>E-mail: {company.email}</span>
+          <small>Voorbeeldgegevens · Dit adres en e-mailadres zijn niet in gebruik.</small>
         </div>
       </div>
       <div className="container footer-bottom">© 2026 Shopesto · Demo webshop</div>

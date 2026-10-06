@@ -306,7 +306,7 @@ em {
   padding-top: 50px;
   padding-bottom: 45px;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
   gap: 40px;
 }
 
@@ -324,6 +324,24 @@ em {
 
 .footer-inner b {
   margin-bottom: 6px;
+}
+
+.footer-company address {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.footer-company {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-company small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .footer-bottom {
