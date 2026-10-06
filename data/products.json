@@ -4,22 +4,22 @@
     "name": "Draadloze noise-cancelling koptelefoon",
     "cat": "Elektronica",
     "sub": "Audio",
-    "old": 179,
+    "old": 99,
     "rating": "4,7",
     "reviews": 812,
     "sold": 76,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 149,
+        "price": 79,
         "stock": 24
       },
       "A": {
-        "price": 129,
+        "price": 69,
         "stock": 7
       },
       "B": {
-        "price": 109,
+        "price": 59,
         "stock": 3
       }
     },
@@ -48,22 +48,22 @@
     "name": "Airfryer XL 5,5 liter",
     "cat": "Keuken",
     "sub": "Airfryers",
-    "old": 109,
+    "old": 99,
     "rating": "4,6",
     "reviews": 1204,
     "sold": 88,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 89,
+        "price": 79,
         "stock": 31
       },
       "A": {
-        "price": 75,
+        "price": 69,
         "stock": 9
       },
       "B": {
-        "price": 65,
+        "price": 59,
         "stock": 4
       }
     },
@@ -92,18 +92,18 @@
     "name": "Smartwatch met GPS en hartslagmeter",
     "cat": "Elektronica",
     "sub": "Wearables",
-    "old": 199,
+    "old": 79,
     "rating": "4,5",
     "reviews": 431,
     "sold": 52,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 169,
+        "price": 59,
         "stock": 41
       },
       "A": {
-        "price": 139,
+        "price": 49,
         "stock": 5
       }
     },
@@ -132,22 +132,22 @@
     "name": "Steelstofzuiger 2-in-1 draadloos",
     "cat": "Huishouden",
     "sub": "Stofzuigers",
-    "old": 229,
+    "old": 149,
     "rating": "4,4",
     "reviews": 296,
     "sold": 91,
     "primary": "B",
     "offers": {
       "new": {
-        "price": 189,
+        "price": 119,
         "stock": 14
       },
       "A": {
-        "price": 159,
+        "price": 99,
         "stock": 6
       },
       "B": {
-        "price": 139,
+        "price": 89,
         "stock": 6
       }
     },
@@ -176,22 +176,22 @@
     "name": "Espressomachine met melkopschuimer",
     "cat": "Keuken",
     "sub": "Koffie",
-    "old": 299,
+    "old": 139,
     "rating": "4,8",
     "reviews": 588,
     "sold": 70,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 249,
+        "price": 119,
         "stock": 10
       },
       "A": {
-        "price": 209,
+        "price": 99,
         "stock": 12
       },
       "B": {
-        "price": 179,
+        "price": 89,
         "stock": 2
       }
     },
@@ -220,14 +220,14 @@
     "name": "Elektrische tandenborstel met app",
     "cat": "Verzorging",
     "sub": "Mondverzorging",
-    "old": 79,
+    "old": 75,
     "rating": "4,6",
     "reviews": 2031,
     "sold": 44,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 65,
+        "price": 59,
         "stock": 63
       }
     },
@@ -340,22 +340,22 @@
     "name": "Robotstofzuiger met dweilfunctie",
     "cat": "Huishouden",
     "sub": "Stofzuigers",
-    "old": 399,
+    "old": 249,
     "rating": "4,6",
     "reviews": 973,
     "sold": 62,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 329,
+        "price": 219,
         "stock": 38
       },
       "A": {
-        "price": 279,
+        "price": 189,
         "stock": 8
       },
       "B": {
-        "price": 239,
+        "price": 169,
         "stock": 3
       }
     },
@@ -384,18 +384,18 @@
     "name": "Krachtige blender 1,8 liter",
     "cat": "Keuken",
     "sub": "Blenders",
-    "old": 109,
+    "old": 99,
     "rating": "4,5",
     "reviews": 418,
     "sold": 39,
     "primary": "B",
     "offers": {
       "new": {
-        "price": 89,
+        "price": 79,
         "stock": 16
       },
       "B": {
-        "price": 65,
+        "price": 59,
         "stock": 7
       }
     },
@@ -424,18 +424,18 @@
     "name": "Ionische haardroger met diffuser",
     "cat": "Verzorging",
     "sub": "Haarverzorging",
-    "old": 69,
+    "old": 65,
     "rating": "4,4",
     "reviews": 302,
     "sold": 48,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 57,
+        "price": 49,
         "stock": 22
       },
       "A": {
-        "price": 49,
+        "price": 42,
         "stock": 9
       }
     },
@@ -464,18 +464,18 @@
     "name": "Fitness tracker met slaapanalyse",
     "cat": "Sport",
     "sub": "Wearables",
-    "old": 59,
+    "old": 49,
     "rating": "4,3",
     "reviews": 655,
     "sold": 71,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 49,
+        "price": 39,
         "stock": 58
       },
       "A": {
-        "price": 41,
+        "price": 34,
         "stock": 11
       }
     },
@@ -628,22 +628,22 @@
     "name": "Compacte luchtreiniger voor thuis",
     "cat": "Huishouden",
     "sub": "Luchtkwaliteit",
-    "old": 149,
+    "old": 99,
     "rating": "4,5",
     "reviews": 386,
     "sold": 55,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 125,
+        "price": 79,
         "stock": 18
       },
       "A": {
-        "price": 104,
+        "price": 65,
         "stock": 6
       },
       "B": {
-        "price": 89,
+        "price": 55,
         "stock": 2
       }
     },
@@ -840,22 +840,22 @@
     "name": "Draadloos oplaadstation 3-in-1",
     "cat": "Elektronica",
     "sub": "Accessoires",
-    "old": 79,
+    "old": 49,
     "rating": "4,6",
     "reviews": 556,
     "sold": 80,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 66,
+        "price": 39,
         "stock": 33
       },
       "A": {
-        "price": 55,
+        "price": 34,
         "stock": 7
       },
       "B": {
-        "price": 48,
+        "price": 29,
         "stock": 4
       }
     },
@@ -884,18 +884,18 @@
     "name": "Compacte rijstkoker voor 2 personen",
     "cat": "Keuken",
     "sub": "Koken",
-    "old": 69,
+    "old": 49,
     "rating": "4,5",
     "reviews": 264,
     "sold": 44,
     "primary": "A",
     "offers": {
       "new": {
-        "price": 59,
+        "price": 35,
         "stock": 21
       },
       "A": {
-        "price": 49,
+        "price": 29,
         "stock": 6
       }
     },
