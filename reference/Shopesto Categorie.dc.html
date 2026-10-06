@@ -1,197 +1,764 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<script src="shopesto-data.js"></script>
-<style>
-body{margin:0;background:#ffffff;color:#14281f;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-*{box-sizing:border-box}
-a{color:#1e5b43;text-decoration:none}
-a:hover{color:#14281f}
-button,input,select{font-family:inherit}
-</style>
-</helmet>
-<div style="min-height:100vh;background:#ffffff">
-<div style="background:#1e5b43;color:#eaf5ee;font-size:13px;padding:10px 24px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;text-align:center"><span>Gratis verzending vanaf €25</span><span style="opacity:.5">•</span><span>30 dagen bedenktijd</span><span style="opacity:.5">•</span><span>12 maanden garantie, ook op bijna nieuw</span></div>
-<header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e6ece7">
-<div style="max-width:1320px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:32px">
-<a href="Shopesto%20Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#14281f;flex-shrink:0"><span style="width:34px;height:34px;border-radius:11px;background:#1e5b43;display:grid;place-items:center;color:#d9f0e1;font-family:'Instrument Serif',serif;font-size:24px;line-height:1">S</span><span style="font-size:22px;font-weight:600;letter-spacing:-.03em">Shopesto</span></a>
-<div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:#f3f7f4;border:1px solid #e3ebe5;border-radius:999px;padding:0 6px 0 20px;height:48px"><input placeholder="Zoek in 2.400+ deals, merken of categorieën" style="flex:1;min-width:0;border:0;background:transparent;font-size:15px;color:#14281f;outline:none"><button style="height:36px;padding:0 18px;border-radius:999px;border:0;background:#1e5b43;color:#fff;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#174a36">Zoeken</button></div>
-<a href="Shopesto%20Winkelmand.dc.html" style="flex-shrink:0;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:#e3f1e7;font-size:14px;color:#14281f;font-weight:500" style-hover="background:#d5eadc">Winkelmand<span style="min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#1e5b43;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600">{{ cartCount }}</span></a>
-</div>
-<div style="max-width:1320px;margin:0 auto;padding:0 32px 12px;display:flex;gap:4px;flex-wrap:wrap;font-size:14px">
-<a href="Shopesto%20Home.dc.html#deals" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Dagdeals</a>
-<a href="Shopesto%20Categorie.dc.html?cat=Elektronica" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Elektronica</a>
-<a href="Shopesto%20Categorie.dc.html?cat=Huishouden" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Huishouden</a>
-<a href="Shopesto%20Categorie.dc.html?cat=Keuken" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Keuken</a>
-<a href="Shopesto%20Categorie.dc.html?cat=Verzorging" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Verzorging</a>
-<a href="Shopesto%20Categorie.dc.html?cat=Tuin%20%26%20klussen" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Tuin &amp; klussen</a>
-<a href="Shopesto%20Categorie.dc.html?cat=Sport" style="padding:8px 14px;border-radius:999px;color:#14281f" style-hover="background:#f0f6f2">Sport</a>
-<a href="Shopesto%20Categorie.dc.html?cond=used" style="padding:8px 14px;border-radius:999px;color:#1e5b43;font-weight:500;display:flex;align-items:center;gap:8px" style-hover="background:#f0f6f2"><span style="width:8px;height:8px;border-radius:50%;background:#7cc49a"></span>Bijna nieuw</a>
-</div>
-</header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+          rel="stylesheet"
+        />
+        <script src="shopesto-data.js"></script>
+        <style>
+          body {
+            margin: 0;
+            background: #ffffff;
+            color: #14281f;
+            font-family: 'Geist', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+          }
+          * {
+            box-sizing: border-box;
+          }
+          a {
+            color: #1e5b43;
+            text-decoration: none;
+          }
+          a:hover {
+            color: #14281f;
+          }
+          button,
+          input,
+          select {
+            font-family: inherit;
+          }
+        </style>
+      </helmet>
+      <div style="min-height: 100vh; background: #ffffff">
+        <div
+          style="
+            background: #1e5b43;
+            color: #eaf5ee;
+            font-size: 13px;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            text-align: center;
+          "
+        >
+          <span>Gratis verzending vanaf €25</span><span style="opacity: 0.5">•</span
+          ><span>30 dagen bedenktijd</span><span style="opacity: 0.5">•</span
+          ><span>12 maanden garantie, ook op bijna nieuw</span>
+        </div>
+        <header
+          style="
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e6ece7;
+          "
+        >
+          <div
+            style="
+              max-width: 1320px;
+              margin: 0 auto;
+              padding: 18px 32px;
+              display: flex;
+              align-items: center;
+              gap: 32px;
+            "
+          >
+            <a
+              href="Shopesto%20Home.dc.html"
+              style="display: flex; align-items: center; gap: 10px; color: #14281f; flex-shrink: 0"
+              ><span
+                style="
+                  width: 34px;
+                  height: 34px;
+                  border-radius: 11px;
+                  background: #1e5b43;
+                  display: grid;
+                  place-items: center;
+                  color: #d9f0e1;
+                  font-family: 'Instrument Serif', serif;
+                  font-size: 24px;
+                  line-height: 1;
+                "
+                >S</span
+              ><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.03em"
+                >Shopesto</span
+              ></a
+            >
+            <div
+              style="
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                background: #f3f7f4;
+                border: 1px solid #e3ebe5;
+                border-radius: 999px;
+                padding: 0 6px 0 20px;
+                height: 48px;
+              "
+            >
+              <input
+                placeholder="Zoek in 2.400+ deals, merken of categorieën"
+                style="
+                  flex: 1;
+                  min-width: 0;
+                  border: 0;
+                  background: transparent;
+                  font-size: 15px;
+                  color: #14281f;
+                  outline: none;
+                "
+              /><button
+                style="
+                  height: 36px;
+                  padding: 0 18px;
+                  border-radius: 999px;
+                  border: 0;
+                  background: #1e5b43;
+                  color: #fff;
+                  font-size: 14px;
+                  font-weight: 500;
+                  cursor: pointer;
+                "
+                style-hover="background:#174a36"
+              >
+                Zoeken
+              </button>
+            </div>
+            <a
+              href="Shopesto%20Winkelmand.dc.html"
+              style="
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 8px 8px 8px 16px;
+                border-radius: 999px;
+                background: #e3f1e7;
+                font-size: 14px;
+                color: #14281f;
+                font-weight: 500;
+              "
+              style-hover="background:#d5eadc"
+              >Winkelmand<span
+                style="
+                  min-width: 28px;
+                  height: 28px;
+                  padding: 0 8px;
+                  border-radius: 999px;
+                  background: #1e5b43;
+                  color: #fff;
+                  display: grid;
+                  place-items: center;
+                  font-size: 13px;
+                  font-weight: 600;
+                "
+                >{{ cartCount }}</span
+              ></a
+            >
+          </div>
+          <div
+            style="
+              max-width: 1320px;
+              margin: 0 auto;
+              padding: 0 32px 12px;
+              display: flex;
+              gap: 4px;
+              flex-wrap: wrap;
+              font-size: 14px;
+            "
+          >
+            <a
+              href="Shopesto%20Home.dc.html#deals"
+              style="padding: 8px 14px; border-radius: 999px; color: #14281f"
+              style-hover="background:#f0f6f2"
+              >Dagdeals</a
+            >
+            <a
+              href="Shopesto%20Categorie.dc.html?cat=Elektronica"
+              style="padding: 8px 14px; border-radius: 999px; color: #14281f"
+              style-hover="background:#f0f6f2"
+              >Elektronica</a
+            >
+            <a
+              href="Shopesto%20Categorie.dc.html?cat=Huishouden"
+              style="padding: 8px 14px; border-radius: 999px; color: #14281f"
+              style-hover="background:#f0f6f2"
+              >Huishouden</a
+            >
+            <a
+              href="Shopesto%20Categorie.dc.html?cat=Keuken"
+              style="padding: 8px 14px; border-radius: 999px; color: #14281f"
+              style-hover="background:#f0f6f2"
+              >Keuken</a
+            >
+            <a
+              href="Shopesto%20Categorie.dc.html?cat=Verzorging"
+              style="padding: 8px 14px; border-radius: 999px; color: #14281f"
+              style-hover="background:#f0f6f2"
+              >Verzorging</a
+            >
+            <a
+              href="Shopesto%20Categorie.dc.html?cat=Tuin%20%26%20klussen"
+              style="padding: 8px 14px; border-radius: 999px; color: #14281f"
+              style-hover="background:#f0f6f2"
+              >Tuin &amp; klussen</a
+            >
+            <a
+              href="Shopesto%20Categorie.dc.html?cat=Sport"
+              style="padding: 8px 14px; border-radius: 999px; color: #14281f"
+              style-hover="background:#f0f6f2"
+              >Sport</a
+            >
+            <a
+              href="Shopesto%20Categorie.dc.html?cond=used"
+              style="
+                padding: 8px 14px;
+                border-radius: 999px;
+                color: #1e5b43;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+              "
+              style-hover="background:#f0f6f2"
+              ><span style="width: 8px; height: 8px; border-radius: 50%; background: #7cc49a"></span
+              >Bijna nieuw</a
+            >
+          </div>
+        </header>
 
-<main data-screen-label="Categorie" style="max-width:1320px;margin:0 auto;padding:28px 32px 72px">
-<div style="display:flex;gap:8px;font-size:13px;color:#5b6b62;flex-wrap:wrap"><a href="Shopesto%20Home.dc.html">Home</a><span>/</span><span>Deals</span><span>/</span><span style="color:#14281f">{{ title }}</span></div>
-<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:18px 0 28px;flex-wrap:wrap">
-<div style="display:flex;flex-direction:column;gap:6px">
-<h1 style="margin:0;font-size:clamp(34px,4vw,52px);letter-spacing:-.035em;font-weight:600;line-height:1">{{ title }}</h1>
-<span style="font-size:15px;color:#5b6b62">{{ countTxt }}</span>
-</div>
-<label style="display:flex;align-items:center;gap:10px;font-size:14px;color:#5b6b62">Sorteer op
-<select value="{{ sort }}" onChange="{{ onSort }}" style="height:44px;padding:0 16px;border-radius:999px;border:1px solid #d7e3da;background:#fff;font-size:14px;color:#14281f;cursor:pointer">
-<option value="pop">Populariteit</option>
-<option value="disc">Hoogste korting</option>
-<option value="low">Laagste prijs</option>
-<option value="high">Hoogste prijs</option>
-</select>
-</label>
-</div>
+        <main
+          data-screen-label="Categorie"
+          style="max-width: 1320px; margin: 0 auto; padding: 28px 32px 72px"
+        >
+          <div style="display: flex; gap: 8px; font-size: 13px; color: #5b6b62; flex-wrap: wrap">
+            <a href="Shopesto%20Home.dc.html">Home</a><span>/</span><span>Deals</span><span>/</span
+            ><span style="color: #14281f">{{ title }}</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-end;
+              gap: 20px;
+              margin: 18px 0 28px;
+              flex-wrap: wrap;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <h1
+                style="
+                  margin: 0;
+                  font-size: clamp(34px, 4vw, 52px);
+                  letter-spacing: -0.035em;
+                  font-weight: 600;
+                  line-height: 1;
+                "
+              >
+                {{ title }}
+              </h1>
+              <span style="font-size: 15px; color: #5b6b62">{{ countTxt }}</span>
+            </div>
+            <label
+              style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #5b6b62"
+              >Sorteer op
+              <select
+                value="{{ sort }}"
+                onChange="{{ onSort }}"
+                style="
+                  height: 44px;
+                  padding: 0 16px;
+                  border-radius: 999px;
+                  border: 1px solid #d7e3da;
+                  background: #fff;
+                  font-size: 14px;
+                  color: #14281f;
+                  cursor: pointer;
+                "
+              >
+                <option value="pop">Populariteit</option>
+                <option value="disc">Hoogste korting</option>
+                <option value="low">Laagste prijs</option>
+                <option value="high">Hoogste prijs</option>
+              </select>
+            </label>
+          </div>
 
-<div style="display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start">
-<aside style="flex:1 1 240px;max-width:280px;display:flex;flex-direction:column;gap:28px">
-<div style="display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3f8a68;margin-bottom:4px">Conditie</span>
-<sc-for list="{{ condOpts }}" as="o" hint-placeholder-count="3">
-<button onClick="{{ o.toggle }}" style="display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:4px 0;cursor:pointer;text-align:left;color:#14281f;font-size:15px">
-<span style="width:20px;height:20px;border-radius:6px;border:1.5px solid {{ o.boxBorder }};background:{{ o.boxBg }};display:grid;place-items:center;color:#fff;font-size:12px;flex-shrink:0">{{ o.check }}</span>
-<span style="flex:1">{{ o.label }}</span>
-<span style="font-size:13px;color:#5b6b62">{{ o.count }}</span>
-</button>
-</sc-for>
-</div>
-<div style="display:flex;flex-direction:column;gap:2px">
-<span style="font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3f8a68;margin-bottom:10px">Categorie</span>
-<sc-for list="{{ catOpts }}" as="o" hint-placeholder-count="7">
-<button onClick="{{ o.pick }}" style="display:flex;justify-content:space-between;background:{{ o.bg }};border:0;padding:9px 12px;border-radius:10px;cursor:pointer;text-align:left;color:#14281f;font-size:15px;font-weight:{{ o.weight }}" style-hover="background:#eef5f0"><span>{{ o.label }}</span><span style="font-size:13px;color:#5b6b62;font-weight:400">{{ o.count }}</span></button>
-</sc-for>
-</div>
-<div style="background:#f2f8f4;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px">
-<span style="font-weight:600;font-size:15px">Wat is bijna nieuw?</span>
-<span style="font-size:14px;line-height:1.5;color:#4c5e54">Gecontroleerde retouren en showmodellen. Getest, schoongemaakt en met 12 maanden garantie.</span>
-<a href="Shopesto%20Home.dc.html#conditie" style="font-size:14px;font-weight:500;margin-top:4px">Lees over onze labels →</a>
-</div>
-</aside>
+          <div style="display: flex; gap: 36px; flex-wrap: wrap; align-items: flex-start">
+            <aside
+              style="
+                flex: 1 1 240px;
+                max-width: 280px;
+                display: flex;
+                flex-direction: column;
+                gap: 28px;
+              "
+            >
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <span
+                  style="
+                    font-size: 13px;
+                    font-weight: 600;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                    color: #3f8a68;
+                    margin-bottom: 4px;
+                  "
+                  >Conditie</span
+                >
+                <sc-for list="{{ condOpts }}" as="o" hint-placeholder-count="3">
+                  <button
+                    onClick="{{ o.toggle }}"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 12px;
+                      background: transparent;
+                      border: 0;
+                      padding: 4px 0;
+                      cursor: pointer;
+                      text-align: left;
+                      color: #14281f;
+                      font-size: 15px;
+                    "
+                  >
+                    <span
+                      style="width:20px;height:20px;border-radius:6px;border:1.5px solid {{ o.boxBorder }};background:{{ o.boxBg }};display:grid;place-items:center;color:#fff;font-size:12px;flex-shrink:0"
+                      >{{ o.check }}</span
+                    >
+                    <span style="flex: 1">{{ o.label }}</span>
+                    <span style="font-size: 13px; color: #5b6b62">{{ o.count }}</span>
+                  </button>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <span
+                  style="
+                    font-size: 13px;
+                    font-weight: 600;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                    color: #3f8a68;
+                    margin-bottom: 10px;
+                  "
+                  >Categorie</span
+                >
+                <sc-for list="{{ catOpts }}" as="o" hint-placeholder-count="7">
+                  <button
+                    onClick="{{ o.pick }}"
+                    style="display:flex;justify-content:space-between;background:{{ o.bg }};border:0;padding:9px 12px;border-radius:10px;cursor:pointer;text-align:left;color:#14281f;font-size:15px;font-weight:{{ o.weight }}"
+                    style-hover="background:#eef5f0"
+                  >
+                    <span>{{ o.label }}</span
+                    ><span style="font-size: 13px; color: #5b6b62; font-weight: 400"
+                      >{{ o.count }}</span
+                    >
+                  </button>
+                </sc-for>
+              </div>
+              <div
+                style="
+                  background: #f2f8f4;
+                  border-radius: 20px;
+                  padding: 20px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                "
+              >
+                <span style="font-weight: 600; font-size: 15px">Wat is bijna nieuw?</span>
+                <span style="font-size: 14px; line-height: 1.5; color: #4c5e54"
+                  >Gecontroleerde retouren en showmodellen. Getest, schoongemaakt en met 12 maanden
+                  garantie.</span
+                >
+                <a
+                  href="Shopesto%20Home.dc.html#conditie"
+                  style="font-size: 14px; font-weight: 500; margin-top: 4px"
+                  >Lees over onze labels →</a
+                >
+              </div>
+            </aside>
 
-<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px">
-<sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<sc-for list="{{ chips }}" as="c" hint-placeholder-count="1">
-<button onClick="{{ c.remove }}" style="display:flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 14px;border-radius:999px;border:0;background:#e3f1e7;color:#1e5b43;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#d5eadc">{{ c.label }} <span style="font-size:15px;line-height:1">×</span></button>
-</sc-for>
-<button onClick="{{ clearAll }}" style="background:transparent;border:0;color:#5b6b62;font-size:13px;cursor:pointer;text-decoration:underline">Wis alles</button>
-</div>
-</sc-if>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px">
-<sc-for list="{{ products }}" as="p" hint-placeholder-count="9">
-<div style="background:#fff;border:1px solid #e6ece7;border-radius:24px;padding:10px;display:flex;flex-direction:column;transition:border-color .2s, box-shadow .2s" style-hover="border-color:#c6dfcf;box-shadow:0 12px 32px -18px rgba(20,60,40,.25)">
-<a href="{{ p.href }}" style="position:relative;aspect-ratio:1.1;border-radius:18px;background:repeating-linear-gradient(135deg,#ecf3ee 0 10px,#f3f8f4 10px 20px);display:grid;place-items:center">
-<span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6a8a76">productfoto</span>
-<div style="position:absolute;top:12px;left:12px">
-<sc-if value="{{ p.isNew }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:#1e5b43;color:#fff;padding:5px 10px;border-radius:999px">Nieuw</span></sc-if>
-<sc-if value="{{ p.isUsed }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:#d5ecdd;color:#1e5b43;padding:5px 10px;border-radius:999px">{{ p.condLabel }}</span></sc-if>
-</div>
-<span style="position:absolute;top:12px;right:12px;font-size:13px;font-weight:700;background:#fff;color:#1e5b43;padding:5px 10px;border-radius:999px">−{{ p.pct }}%</span>
-</a>
-<div style="padding:16px 10px 10px;display:flex;flex-direction:column;gap:10px;flex:1">
-<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#5b6b62"><span>{{ p.sub }}</span><span><span style="color:#2f7a55">★</span> {{ p.rating }} ({{ p.reviews }})</span></div>
-<a href="{{ p.href }}" style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty;min-height:42px;color:#14281f">{{ p.name }}</a>
-<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:24px;font-weight:700;letter-spacing:-.03em">{{ p.priceTxt }}</span><span style="font-size:14px;color:#7b8a81;text-decoration:line-through">{{ p.oldTxt }}</span></div>
-<sc-if value="{{ p.hasAlt }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#1e5b43">{{ p.altTxt }}</span></sc-if>
-<button onClick="{{ p.onAdd }}" style="margin-top:auto;height:46px;border-radius:999px;border:1px solid #1e5b43;background:#fff;color:#1e5b43;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,color .15s" style-hover="background:#1e5b43;color:#fff">In winkelmand</button>
-</div>
-</div>
-</sc-for>
-</div>
-<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="background:#f2f8f4;border-radius:24px;padding:56px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
-<span style="font-size:22px;font-weight:600">Geen deals gevonden</span>
-<span style="font-size:15px;color:#5b6b62">Pas je filters aan of bekijk alle deals.</span>
-<button onClick="{{ clearAll }}" style="margin-top:8px;height:46px;padding:0 22px;border-radius:999px;border:0;background:#1e5b43;color:#fff;font-size:14px;font-weight:500;cursor:pointer">Wis filters</button>
-</div>
-</sc-if>
-</div>
-</div>
-</main>
+            <div
+              style="
+                flex: 999 1 520px;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+              "
+            >
+              <sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                  <sc-for list="{{ chips }}" as="c" hint-placeholder-count="1">
+                    <button
+                      onClick="{{ c.remove }}"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        height: 34px;
+                        padding: 0 12px 0 14px;
+                        border-radius: 999px;
+                        border: 0;
+                        background: #e3f1e7;
+                        color: #1e5b43;
+                        font-size: 13px;
+                        font-weight: 500;
+                        cursor: pointer;
+                      "
+                      style-hover="background:#d5eadc"
+                    >
+                      {{ c.label }} <span style="font-size: 15px; line-height: 1">×</span>
+                    </button>
+                  </sc-for>
+                  <button
+                    onClick="{{ clearAll }}"
+                    style="
+                      background: transparent;
+                      border: 0;
+                      color: #5b6b62;
+                      font-size: 13px;
+                      cursor: pointer;
+                      text-decoration: underline;
+                    "
+                  >
+                    Wis alles
+                  </button>
+                </div>
+              </sc-if>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                  gap: 18px;
+                "
+              >
+                <sc-for list="{{ products }}" as="p" hint-placeholder-count="9">
+                  <div
+                    style="
+                      background: #fff;
+                      border: 1px solid #e6ece7;
+                      border-radius: 24px;
+                      padding: 10px;
+                      display: flex;
+                      flex-direction: column;
+                      transition:
+                        border-color 0.2s,
+                        box-shadow 0.2s;
+                    "
+                    style-hover="border-color:#c6dfcf;box-shadow:0 12px 32px -18px rgba(20,60,40,.25)"
+                  >
+                    <a
+                      href="{{ p.href }}"
+                      style="
+                        position: relative;
+                        aspect-ratio: 1.1;
+                        border-radius: 18px;
+                        background: repeating-linear-gradient(
+                          135deg,
+                          #ecf3ee 0 10px,
+                          #f3f8f4 10px 20px
+                        );
+                        display: grid;
+                        place-items: center;
+                      "
+                    >
+                      <span
+                        style="
+                          font-family: 'Geist Mono', monospace;
+                          font-size: 11px;
+                          color: #6a8a76;
+                        "
+                        >productfoto</span
+                      >
+                      <div style="position: absolute; top: 12px; left: 12px">
+                        <sc-if value="{{ p.isNew }}" hint-placeholder-val="{{ true }}"
+                          ><span
+                            style="
+                              font-size: 11px;
+                              font-weight: 600;
+                              letter-spacing: 0.04em;
+                              text-transform: uppercase;
+                              background: #1e5b43;
+                              color: #fff;
+                              padding: 5px 10px;
+                              border-radius: 999px;
+                            "
+                            >Nieuw</span
+                          ></sc-if
+                        >
+                        <sc-if value="{{ p.isUsed }}" hint-placeholder-val="{{ false }}"
+                          ><span
+                            style="
+                              font-size: 11px;
+                              font-weight: 600;
+                              letter-spacing: 0.04em;
+                              text-transform: uppercase;
+                              background: #d5ecdd;
+                              color: #1e5b43;
+                              padding: 5px 10px;
+                              border-radius: 999px;
+                            "
+                            >{{ p.condLabel }}</span
+                          ></sc-if
+                        >
+                      </div>
+                      <span
+                        style="
+                          position: absolute;
+                          top: 12px;
+                          right: 12px;
+                          font-size: 13px;
+                          font-weight: 700;
+                          background: #fff;
+                          color: #1e5b43;
+                          padding: 5px 10px;
+                          border-radius: 999px;
+                        "
+                        >−{{ p.pct }}%</span
+                      >
+                    </a>
+                    <div
+                      style="
+                        padding: 16px 10px 10px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 10px;
+                        flex: 1;
+                      "
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          justify-content: space-between;
+                          gap: 8px;
+                          font-size: 13px;
+                          color: #5b6b62;
+                        "
+                      >
+                        <span>{{ p.sub }}</span
+                        ><span
+                          ><span style="color: #2f7a55">★</span> {{ p.rating }} ({{ p.reviews
+                          }})</span
+                        >
+                      </div>
+                      <a
+                        href="{{ p.href }}"
+                        style="
+                          font-size: 16px;
+                          font-weight: 600;
+                          line-height: 1.3;
+                          letter-spacing: -0.01em;
+                          text-wrap: pretty;
+                          min-height: 42px;
+                          color: #14281f;
+                        "
+                        >{{ p.name }}</a
+                      >
+                      <div style="display: flex; align-items: baseline; gap: 8px">
+                        <span style="font-size: 24px; font-weight: 700; letter-spacing: -0.03em"
+                          >{{ p.priceTxt }}</span
+                        ><span
+                          style="font-size: 14px; color: #7b8a81; text-decoration: line-through"
+                          >{{ p.oldTxt }}</span
+                        >
+                      </div>
+                      <sc-if value="{{ p.hasAlt }}" hint-placeholder-val="{{ false }}"
+                        ><span style="font-size: 13px; color: #1e5b43">{{ p.altTxt }}</span></sc-if
+                      >
+                      <button
+                        onClick="{{ p.onAdd }}"
+                        style="
+                          margin-top: auto;
+                          height: 46px;
+                          border-radius: 999px;
+                          border: 1px solid #1e5b43;
+                          background: #fff;
+                          color: #1e5b43;
+                          font-size: 14px;
+                          font-weight: 600;
+                          cursor: pointer;
+                          transition:
+                            background 0.15s,
+                            color 0.15s;
+                        "
+                        style-hover="background:#1e5b43;color:#fff"
+                      >
+                        In winkelmand
+                      </button>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+                <div
+                  style="
+                    background: #f2f8f4;
+                    border-radius: 24px;
+                    padding: 56px 32px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 12px;
+                    text-align: center;
+                  "
+                >
+                  <span style="font-size: 22px; font-weight: 600">Geen deals gevonden</span>
+                  <span style="font-size: 15px; color: #5b6b62"
+                    >Pas je filters aan of bekijk alle deals.</span
+                  >
+                  <button
+                    onClick="{{ clearAll }}"
+                    style="
+                      margin-top: 8px;
+                      height: 46px;
+                      padding: 0 22px;
+                      border-radius: 999px;
+                      border: 0;
+                      background: #1e5b43;
+                      color: #fff;
+                      font-size: 14px;
+                      font-weight: 500;
+                      cursor: pointer;
+                    "
+                  >
+                    Wis filters
+                  </button>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </main>
 
-<footer style="border-top:1px solid #e6ece7;background:#fafcfa">
-<div style="max-width:1320px;margin:0 auto;padding:28px 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#5b6b62"><span>© 2026 Shopesto</span><span>Privacy · Voorwaarden · Cookies</span></div>
-</footer>
+        <footer style="border-top: 1px solid #e6ece7; background: #fafcfa">
+          <div
+            style="
+              max-width: 1320px;
+              margin: 0 auto;
+              padding: 28px 32px;
+              display: flex;
+              justify-content: space-between;
+              gap: 16px;
+              flex-wrap: wrap;
+              font-size: 13px;
+              color: #5b6b62;
+            "
+          >
+            <span>© 2026 Shopesto</span><span>Privacy · Voorwaarden · Cookies</span>
+          </div>
+        </footer>
 
-<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
-<div style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;background:#14281f;color:#fff;border-radius:999px;padding:12px 12px 12px 22px;display:flex;align-items:center;gap:16px;font-size:14px;box-shadow:0 16px 40px -16px rgba(0,0,0,.4)">
-<span><span style="color:#9fdcb5">✓</span> Toegevoegd aan winkelmand</span>
-<a href="Shopesto%20Winkelmand.dc.html" style="background:#dcefe2;color:#14281f;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px">Naar winkelmand</a>
-</div>
-</sc-if>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  constructor(p) {
-    super(p);
-    const q = new URLSearchParams(window.location.search);
-    const cond = q.get('cond');
-    this.state = { ready: !!window.SHOPESTO, cat: q.get('cat') || 'Alle', conds: cond === 'used' ? ['A', 'B'] : cond === 'new' ? ['new'] : [], sort: 'pop', toast: false };
-  }
-  componentDidMount() {
-    const go = () => window.SHOPESTO ? this.setState({ ready: true }) : (this.w = setTimeout(go, 30));
-    go();
-    this.h = () => this.forceUpdate();
-    window.addEventListener('shopesto-cart', this.h);
-    window.addEventListener('storage', this.h);
-  }
-  componentWillUnmount() { clearTimeout(this.w); clearTimeout(this.tt); window.removeEventListener('shopesto-cart', this.h); window.removeEventListener('storage', this.h); }
-  renderVals() {
-    const S = window.SHOPESTO;
-    const { cat, conds, sort } = this.state;
-    const title = cat === 'Alle' ? (conds.length === 2 && !conds.includes('new') ? 'Bijna nieuw' : 'Alle deals') : cat;
-    const base = { title, sort, cartCount: 0, condOpts: [], catOpts: [], products: [], chips: [], hasChips: false, isEmpty: false, countTxt: '', toastOn: false, onSort: () => {}, clearAll: () => {} };
-    if (!S) return base;
-    const toggle = c => this.setState(s => ({ conds: s.conds.includes(c) ? s.conds.filter(x => x !== c) : [...s.conds, c] }));
-    const inCat = S.products.filter(p => cat === 'Alle' || p.cat === cat);
-    const condOpts = ['new', 'A', 'B'].map(c => {
-      const on = conds.includes(c);
-      return { label: S.COND[c].label, count: inCat.filter(p => p.offers[c]).length, check: on ? '✓' : '', boxBg: on ? '#1e5b43' : '#fff', boxBorder: on ? '#1e5b43' : '#c5d4ca', toggle: () => toggle(c) };
-    });
-    const cats = ['Alle', 'Elektronica', 'Huishouden', 'Keuken', 'Verzorging', 'Tuin & klussen', 'Sport'];
-    const catOpts = cats.map(c => ({ label: c === 'Alle' ? 'Alle categorieën' : c, count: c === 'Alle' ? S.products.length : S.products.filter(p => p.cat === c).length, bg: c === cat ? '#e3f1e7' : 'transparent', weight: c === cat ? 600 : 400, pick: () => this.setState({ cat: c }) }));
-    let list = inCat.map(p => {
-      const avail = Object.keys(p.offers).filter(c => !conds.length || conds.includes(c));
-      if (!avail.length) return null;
-      const c = avail.includes(p.primary) ? p.primary : avail[0];
-      const o = p.offers[c];
-      const others = Object.keys(p.offers).filter(k => k !== c);
-      const minOther = others.length ? Math.min(...others.map(k => p.offers[k].price)) : null;
-      const usedOthers = others.filter(k => k !== 'new');
-      let altTxt = '';
-      if (c === 'new' && usedOthers.length) altTxt = 'Ook bijna nieuw vanaf ' + S.eur(Math.min(...usedOthers.map(k => p.offers[k].price)));
-      else if (c !== 'new' && p.offers.new) altTxt = 'Ook nieuw voor ' + S.eur(p.offers.new.price);
-      return { ...p, cond: c, price: o.price, isNew: c === 'new', isUsed: c !== 'new', condLabel: S.COND[c].label, priceTxt: S.eur(o.price), oldTxt: S.eur(p.old), pct: S.pct(o.price, p.old), hasAlt: !!altTxt, altTxt, href: 'Shopesto%20Product.dc.html?id=' + p.id + '&c=' + c,
-        onAdd: () => { S.add(p.id, c, 1); clearTimeout(this.tt); this.setState({ toast: true }); this.tt = setTimeout(() => this.setState({ toast: false }), 2400); } };
-    }).filter(Boolean);
-    const sorters = { pop: (a, b) => b.sold - a.sold, disc: (a, b) => b.pct - a.pct, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price };
-    list.sort(sorters[sort]);
-    const chips = [];
-    if (cat !== 'Alle') chips.push({ label: cat, remove: () => this.setState({ cat: 'Alle' }) });
-    conds.forEach(c => chips.push({ label: S.COND[c].label, remove: () => toggle(c) }));
-    return {
-      ...base, cartCount: S.count(), condOpts, catOpts, products: list, chips, hasChips: chips.length > 0, isEmpty: list.length === 0,
-      countTxt: list.length + (list.length === 1 ? ' deal' : ' deals'),
-      onSort: e => this.setState({ sort: e.target.value }),
-      clearAll: () => this.setState({ cat: 'Alle', conds: [] }),
-      toastOn: this.state.toast
-    };
-  }
-}
-</script>
-</body>
+        <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+          <div
+            style="
+              position: fixed;
+              left: 50%;
+              bottom: 28px;
+              transform: translateX(-50%);
+              z-index: 50;
+              background: #14281f;
+              color: #fff;
+              border-radius: 999px;
+              padding: 12px 12px 12px 22px;
+              display: flex;
+              align-items: center;
+              gap: 16px;
+              font-size: 14px;
+              box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.4);
+            "
+          >
+            <span><span style="color: #9fdcb5">✓</span> Toegevoegd aan winkelmand</span>
+            <a
+              href="Shopesto%20Winkelmand.dc.html"
+              style="
+                background: #dcefe2;
+                color: #14281f;
+                border-radius: 999px;
+                padding: 8px 14px;
+                font-weight: 600;
+                font-size: 13px;
+              "
+              >Naar winkelmand</a
+            >
+          </div>
+        </sc-if>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script>
+      class Component extends DCLogic {
+        constructor(p) {
+          super(p);
+          const q = new URLSearchParams(window.location.search);
+          const cond = q.get('cond');
+          this.state = { ready: !!window.SHOPESTO, cat: q.get('cat') || 'Alle', conds: cond === 'used' ? ['A', 'B'] : cond === 'new' ? ['new'] : [], sort: 'pop', toast: false };
+        }
+        componentDidMount() {
+          const go = () => window.SHOPESTO ? this.setState({ ready: true }) : (this.w = setTimeout(go, 30));
+          go();
+          this.h = () => this.forceUpdate();
+          window.addEventListener('shopesto-cart', this.h);
+          window.addEventListener('storage', this.h);
+        }
+        componentWillUnmount() { clearTimeout(this.w); clearTimeout(this.tt); window.removeEventListener('shopesto-cart', this.h); window.removeEventListener('storage', this.h); }
+        renderVals() {
+          const S = window.SHOPESTO;
+          const { cat, conds, sort } = this.state;
+          const title = cat === 'Alle' ? (conds.length === 2 && !conds.includes('new') ? 'Bijna nieuw' : 'Alle deals') : cat;
+          const base = { title, sort, cartCount: 0, condOpts: [], catOpts: [], products: [], chips: [], hasChips: false, isEmpty: false, countTxt: '', toastOn: false, onSort: () => {}, clearAll: () => {} };
+          if (!S) return base;
+          const toggle = c => this.setState(s => ({ conds: s.conds.includes(c) ? s.conds.filter(x => x !== c) : [...s.conds, c] }));
+          const inCat = S.products.filter(p => cat === 'Alle' || p.cat === cat);
+          const condOpts = ['new', 'A', 'B'].map(c => {
+            const on = conds.includes(c);
+            return { label: S.COND[c].label, count: inCat.filter(p => p.offers[c]).length, check: on ? '✓' : '', boxBg: on ? '#1e5b43' : '#fff', boxBorder: on ? '#1e5b43' : '#c5d4ca', toggle: () => toggle(c) };
+          });
+          const cats = ['Alle', 'Elektronica', 'Huishouden', 'Keuken', 'Verzorging', 'Tuin & klussen', 'Sport'];
+          const catOpts = cats.map(c => ({ label: c === 'Alle' ? 'Alle categorieën' : c, count: c === 'Alle' ? S.products.length : S.products.filter(p => p.cat === c).length, bg: c === cat ? '#e3f1e7' : 'transparent', weight: c === cat ? 600 : 400, pick: () => this.setState({ cat: c }) }));
+          let list = inCat.map(p => {
+            const avail = Object.keys(p.offers).filter(c => !conds.length || conds.includes(c));
+            if (!avail.length) return null;
+            const c = avail.includes(p.primary) ? p.primary : avail[0];
+            const o = p.offers[c];
+            const others = Object.keys(p.offers).filter(k => k !== c);
+            const minOther = others.length ? Math.min(...others.map(k => p.offers[k].price)) : null;
+            const usedOthers = others.filter(k => k !== 'new');
+            let altTxt = '';
+            if (c === 'new' && usedOthers.length) altTxt = 'Ook bijna nieuw vanaf ' + S.eur(Math.min(...usedOthers.map(k => p.offers[k].price)));
+            else if (c !== 'new' && p.offers.new) altTxt = 'Ook nieuw voor ' + S.eur(p.offers.new.price);
+            return { ...p, cond: c, price: o.price, isNew: c === 'new', isUsed: c !== 'new', condLabel: S.COND[c].label, priceTxt: S.eur(o.price), oldTxt: S.eur(p.old), pct: S.pct(o.price, p.old), hasAlt: !!altTxt, altTxt, href: 'Shopesto%20Product.dc.html?id=' + p.id + '&c=' + c,
+              onAdd: () => { S.add(p.id, c, 1); clearTimeout(this.tt); this.setState({ toast: true }); this.tt = setTimeout(() => this.setState({ toast: false }), 2400); } };
+          }).filter(Boolean);
+          const sorters = { pop: (a, b) => b.sold - a.sold, disc: (a, b) => b.pct - a.pct, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price };
+          list.sort(sorters[sort]);
+          const chips = [];
+          if (cat !== 'Alle') chips.push({ label: cat, remove: () => this.setState({ cat: 'Alle' }) });
+          conds.forEach(c => chips.push({ label: S.COND[c].label, remove: () => toggle(c) }));
+          return {
+            ...base, cartCount: S.count(), condOpts, catOpts, products: list, chips, hasChips: chips.length > 0, isEmpty: list.length === 0,
+            countTxt: list.length + (list.length === 1 ? ' deal' : ' deals'),
+            onSort: e => this.setState({ sort: e.target.value }),
+            clearAll: () => this.setState({ cat: 'Alle', conds: [] }),
+            toastOn: this.state.toast
+          };
+        }
+      }
+    </script>
+  </body>
 </html>

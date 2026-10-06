@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.vercel/
+public/
+app/fonts/
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo
+.env*

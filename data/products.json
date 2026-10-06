@@ -25,22 +25,10 @@
     },
     "desc": "Over-ear koptelefoon met actieve ruisonderdrukking, tot 30 uur accuduur en snelladen. Comfortabele kussens voor lange sessies.",
     "specs": [
-      [
-        "Accuduur",
-        "Tot 30 uur"
-      ],
-      [
-        "Verbinding",
-        "Bluetooth 5.3"
-      ],
-      [
-        "Ruisonderdrukking",
-        "Actief (ANC)"
-      ],
-      [
-        "Gewicht",
-        "ca. 220 g"
-      ]
+      ["Accuduur", "Tot 30 uur"],
+      ["Verbinding", "Bluetooth 5.3"],
+      ["Ruisonderdrukking", "Actief (ANC)"],
+      ["Gewicht", "ca. 220 g"]
     ]
   },
   {
@@ -69,22 +57,10 @@
     },
     "desc": "Ruime airfryer voor 4 tot 6 personen met 8 programma’s, digitaal display en vaatwasserbestendige mand.",
     "specs": [
-      [
-        "Inhoud",
-        "5,5 liter"
-      ],
-      [
-        "Vermogen",
-        "1700 W"
-      ],
-      [
-        "Programma’s",
-        "8"
-      ],
-      [
-        "Vaatwasserbestendig",
-        "Ja"
-      ]
+      ["Inhoud", "5,5 liter"],
+      ["Vermogen", "1700 W"],
+      ["Programma’s", "8"],
+      ["Vaatwasserbestendig", "Ja"]
     ]
   },
   {
@@ -109,22 +85,10 @@
     },
     "desc": "Sporthorloge met ingebouwde GPS, hartslag- en slaapmeting en meer dan 100 sportprofielen. Spatwaterbestendig volgens 3 ATM.",
     "specs": [
-      [
-        "Accuduur",
-        "Tot 5 dagen bij normaal gebruik"
-      ],
-      [
-        "GPS",
-        "Ingebouwd"
-      ],
-      [
-        "Waterbestendig",
-        "3 ATM"
-      ],
-      [
-        "Scherm",
-        "1,4\" AMOLED"
-      ]
+      ["Accuduur", "Tot 5 dagen bij normaal gebruik"],
+      ["GPS", "Ingebouwd"],
+      ["Waterbestendig", "3 ATM"],
+      ["Scherm", "1,4\" AMOLED"]
     ]
   },
   {
@@ -153,22 +117,10 @@
     },
     "desc": "Lichte steelstofzuiger die je ombouwt tot kruimelzuiger. Tot 45 minuten zuigen op één lading.",
     "specs": [
-      [
-        "Looptijd",
-        "Tot 45 min"
-      ],
-      [
-        "Gewicht",
-        "ca. 2,4 kg"
-      ],
-      [
-        "Opvangbak",
-        "0,6 liter"
-      ],
-      [
-        "Laadtijd",
-        "3,5 uur"
-      ]
+      ["Looptijd", "Tot 45 min"],
+      ["Gewicht", "ca. 2,4 kg"],
+      ["Opvangbak", "0,6 liter"],
+      ["Laadtijd", "3,5 uur"]
     ]
   },
   {
@@ -197,22 +149,10 @@
     },
     "desc": "Halfautomatische espressomachine met 15 bar pomp en stoompijpje voor cappuccino en latte macchiato.",
     "specs": [
-      [
-        "Pompdruk",
-        "15 bar"
-      ],
-      [
-        "Waterreservoir",
-        "1,2 liter"
-      ],
-      [
-        "Melkopschuimer",
-        "Stoompijpje"
-      ],
-      [
-        "Koffie",
-        "Gemalen koffie"
-      ]
+      ["Pompdruk", "15 bar"],
+      ["Waterreservoir", "1,2 liter"],
+      ["Melkopschuimer", "Stoompijpje"],
+      ["Koffie", "Gemalen koffie"]
     ]
   },
   {
@@ -233,22 +173,10 @@
     },
     "desc": "Sonische tandenborstel met drukcontrole, 4 poetsstanden en een app die je poetsgedrag bijhoudt.",
     "specs": [
-      [
-        "Standen",
-        "4"
-      ],
-      [
-        "Accuduur",
-        "Tot 2 weken bij normaal gebruik"
-      ],
-      [
-        "Drukcontrole",
-        "Ja"
-      ],
-      [
-        "Opzetborstels",
-        "2 meegeleverd"
-      ]
+      ["Standen", "4"],
+      ["Accuduur", "Tot 2 weken bij normaal gebruik"],
+      ["Drukcontrole", "Ja"],
+      ["Opzetborstels", "2 meegeleverd"]
     ]
   },
   {
@@ -277,22 +205,10 @@
     },
     "desc": "Compacte speaker met krachtig geluid, 15 uur speeltijd en waterdicht volgens IP67.",
     "specs": [
-      [
-        "Speeltijd",
-        "15 uur"
-      ],
-      [
-        "Waterdicht",
-        "IP67"
-      ],
-      [
-        "Verbinding",
-        "Bluetooth 5.0"
-      ],
-      [
-        "Gewicht",
-        "ca. 540 g"
-      ]
+      ["Speeltijd", "15 uur"],
+      ["Waterdicht", "IP67"],
+      ["Verbinding", "Bluetooth 5.0"],
+      ["Gewicht", "ca. 540 g"]
     ]
   },
   {
@@ -317,22 +233,10 @@
     },
     "desc": "Krachtige schroefboormachine met 2 accu’s, snellader en koffer. Ideaal voor klussen in en om het huis.",
     "specs": [
-      [
-        "Spanning",
-        "18 V"
-      ],
-      [
-        "Accu’s",
-        "2 × 2,0 Ah"
-      ],
-      [
-        "Koppel",
-        "45 Nm"
-      ],
-      [
-        "Inclusief",
-        "Koffer en lader"
-      ]
+      ["Spanning", "18 V"],
+      ["Accu’s", "2 × 2,0 Ah"],
+      ["Koppel", "45 Nm"],
+      ["Inclusief", "Koffer en lader"]
     ]
   },
   {
@@ -361,22 +265,10 @@
     },
     "desc": "Zuigt en dweilt in één keer, met laser-navigatie, app-bediening en automatische terugkeer naar het laadstation.",
     "specs": [
-      [
-        "Navigatie",
-        "Laser (LiDAR)"
-      ],
-      [
-        "Looptijd",
-        "Tot 150 min"
-      ],
-      [
-        "Dweilfunctie",
-        "Ja"
-      ],
-      [
-        "App",
-        "Ja"
-      ]
+      ["Navigatie", "Laser (LiDAR)"],
+      ["Looptijd", "Tot 150 min"],
+      ["Dweilfunctie", "Ja"],
+      ["App", "Ja"]
     ]
   },
   {
@@ -401,22 +293,10 @@
     },
     "desc": "Blender met 1200 W motor en glazen kan voor smoothies, soepen en crushed ice.",
     "specs": [
-      [
-        "Vermogen",
-        "1200 W"
-      ],
-      [
-        "Inhoud",
-        "1,8 liter"
-      ],
-      [
-        "Kan",
-        "Glas"
-      ],
-      [
-        "Snelheden",
-        "6 + pulse"
-      ]
+      ["Vermogen", "1200 W"],
+      ["Inhoud", "1,8 liter"],
+      ["Kan", "Glas"],
+      ["Snelheden", "6 + pulse"]
     ]
   },
   {
@@ -441,22 +321,10 @@
     },
     "desc": "Lichte haardroger met ionentechnologie tegen pluizig haar, 3 warmtestanden en koude knop.",
     "specs": [
-      [
-        "Vermogen",
-        "2200 W"
-      ],
-      [
-        "Standen",
-        "3 warmte, 2 snelheid"
-      ],
-      [
-        "Ionen",
-        "Ja"
-      ],
-      [
-        "Opzetstukken",
-        "Diffuser en blaasmond"
-      ]
+      ["Vermogen", "2200 W"],
+      ["Standen", "3 warmte, 2 snelheid"],
+      ["Ionen", "Ja"],
+      ["Opzetstukken", "Diffuser en blaasmond"]
     ]
   },
   {
@@ -481,22 +349,10 @@
     },
     "desc": "Slanke tracker voor stappen, hartslag en slaap. Tot 14 dagen accuduur en meldingen van je telefoon.",
     "specs": [
-      [
-        "Accuduur",
-        "Tot 14 dagen"
-      ],
-      [
-        "Waterdicht",
-        "5 ATM"
-      ],
-      [
-        "Hartslag",
-        "24/7"
-      ],
-      [
-        "Scherm",
-        "Kleur"
-      ]
+      ["Accuduur", "Tot 14 dagen"],
+      ["Waterdicht", "5 ATM"],
+      ["Hartslag", "24/7"],
+      ["Scherm", "Kleur"]
     ]
   },
   {
@@ -525,22 +381,10 @@
     },
     "desc": "Hogedrukreiniger voor terras, auto en tuinmeubels, met slanghaspel en terrasreiniger.",
     "specs": [
-      [
-        "Druk",
-        "135 bar"
-      ],
-      [
-        "Vermogen",
-        "1800 W"
-      ],
-      [
-        "Slang",
-        "8 meter"
-      ],
-      [
-        "Inclusief",
-        "Terrasreiniger"
-      ]
+      ["Druk", "135 bar"],
+      ["Vermogen", "1800 W"],
+      ["Slang", "8 meter"],
+      ["Inclusief", "Terrasreiniger"]
     ]
   },
   {
@@ -561,22 +405,10 @@
     },
     "desc": "Antislip yogamat van 10 mm voor extra comfort bij yoga, pilates en stretchen.",
     "specs": [
-      [
-        "Dikte",
-        "10 mm"
-      ],
-      [
-        "Afmeting",
-        "183 × 61 cm"
-      ],
-      [
-        "Materiaal",
-        "NBR"
-      ],
-      [
-        "Inclusief",
-        "Draagband"
-      ]
+      ["Dikte", "10 mm"],
+      ["Afmeting", "183 × 61 cm"],
+      ["Materiaal", "NBR"],
+      ["Inclusief", "Draagband"]
     ]
   },
   {
@@ -605,22 +437,10 @@
     },
     "desc": "Twee inklapbare aluminium standaards waarmee je laptops op een prettige kijkhoogte zet. Met antislipvlakken en verstelbare hoek.",
     "specs": [
-      [
-        "Materiaal",
-        "Aluminium"
-      ],
-      [
-        "Aantal",
-        "2 standaards"
-      ],
-      [
-        "Hoek",
-        "Verstelbaar"
-      ],
-      [
-        "Opvouwbaar",
-        "Ja"
-      ]
+      ["Materiaal", "Aluminium"],
+      ["Aantal", "2 standaards"],
+      ["Hoek", "Verstelbaar"],
+      ["Opvouwbaar", "Ja"]
     ]
   },
   {
@@ -649,22 +469,10 @@
     },
     "desc": "Stille luchtreiniger met meerdere ventilatiestanden en vervangbaar filter voor kleine woon- of slaapkamers.",
     "specs": [
-      [
-        "Geschikt voor",
-        "Tot 25 m²"
-      ],
-      [
-        "Filter",
-        "Vervangbaar"
-      ],
-      [
-        "Standen",
-        "3"
-      ],
-      [
-        "Timer",
-        "Ja"
-      ]
+      ["Geschikt voor", "Tot 25 m²"],
+      ["Filter", "Vervangbaar"],
+      ["Standen", "3"],
+      ["Timer", "Ja"]
     ]
   },
   {
@@ -693,22 +501,10 @@
     },
     "desc": "Glazen waterkoker met verlichte kan, automatische uitschakeling en draaibare basis voor dagelijks gebruik.",
     "specs": [
-      [
-        "Inhoud",
-        "1,7 liter"
-      ],
-      [
-        "Vermogen",
-        "2200 W"
-      ],
-      [
-        "Uitschakeling",
-        "Automatisch"
-      ],
-      [
-        "Basis",
-        "360° draaibaar"
-      ]
+      ["Inhoud", "1,7 liter"],
+      ["Vermogen", "2200 W"],
+      ["Uitschakeling", "Automatisch"],
+      ["Basis", "360° draaibaar"]
     ]
   },
   {
@@ -729,22 +525,10 @@
     },
     "desc": "Draadloos scheerapparaat met drie meebewegende scheerkoppen en afspoelbare behuizing.",
     "specs": [
-      [
-        "Scheerkoppen",
-        "3"
-      ],
-      [
-        "Gebruik",
-        "Draadloos"
-      ],
-      [
-        "Reiniging",
-        "Afspoelbaar"
-      ],
-      [
-        "Accuduur",
-        "Tot 50 min"
-      ]
+      ["Scheerkoppen", "3"],
+      ["Gebruik", "Draadloos"],
+      ["Reiniging", "Afspoelbaar"],
+      ["Accuduur", "Tot 50 min"]
     ]
   },
   {
@@ -773,22 +557,10 @@
     },
     "desc": "Drie tuinlampen op zonne-energie met grondpennen. Ze schakelen bij schemer automatisch in.",
     "specs": [
-      [
-        "Aantal",
-        "3 lampen"
-      ],
-      [
-        "Voeding",
-        "Zonne-energie"
-      ],
-      [
-        "Schakelaar",
-        "Automatisch"
-      ],
-      [
-        "Plaatsing",
-        "Grondpen"
-      ]
+      ["Aantal", "3 lampen"],
+      ["Voeding", "Zonne-energie"],
+      ["Schakelaar", "Automatisch"],
+      ["Plaatsing", "Grondpen"]
     ]
   },
   {
@@ -817,22 +589,10 @@
     },
     "desc": "Set van twee dumbbells met verwisselbare halterschijven voor krachttraining thuis.",
     "specs": [
-      [
-        "Aantal",
-        "2 dumbbells"
-      ],
-      [
-        "Gewicht",
-        "Totaal 20 kg, verstelbaar"
-      ],
-      [
-        "Materiaal",
-        "Metaal en kunststof"
-      ],
-      [
-        "Sluiting",
-        "Schroefsluiting"
-      ]
+      ["Aantal", "2 dumbbells"],
+      ["Gewicht", "Totaal 20 kg, verstelbaar"],
+      ["Materiaal", "Metaal en kunststof"],
+      ["Sluiting", "Schroefsluiting"]
     ]
   },
   {
@@ -861,22 +621,10 @@
     },
     "desc": "Compact laadstation met drie draadloze laadplekken voor compatibele telefoon, horloge en oordopjes.",
     "specs": [
-      [
-        "Laadplekken",
-        "3"
-      ],
-      [
-        "Techniek",
-        "Draadloos"
-      ],
-      [
-        "Aansluiting",
-        "USB-C"
-      ],
-      [
-        "Kleur",
-        "Zwart"
-      ]
+      ["Laadplekken", "3"],
+      ["Techniek", "Draadloos"],
+      ["Aansluiting", "USB-C"],
+      ["Kleur", "Zwart"]
     ]
   },
   {
@@ -901,22 +649,10 @@
     },
     "desc": "Kleine elektrische rijstkoker met antiaanbakpan en warmhoudfunctie voor snelle maaltijden.",
     "specs": [
-      [
-        "Inhoud",
-        "0,8 liter"
-      ],
-      [
-        "Porties",
-        "1 tot 2"
-      ],
-      [
-        "Warmhouden",
-        "Ja"
-      ],
-      [
-        "Binnenpan",
-        "Uitneembaar"
-      ]
+      ["Inhoud", "0,8 liter"],
+      ["Porties", "1 tot 2"],
+      ["Warmhouden", "Ja"],
+      ["Binnenpan", "Uitneembaar"]
     ]
   }
 ]
