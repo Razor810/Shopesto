@@ -4,7 +4,7 @@ import {Condition,Product,conditionLabels,discount,euros} from '@/lib/store';
 import {useCart} from './cart-provider';
 import {ProductVisual} from './product-visual';
 import {ProductSlideshow} from './product-slideshow';
-export function ProductCard({product,condition,autoSlide=false}:{product:Product;condition?:Condition;autoSlide?:boolean}){
+export function ProductCard({product,condition,autoSlide=true}:{product:Product;condition?:Condition;autoSlide?:boolean}){
  const {add}=useCart();const c=condition&&product.offers[condition]?condition:product.primary;const offer=product.offers[c]!;
  return <article className="product-card"><Link href={`/product/${product.id}?c=${c}`} className="photo">{autoSlide?<ProductSlideshow id={product.id} name={product.name}/>:<ProductVisual id={product.id} name={product.name}/>}<span className="photo-badge">{conditionLabels[c]}</span><span className="discount">−{discount(offer.price,product.old)}%</span></Link><div className="card-copy"><div className="meta"><span>{product.sub}</span><span>★ {product.rating} ({product.reviews})</span></div><Link href={`/product/${product.id}?c=${c}`} className="card-name">{product.name}</Link><div className="price"><strong>{euros(offer.price)}</strong><del>{euros(product.old)}</del></div><span className="muted small">{Object.keys(product.offers).length>1?'Ook in andere condities beschikbaar':'12 maanden garantie'}</span><button className="outline-button" onClick={()=>add(product.id,c)}>In winkelmand</button></div></article>
 }
