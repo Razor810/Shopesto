@@ -12,16 +12,46 @@ const shippingOptions = [
   { id: 'eve', label: 'Avondbezorging', sub: 'Levering in de avond' },
   { id: 'pick', label: 'Ophalen bij afhaalpunt', sub: 'Kies zelf een afhaalpunt in deze demo' },
 ];
+const pickupPoints = [
+  {
+    id: 'centrum',
+    name: 'Voorbeeldpunt Centrum',
+    address: 'Voorbeeldstraat 10, 1234 AB Voorbeeldstad',
+  },
+  {
+    id: 'station',
+    name: 'Voorbeeldpunt Station',
+    address: 'Stationsvoorbeeld 20, 1234 CD Voorbeeldstad',
+  },
+  {
+    id: 'winkelcentrum',
+    name: 'Voorbeeldpunt Winkelcentrum',
+    address: 'Voorbeeldplein 5, 1234 EF Voorbeeldstad',
+  },
+];
 export default function CheckoutPage() {
   const cart = useCart(),
     router = useRouter();
   const [shipping, setShipping] = useState('std');
+  const [pickupId, setPickupId] = useState('');
+  const [formError, setFormError] = useState('');
   const lines = getLines(cart.items),
     sum = totals(cart.items, cart.code, shipping);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!lines.length) return;
     const form = new FormData(e.currentTarget);
+    if (!/^[1-9][0-9]*$/.test(String(form.get('number') || '').trim())) {
+      setFormError(
+        'Vul een geldig huisnummer in, bijvoorbeeld 12. Gebruik het aparte veld voor een toevoeging.',
+      );
+      return;
+    }
+    const pickupPoint = pickupPoints.find((point) => point.id === pickupId);
+    if (shipping === 'pick' && !pickupPoint) {
+      setFormError('Kies een afhaalpunt voordat je de bestelling afrondt.');
+      return;
+    }
     const name = String(form.get('first') || '');
     const order: DemoOrder = {
       nr: 'DEMO-' + Math.floor(100000 + Math.random() * 900000),
@@ -37,6 +67,10 @@ export default function CheckoutPage() {
       total: sum.total,
       shippingLabel: shippingOptions.find((x) => x.id === shipping)!.label,
       name,
+      pickupPoint:
+        shipping === 'pick' && pickupPoint
+          ? `${pickupPoint.name} — ${pickupPoint.address}`
+          : undefined,
     };
     sessionStorage.setItem('shopesto-last-order', JSON.stringify(order));
     cart.clear();
@@ -109,7 +143,18 @@ export default function CheckoutPage() {
                   </label>
                   <label>
                     Huisnummer
-                    <input name="number" placeholder="12" required />
+                    <input
+                      name="number"
+                      placeholder="12"
+                      inputMode="numeric"
+                      pattern="[1-9][0-9]*"
+                      title="Een positief heel huisnummer, bijvoorbeeld 12. Gebruik het aparte veld voor een toevoeging."
+                      required
+                    />
+                  </label>
+                  <label>
+                    Huisnummertoevoeging (optioneel)
+                    <input name="addition" placeholder="Bijvoorbeeld A of -2" />
                   </label>
                   <label>
                     Straat
@@ -149,6 +194,32 @@ export default function CheckoutPage() {
                     </label>
                   ))}
                 </div>
+                {shipping === 'pick' && (
+                  <div className="pickup-selector">
+                    <label htmlFor="pickup-point">Kies een afhaalpunt</label>
+                    <select
+                      id="pickup-point"
+                      name="pickup"
+                      value={pickupId}
+                      onChange={(event) => {
+                        setPickupId(event.target.value);
+                        setFormError('');
+                      }}
+                      required
+                    >
+                      <option value="">Selecteer een afhaalpunt</option>
+                      {pickupPoints.map((point) => (
+                        <option key={point.id} value={point.id}>
+                          {point.name} — {point.address}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="small muted">
+                      Dit zijn fictieve afhaalpunten voor de demo; er vindt geen echte afhaling
+                      plaats.
+                    </p>
+                  </div>
+                )}
               </section>
               <section className="checkout-panel demo-panel">
                 <h2>
@@ -198,6 +269,11 @@ export default function CheckoutPage() {
             <span>Totaal</span>
             <strong>{euros(sum.total)}</strong>
           </div>
+          {formError && (
+            <p className="form-error" role="alert">
+              {formError}
+            </p>
+          )}
           <button
             type="submit"
             form="checkout-form"

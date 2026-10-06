@@ -1,7 +1,7 @@
 'use client';
 import { productContents } from '@/lib/product-contents';
 import { useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   Condition,
@@ -19,8 +19,9 @@ import { ProductGallery } from './product-gallery';
 import { useCart } from './cart-provider';
 export function ProductDetail({ product: p }: { product: Product }) {
   const params = useSearchParams();
+  const router = useRouter();
   const initial = params.get('c') as Condition;
-  const [condition, setCondition] = useState<Condition>(p.offers[initial] ? initial : p.primary);
+  const condition = p.offers[initial] ? initial : p.primary;
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const { add } = useCart();
@@ -57,8 +58,11 @@ export function ProductDetail({ product: p }: { product: Product }) {
                   key={c}
                   className={condition === c ? 'option selected' : 'option'}
                   onClick={() => {
-                    setCondition(c);
+                    const nextParams = new URLSearchParams(params.toString());
+                    nextParams.set('c', c);
+                    router.replace(`/product/${p.id}?${nextParams.toString()}`, { scroll: false });
                     setQty(1);
+                    setAdded(false);
                   }}
                 >
                   <span>

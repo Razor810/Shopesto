@@ -38,11 +38,11 @@ export default function CartPage() {
               </h2>
               {lines.map((l) => (
                 <article className="cart-item" key={`${l.id}-${l.condition}`}>
-                  <Link className="photo cart-photo" href={`/product/${l.id}`}>
+                  <Link className="photo cart-photo" href={`/product/${l.id}?c=${l.condition}`}>
                     <ProductVisual id={l.id} name={l.product.name} />
                   </Link>
                   <div className="cart-item-copy">
-                    <Link href={`/product/${l.id}`}>
+                    <Link href={`/product/${l.id}?c=${l.condition}`}>
                       <b>{l.product.name}</b>
                     </Link>
                     <span className="small green">{l.label}</span>

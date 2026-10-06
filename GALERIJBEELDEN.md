@@ -32,4 +32,6 @@ De visuele controle bevestigt overeenkomst tussen de illustraties op hoofdlijnen
 
 ### Oorspronkelijke beeldgeneratie
 
+De tweede steelstofzuigerafbeelding is later vervangen door `public/products/detail/steelstofzuiger-handheld.webp`, omdat de eerdere tweede weergave nauwelijks verschilde van de eerste. Ingebouwde imagegen-bewerking, prompt: _'Preserve the exact vacuum design. Show the handheld motor and dust-bin unit detached from its one long tube and one floor head, arranged separately on a mint studio background. No extra accessories or redesign.'_ De galerij en de hovervoorvertoning tonen nu de kruimelzuigerstand.
+
 Modus: nieuwe AI-illustraties, met gerichte beeldbewerking voor correcties. Basisprompt: _'Square photorealistic studio product illustration of an unbranded [product], matching the existing Shopesto catalogue style: pale mint background, soft shadows, clean commercial lighting, no text or logos. Show [second angle or exact listed set contents], realistic proportions and count; do not add unlisted accessories.'_ Per product zijn de naam, het aantal en de beschreven accessoires ingevuld. De smartwatch is nagewerkt om een niet vermelde extra band te verwijderen; bij de rijstkoker is een dubbele binnenpan verwijderd; bij de koptelefoon is een niet vermelde opbergtas verwijderd. De uitvoer is als 1200 × 1200 WebP opgeslagen.

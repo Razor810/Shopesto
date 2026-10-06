@@ -50,6 +50,12 @@ export default function ConfirmationPage() {
               <span>Demo totaal</span>
               <strong>{euros(order.total)}</strong>
             </div>
+            {order.pickupPoint && (
+              <div className="notice">
+                <b>Gekozen afhaalpunt</b>
+                <p>{order.pickupPoint}</p>
+              </div>
+            )}
           </>
         ) : (
           <p className="muted">Er is geen recente demo bestelling in deze browsersessie.</p>

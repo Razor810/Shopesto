@@ -10,6 +10,7 @@ export type DemoOrder = {
   total: number;
   shippingLabel: string;
   name: string;
+  pickupPoint?: string;
 };
 export function getLines(items: CartItem[]) {
   return items.flatMap((item) => {
