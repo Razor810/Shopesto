@@ -14,17 +14,45 @@ export function Catalog({ slug }: { slug: string }) {
     params.get('cond') === 'used' ? ['A', 'B'] : params.get('cond') === 'new' ? ['new'] : [],
   );
   const [sort, setSort] = useState<SortValue>('pop');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [minRating, setMinRating] = useState(0);
+  const [inStock, setInStock] = useState(false);
+  const priceRangeInvalid =
+    minPrice !== '' && maxPrice !== '' && Number(minPrice) > Number(maxPrice);
+  const hasFilters =
+    category !== 'Alle' ||
+    conditions.length > 0 ||
+    minPrice !== '' ||
+    maxPrice !== '' ||
+    minRating > 0 ||
+    inStock;
+  const resetFilters = () => {
+    setCategory('Alle');
+    setConditions([]);
+    setMinPrice('');
+    setMaxPrice('');
+    setMinRating(0);
+    setInStock(false);
+  };
   const search = (params.get('zoek') || '').toLocaleLowerCase('nl');
   const list = useMemo(
     () =>
       products
         .flatMap((p) => {
           if (category !== 'Alle' && p.cat !== category) return [];
+          if (priceRangeInvalid || Number(p.rating.replace(',', '.')) < minRating) return [];
           if (search && !`${p.name} ${p.cat} ${p.sub}`.toLocaleLowerCase('nl').includes(search))
             return [];
-          const available = (Object.keys(p.offers) as Condition[]).filter(
-            (c) => !conditions.length || conditions.includes(c),
-          );
+          const available = (Object.keys(p.offers) as Condition[]).filter((c) => {
+            const offer = p.offers[c]!;
+            return (
+              (!conditions.length || conditions.includes(c)) &&
+              (minPrice === '' || offer.price >= Number(minPrice)) &&
+              (maxPrice === '' || offer.price <= Number(maxPrice)) &&
+              (!inStock || offer.stock > 0)
+            );
+          });
           if (!available.length) return [];
           const c = available.includes(p.primary) ? p.primary : available[0];
           return [{ product: p, condition: c }];
@@ -46,7 +74,7 @@ export function Catalog({ slug }: { slug: string }) {
                       Number(b.product.rating.replace(',', '.'))
                     : b.product.sold - a.product.sold,
         ),
-    [category, conditions, sort, search],
+    [category, conditions, sort, search, minPrice, maxPrice, minRating, inStock, priceRangeInvalid],
   );
   const toggle = (c: Condition) =>
     setConditions((old) => (old.includes(c) ? old.filter((x) => x !== c) : [...old, c]));
@@ -119,6 +147,70 @@ export function Catalog({ slug }: { slug: string }) {
                 </button>
               ))}
             </div>
+            <div>
+              <h3>Prijs</h3>
+              <div className="price-filter">
+                <label>
+                  Vanaf (€)
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    inputMode="decimal"
+                    placeholder="0"
+                    value={minPrice}
+                    onChange={(event) => setMinPrice(event.target.value)}
+                  />
+                </label>
+                <label>
+                  Tot (€)
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    inputMode="decimal"
+                    placeholder="Geen maximum"
+                    value={maxPrice}
+                    onChange={(event) => setMaxPrice(event.target.value)}
+                  />
+                </label>
+              </div>
+              {priceRangeInvalid && (
+                <p className="filter-error" role="status">
+                  De maximumprijs moet minimaal gelijk zijn aan de minimumprijs.
+                </p>
+              )}
+              <p className="filter-note">De prijs geldt voor de getoonde conditie.</p>
+            </div>
+            <div>
+              <h3>Beoordeling</h3>
+              {[0, 4, 4.5].map((rating) => (
+                <label className="filter-check" key={rating}>
+                  <input
+                    type="radio"
+                    name="min-rating"
+                    checked={minRating === rating}
+                    onChange={() => setMinRating(rating)}
+                  />
+                  <span>
+                    {rating === 0
+                      ? 'Alle beoordelingen'
+                      : `${String(rating).replace('.', ',')} sterren en hoger`}
+                  </span>
+                </label>
+              ))}
+            </div>
+            <div>
+              <h3>Beschikbaarheid</h3>
+              <label className="filter-check">
+                <input
+                  type="checkbox"
+                  checked={inStock}
+                  onChange={(event) => setInStock(event.target.checked)}
+                />
+                <span>Alleen op voorraad</span>
+              </label>
+            </div>
             <div className="info-box">
               <b>Wat is bijna nieuw?</b>
               <p>
@@ -128,7 +220,7 @@ export function Catalog({ slug }: { slug: string }) {
             </div>
           </aside>
           <div className="catalog-results">
-            {(category !== 'Alle' || conditions.length > 0) && (
+            {hasFilters && (
               <div className="chips">
                 {category !== 'Alle' && (
                   <button onClick={() => setCategory('Alle')}>{category} ×</button>
@@ -138,13 +230,19 @@ export function Catalog({ slug }: { slug: string }) {
                     {conditionLabels[c]} ×
                   </button>
                 ))}
-                <button
-                  className="clear"
-                  onClick={() => {
-                    setCategory('Alle');
-                    setConditions([]);
-                  }}
-                >
+                {minPrice !== '' && (
+                  <button onClick={() => setMinPrice('')}>Vanaf € {minPrice} ×</button>
+                )}
+                {maxPrice !== '' && (
+                  <button onClick={() => setMaxPrice('')}>Tot € {maxPrice} ×</button>
+                )}
+                {minRating > 0 && (
+                  <button onClick={() => setMinRating(0)}>
+                    {String(minRating).replace('.', ',')} sterren en hoger ×
+                  </button>
+                )}
+                {inStock && <button onClick={() => setInStock(false)}>Op voorraad ×</button>}
+                <button className="clear" onClick={resetFilters}>
                   Wis alles
                 </button>
               </div>
@@ -159,13 +257,7 @@ export function Catalog({ slug }: { slug: string }) {
               <div className="empty">
                 <h2>Geen deals gevonden</h2>
                 <p>Pas je filters aan of bekijk alle deals.</p>
-                <button
-                  className="button"
-                  onClick={() => {
-                    setCategory('Alle');
-                    setConditions([]);
-                  }}
-                >
+                <button className="button" onClick={resetFilters}>
                   Wis filters
                 </button>
               </div>
