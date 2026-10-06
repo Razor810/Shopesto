@@ -101,7 +101,7 @@ export function Footer() {
           <Link href="/" className="brand">
             <span className="brand-mark">S</span>Shopesto
           </Link>
-          <p>Topmerken voor een dealtje. Nieuw of bijna nieuw.</p>
+          <p>Mooie producten voor een dealtje. Nieuw of bijna nieuw.</p>
         </div>
         <div>
           <b>Shop</b>
@@ -110,10 +110,10 @@ export function Footer() {
           <Link href="/categorie/alle?cond=used">Bijna nieuw</Link>
         </div>
         <div>
-          <b>Onze belofte</b>
-          <span>30 dagen bedenktijd</span>
-          <span>12 maanden garantie</span>
-          <span>Gratis verzending vanaf €25</span>
+          <b>Klantenservice</b>
+          <Link href="/klantenservice#contact">Contact</Link>
+          <Link href="/klantenservice#verzending">Verzending</Link>
+          <Link href="/klantenservice#retourneren">Retourneren</Link>
         </div>
         <div className="footer-company">
           <b>Bedrijfsgegevens</b>

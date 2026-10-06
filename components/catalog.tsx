@@ -18,6 +18,7 @@ export function Catalog({ slug }: { slug: string }) {
   const [maxPrice, setMaxPrice] = useState('');
   const [minRating, setMinRating] = useState(0);
   const [inStock, setInStock] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const priceRangeInvalid =
     minPrice !== '' && maxPrice !== '' && Number(minPrice) > Number(maxPrice);
   const hasFilters =
@@ -99,8 +100,17 @@ export function Catalog({ slug }: { slug: string }) {
           </div>
           <SortDropdown value={sort} onChange={setSort} />
         </div>
+        <button
+          className="filter-toggle outline-button"
+          aria-expanded={filtersOpen}
+          aria-controls="catalog-filters"
+          onClick={() => setFiltersOpen((open) => !open)}
+        >
+          {filtersOpen ? 'Sluit filters' : 'Filters bekijken'}
+          {hasFilters ? ' · actief' : ''}
+        </button>
         <div className="catalog-layout">
-          <aside className="filters">
+          <aside id="catalog-filters" className={`filters${filtersOpen ? ' is-open' : ''}`}>
             <div>
               <h3>Verkrijgbaar als</h3>
               {(['new', 'A', 'B'] as Condition[]).map((c) => (

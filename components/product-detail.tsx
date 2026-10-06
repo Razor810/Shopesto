@@ -1,4 +1,5 @@
 'use client';
+import { productContents } from '@/lib/product-contents';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -104,6 +105,33 @@ export function ProductDetail({ product: p }: { product: Product }) {
             )}
           </div>
         </div>
+        <section className="section product-information">
+          <div>
+            <h2>Wat zit er in de doos?</h2>
+            <ul>
+              {(productContents[p.id] ?? [p.name]).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            {p.id === 'oplaadstation' && (
+              <p>Telefoon, horloge en oordopjes zijn niet inbegrepen.</p>
+            )}
+            <p className="small muted">
+              Setinhoud volgens de demo-beschrijving. Afgebeelde accessoires zijn alleen inbegrepen
+              als ze hierboven vermeld staan.
+            </p>
+          </div>
+          <div>
+            <h2>Jouw gekozen conditie</h2>
+            <b>{conditionLabels[condition]}</b>
+            <p>{conditionDetails[condition]}</p>
+            <p className="small muted">
+              Dit is een voorbeeldconditie. Bij echte verkoop voegen we de controle en eventuele
+              gebruikssporen van het specifieke artikel toe.
+            </p>
+            <Link href="/klantenservice">Vragen over levering of retourneren?</Link>
+          </div>
+        </section>
         <section className="section specs">
           <h2>Specificaties</h2>
           <div>

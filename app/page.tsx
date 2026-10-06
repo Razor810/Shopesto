@@ -15,7 +15,7 @@ export default function Home() {
           <div className="hero-copy">
             <span className="eyebrow">● Elke dag nieuwe deals</span>
             <h1>
-              Topmerken voor een <em>dealtje.</em> Nieuw of bijna nieuw.
+              Mooie producten voor een <em>dealtje.</em> Nieuw of bijna nieuw.
             </h1>
             <p>
               Gloednieuwe producten met scherpe korting, en gecontroleerde retouren die eruitzien
