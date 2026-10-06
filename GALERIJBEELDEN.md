@@ -22,4 +22,14 @@ Voor de overige producten is de tweede afbeelding een andere aanblik of een voor
 
 ## Promptset
 
+### Controle op overeenkomende ontwerpen
+
+Op 6 oktober 2026 zijn alle 22 eerste en tweede afbeeldingen naast elkaar gecontroleerd op vorm, kleur, bediening, handgrepen, behuizing en aantallen. De eerste afbeelding is nu de vaste ontwerpbron voor de tweede afbeelding. Hersteld zijn: koptelefoon, smartwatch, steelstofzuiger, espresso, speaker, blender, fitnesstracker, hogedrukreiniger, yogamat, luchtreiniger, waterkoker, solarlampen, rijstkoker, airfryer, boormachine, haardroger en tandenborstel. Robotstofzuiger, laptopstandaards, scheerapparaat, dumbbells en oplaadstation zijn ook bekeken; deze behouden hun bestaande tweede afbeelding.
+
+Modus voor deze correcties: ingebouwde imagegen-beeldbewerking met twee referenties. Prompt: _'Correct the product design in the SECOND reference image to match the FIRST reference image precisely. FIRST is authoritative identity reference, SECOND is edit target composition. Preserve exact product geometry, materials, colors, controls and proportions from FIRST. Same product model, useful second view, square pale mint studio background, no logos, text, brand redesign or invented accessories.'_ Per product zijn de kenmerkende vormen expliciet vastgelegd, zoals de rechthoekige horlogekast, zwarte blenderbasis, ronde frontknop van de luchtreiniger en losse deksel van de rijstkoker. De bestanden zijn opgeslagen in `public/products/detail/<product-id>.webp`; de galerij gebruikt afbeeldingsversie `v=2` om oude cachebeelden te vermijden.
+
+De visuele controle bevestigt overeenkomst tussen de illustraties op hoofdlijnen. Dit zijn nog steeds demo-illustraties, geen exacte fabrikantfoto's of een leverancierspaklijst.
+
+### Oorspronkelijke beeldgeneratie
+
 Modus: nieuwe AI-illustraties, met gerichte beeldbewerking voor correcties. Basisprompt: _'Square photorealistic studio product illustration of an unbranded [product], matching the existing Shopesto catalogue style: pale mint background, soft shadows, clean commercial lighting, no text or logos. Show [second angle or exact listed set contents], realistic proportions and count; do not add unlisted accessories.'_ Per product zijn de naam, het aantal en de beschreven accessoires ingevuld. De smartwatch is nagewerkt om een niet vermelde extra band te verwijderen; bij de rijstkoker is een dubbele binnenpan verwijderd; bij de koptelefoon is een niet vermelde opbergtas verwijderd. De uitvoer is als 1200 × 1200 WebP opgeslagen.

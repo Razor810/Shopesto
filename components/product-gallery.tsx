@@ -21,7 +21,7 @@ const overviewLabels: Record<string, string> = {
 export function ProductGallery({ product, condition }: { product: Product; condition: Condition }) {
   const [active, setActive] = useState(0);
   const overviewLabel = overviewLabels[product.id] ?? `${product.name} van een andere kant`;
-  const overviewSrc = `/products/detail/${product.id}.webp`;
+  const overviewSrc = `/products/detail/${product.id}.webp?v=2`;
 
   return (
     <div className="detail-gallery">

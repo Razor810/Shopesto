@@ -11,7 +11,7 @@ export function ProductSlideshow({ id, name }: { id: string; name: string }) {
       </span>
       <Image
         className="slideshow-overview"
-        src={`/products/detail/${id}.webp`}
+        src={`/products/detail/${id}.webp?v=2`}
         alt=""
         fill
         sizes="(max-width: 720px) 100vw, 40vw"
