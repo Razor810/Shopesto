@@ -2172,8 +2172,10 @@ em {
   opacity: 0;
 }
 
-.shows-overview .slideshow-closeup { opacity: 0; }
-.shows-overview .slideshow-overview { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .product-slideshow:hover .slideshow-closeup { opacity: 0; }
+  .product-slideshow:hover .slideshow-overview { opacity: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .slideshow-closeup,
