@@ -14,19 +14,19 @@ const shippingOptions = [
 ];
 const pickupPoints = [
   {
-    id: 'centrum',
-    name: 'Voorbeeldpunt Centrum',
-    address: 'Voorbeeldstraat 10, 1234 AB Voorbeeldstad',
+    id: 'bruna-biltstraat',
+    name: 'PostNL - Bruna Biltstraat',
+    address: 'Biltstraat 46, 3572 BC Utrecht',
   },
   {
-    id: 'station',
-    name: 'Voorbeeldpunt Station',
-    address: 'Stationsvoorbeeld 20, 1234 CD Voorbeeldstad',
+    id: 'bruna-lunetten',
+    name: 'PostNL - Bruna Lunetten',
+    address: 'Zevenwouden 220-222, 3524 CX Utrecht',
   },
   {
-    id: 'winkelcentrum',
-    name: 'Voorbeeldpunt Winkelcentrum',
-    address: 'Voorbeeldplein 5, 1234 EF Voorbeeldstad',
+    id: 'dhl-leidsche-rijn',
+    name: 'DHL ServicePoint Leidsche Rijn',
+    address: 'Willem Frederik Hermansstraat 412, Utrecht',
   },
 ];
 export default function CheckoutPage() {
@@ -198,7 +198,8 @@ export default function CheckoutPage() {
                   <fieldset className="pickup-selector">
                     <legend>Kies je afhaalpunt</legend>
                     <p className="small muted" id="pickup-demo-notice">
-                      Voorbeeldlocaties voor de demo. Er vindt geen echte afhaling plaats.
+                      Echte afhaalpunten in Utrecht, getoond in deze demo. Er wordt geen pakket
+                      verstuurd of afhaling gereserveerd.
                     </p>
                     <div className="pickup-options">
                       {pickupPoints.map((point) => (
