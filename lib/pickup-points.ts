@@ -21,6 +21,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Assen',
     address: 'Kruisstraat 7, 9401 JJ Assen',
     source: 'https://www.bruna.nl/winkels/assen/924',
+    longitude: 6.56142825,
+    latitude: 52.99432915,
   },
   {
     id: 'hoogeveen-8294',
@@ -28,6 +30,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Hoogeveen',
     address: 'De Weide 19, 7908 AB Hoogeveen',
     source: 'https://www.bruna.nl/winkels/hoogeveen/8294',
+    longitude: 6.45232193,
+    latitude: 52.71888664,
   },
   {
     id: 'emmeloord-691',
@@ -35,6 +39,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Emmeloord',
     address: 'Lange Nering 48, 8302 ED Emmeloord',
     source: 'https://www.bruna.nl/winkels/emmeloord/691',
+    longitude: 5.75691777,
+    latitude: 52.71125211,
   },
   {
     id: 'sneek-8293',
@@ -42,6 +48,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Sneek',
     address: 'Oosterdijk 11, 8601 BP Sneek',
     source: 'https://www.bruna.nl/winkels/sneek/8293',
+    longitude: 5.66271373,
+    latitude: 53.03313525,
   },
   {
     id: 'arnhem-2059',
@@ -49,6 +57,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Arnhem',
     address: 'Hanzestraat 252, 6826 MS Arnhem',
     source: 'https://www.bruna.nl/winkels/arnhem/2059',
+    longitude: 5.95107745,
+    latitude: 51.98317551,
   },
   {
     id: 'lent-8272',
@@ -56,6 +66,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Lent',
     address: 'Oranje Marieplein 16, 6663 RL Lent',
     source: 'https://www.bruna.nl/winkels/lent/8272',
+    longitude: 5.85403796,
+    latitude: 51.86486748,
   },
   {
     id: 'groningen-8245',
@@ -63,6 +75,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Groningen',
     address: 'Helperplein 11, 9721 CX Groningen',
     source: 'https://www.bruna.nl/winkels/groningen/8245',
+    longitude: 6.5791064,
+    latitude: 53.19794383,
   },
   {
     id: 'winschoten-931',
@@ -70,6 +84,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Winschoten',
     address: 'Torenstraat 4, 9671 EE Winschoten',
     source: 'https://www.bruna.nl/winkels/winschoten/931',
+    longitude: 7.03909975,
+    latitude: 53.14283453,
   },
   {
     id: 'maastricht-884',
@@ -77,6 +93,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Maastricht',
     address: 'Brusselsepoort 10, 6216 CE Maastricht',
     source: 'https://www.bruna.nl/winkels/maastricht/884',
+    longitude: 5.66681582,
+    latitude: 50.85067587,
   },
   {
     id: 'venlo-825',
@@ -84,6 +102,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Venlo',
     address: 'Kloosterstraat 54, 5921 HD Venlo',
     source: 'https://www.bruna.nl/winkels/venlo/825',
+    longitude: 6.1516369,
+    latitude: 51.36703368,
   },
   {
     id: 'eindhoven-8068',
@@ -91,6 +111,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Eindhoven',
     address: 'Leenderweg 64, 5615 AB Eindhoven',
     source: 'https://www.bruna.nl/winkels/eindhoven/8068',
+    longitude: 5.48900567,
+    latitude: 51.42629648,
   },
   {
     id: 'den-bosch-2009',
@@ -98,6 +120,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Den Bosch',
     address: 'Rompertpassage 18-20, 5233 AN Den Bosch',
     source: 'https://www.bruna.nl/winkels/den%20bosch/2009',
+    longitude: 5.31385478,
+    latitude: 51.7121975,
   },
   {
     id: 'amsterdam-761',
@@ -105,6 +129,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Amsterdam',
     address: 'Van Woustraat 90, 1073 LP Amsterdam',
     source: 'https://www.bruna.nl/winkels/amsterdam/761',
+    longitude: 4.90092304,
+    latitude: 52.35496049,
   },
   {
     id: 'alkmaar-704',
@@ -112,6 +138,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Alkmaar',
     address: 'Oudorperplein 48, 1823 HA Alkmaar',
     source: 'https://www.bruna.nl/winkels/alkmaar/704',
+    longitude: 4.76614977,
+    latitude: 52.63457096,
   },
   {
     id: 'den-helder-8289',
@@ -119,6 +147,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Den Helder',
     address: 'Keizerstraat 47, 1781 GE Den Helder',
     source: 'https://www.bruna.nl/winkels/den%20helder/8289',
+    longitude: 4.76355378,
+    latitude: 52.95813583,
   },
   {
     id: 'zwolle-8284',
@@ -126,6 +156,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Zwolle',
     address: 'Dobbe 24, 8032 JW Zwolle',
     source: 'https://www.bruna.nl/winkels/zwolle/8284',
+    longitude: 6.10155966,
+    latitude: 52.52955221,
   },
   {
     id: 'deventer-8247',
@@ -133,6 +165,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Deventer',
     address: 'Flora 201-203, 7422 LP Deventer',
     source: 'https://www.bruna.nl/winkels/deventer/8247',
+    longitude: 6.21431378,
+    latitude: 52.24796931,
   },
   {
     id: 'enschede-2062',
@@ -140,6 +174,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Enschede',
     address: 'De Klanderij 37, 7511 HS Enschede',
     source: 'https://www.bruna.nl/winkels/enschede/2062',
+    longitude: 6.89861974,
+    latitude: 52.21765115,
   },
   {
     id: 'amersfoort-8235',
@@ -147,6 +183,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Amersfoort',
     address: 'Cruquius 57, 3825 MJ Amersfoort',
     source: 'https://www.bruna.nl/winkels/amersfoort/8235',
+    longitude: 5.42976793,
+    latitude: 52.19563032,
   },
   {
     id: 'veenendaal-8305',
@@ -154,6 +192,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Veenendaal',
     address: 'Hoofdstraat 29, 3901 AB Veenendaal',
     source: 'https://www.bruna.nl/winkels/veenendaal/8305',
+    longitude: 5.55525646,
+    latitude: 52.02663944,
   },
   {
     id: 'rotterdam-170',
@@ -161,6 +201,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Rotterdam',
     address: 'Poolsterstraat 107, 3067 LX Rotterdam',
     source: 'https://www.bruna.nl/winkels/rotterdam/170',
+    longitude: 4.5548168,
+    latitude: 51.94836309,
   },
   {
     id: 'den-haag-850',
@@ -168,6 +210,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Den Haag',
     address: 'A. Diepenbrockhof 90, 2551 LD Den Haag',
     source: 'https://www.bruna.nl/winkels/den%20haag/850',
+    longitude: 4.23103808,
+    latitude: 52.05920055,
   },
   {
     id: 'leiden-664',
@@ -175,6 +219,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Leiden',
     address: 'Vijf Meiplein 176-178, 2321 BT Leiden',
     source: 'https://www.bruna.nl/winkels/leiden/664',
+    longitude: 4.47813678,
+    latitude: 52.1472447,
   },
   {
     id: 'emmen',
@@ -182,6 +228,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Emmen',
     address: 'Valkenveld 115-115A, 7827 HD Emmen',
     source: 'https://www.bruna.nl/winkels/emmen/8243',
+    longitude: 6.89055847,
+    latitude: 52.75089,
   },
   {
     id: 'almere',
@@ -189,6 +237,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Almere Buiten',
     address: 'Noordeinde 26, Almere',
     source: 'https://pakketpunt.net/postnl-punt/almere',
+    longitude: 5.27618962,
+    latitude: 52.39557542,
   },
   {
     id: 'lelystad',
@@ -196,6 +246,8 @@ export const pickupPoints = [
     name: 'PostNL - Primera Botter',
     address: 'Botter 44 23, Lelystad',
     source: 'https://pakketpunt.net/postnl-punt/lelystad',
+    longitude: 5.46227307,
+    latitude: 52.5027292,
   },
   {
     id: 'drachten',
@@ -203,6 +255,8 @@ export const pickupPoints = [
     name: 'PostNL - Primera Wiersma',
     address: 'Oosterstraat 2, Drachten',
     source: 'https://pakketpunt.net/postnl-punt/drachten',
+    longitude: 6.09838735,
+    latitude: 53.10746996,
   },
   {
     id: 'heerenveen',
@@ -210,6 +264,8 @@ export const pickupPoints = [
     name: 'PostNL - Primera Heerenveen',
     address: 'Sieversstraat 6, Heerenveen',
     source: 'https://pakketpunt.net/postnl-punt/heerenveen',
+    longitude: 5.92558575,
+    latitude: 52.95877745,
   },
   {
     id: 'apeldoorn',
@@ -217,6 +273,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Anklaar',
     address: 'Operaplein 105, Apeldoorn',
     source: 'https://pakketpunt.net/postnl-punt/apeldoorn',
+    longitude: 5.98605012,
+    latitude: 52.22937767,
   },
   {
     id: 'veendam',
@@ -224,6 +282,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Veendam',
     address: 'Promenade 26, 9641 AK Veendam',
     source: 'https://www.openingstijden-post.nl/stad/Veendam',
+    longitude: 6.87808036,
+    latitude: 53.10562394,
   },
   {
     id: 'roermond',
@@ -231,6 +291,8 @@ export const pickupPoints = [
     name: 'PostNL - Primera Roermond',
     address: 'Hamstraat 4, Roermond',
     source: 'https://pakketpunt.net/postnl-punt/roermond',
+    longitude: 5.99157791,
+    latitude: 51.19264069,
   },
   {
     id: 'breda',
@@ -238,6 +300,8 @@ export const pickupPoints = [
     name: 'PostNL - Primera Breda Haagdijk',
     address: 'Haagdijk 106, Breda',
     source: 'https://pakketpunt.net/postnl-punt/breda',
+    longitude: 4.76894799,
+    latitude: 51.58754705,
   },
   {
     id: 'utrecht',
@@ -245,6 +309,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Biltstraat',
     address: 'Biltstraat 46, 3572 BC Utrecht',
     source: 'https://www.bruna.nl/winkels/utrecht/8250',
+    longitude: 5.12841644,
+    latitude: 52.09527251,
   },
   {
     id: 'middelburg',
@@ -252,6 +318,8 @@ export const pickupPoints = [
     name: 'PostNL - Primera Vrijlandstraat',
     address: 'Vrijlandstraat 79, Middelburg',
     source: 'https://pakketpunt.net/postnl-punt/middelburg',
+    longitude: 3.62264821,
+    latitude: 51.49234387,
   },
   {
     id: 'goes',
@@ -259,6 +327,8 @@ export const pickupPoints = [
     name: 'PostNL - Bruna Goes',
     address: 'Lange Vorststraat 14, Goes',
     source: 'https://pakketpunt.net/postnl-punt/goes',
+    longitude: 3.89203715,
+    latitude: 51.50444584,
   },
   {
     id: 'terneuzen',
@@ -266,5 +336,7 @@ export const pickupPoints = [
     name: 'PostNL - Primera Zuidpolder',
     address: 'Alvarezlaan 64, Terneuzen',
     source: 'https://pakketpunt.net/postnl-punt/terneuzen',
+    longitude: 3.84562355,
+    latitude: 51.32015672,
   },
 ];

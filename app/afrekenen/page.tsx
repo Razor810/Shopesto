@@ -21,9 +21,49 @@ export default function CheckoutPage() {
   const cart = useCart(),
     router = useRouter();
   const [shipping, setShipping] = useState('std');
+  const [pickupMode, setPickupMode] = useState('postcode');
+  const [postcodeSearch, setPostcodeSearch] = useState('');
+  const [searchResult, setSearchResult] = useState<{
+    city: string;
+    postcode: string;
+    points: Array<(typeof pickupPoints)[number] & { distance: number }>;
+  } | null>(null);
+  const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState('');
   const [province, setProvince] = useState('');
   const [pickupId, setPickupId] = useState('');
-  const availablePoints = pickupPoints.filter((point) => point.province === province);
+  const availablePoints =
+    pickupMode === 'postcode'
+      ? searchResult?.points || []
+      : pickupPoints.filter((point) => point.province === province);
+  async function searchPickupPoints() {
+    setPickupId('');
+    setSearchResult(null);
+    setSearchError('');
+    setFormError('');
+    const postcode = postcodeSearch.replace(/\s/g, '').toUpperCase();
+    if (!/^[1-9][0-9]{3}[A-Z]{2}$/.test(postcode)) {
+      setSearchError('Vul een Nederlandse postcode in, bijvoorbeeld 3572 BC.');
+      return;
+    }
+    setSearching(true);
+    try {
+      const response = await fetch('/api/pickup-points?' + new URLSearchParams({ postcode }), {
+        signal: AbortSignal.timeout(12000),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      setSearchResult(data);
+    } catch (error) {
+      setSearchError(
+        error instanceof Error && error.name === 'Error'
+          ? error.message
+          : 'Zoeken is tijdelijk niet beschikbaar. Probeer opnieuw of kies op provincie.',
+      );
+    } finally {
+      setSearching(false);
+    }
+  }
   const [formError, setFormError] = useState('');
   const lines = getLines(cart.items),
     sum = totals(cart.items, cart.code, shipping);
@@ -39,7 +79,7 @@ export default function CheckoutPage() {
     }
     const pickupPoint = availablePoints.find((point) => point.id === pickupId);
     if (shipping === 'pick' && !pickupPoint) {
-      setFormError('Kies een provincie en afhaalpunt voordat je de bestelling afrondt.');
+      setFormError('Zoek op postcode of kies een provincie en selecteer daarna een afhaalpunt.');
       return;
     }
     const name = String(form.get('first') || '');
@@ -191,31 +231,99 @@ export default function CheckoutPage() {
                       Een vaste selectie van echte afhaalpunten, getoond in deze demo. Er wordt geen
                       pakket verstuurd of afhaling gereserveerd.
                     </p>
-                    <label className="pickup-province" htmlFor="pickup-province">
-                      1. Kies je provincie
-                      <select
-                        id="pickup-province"
-                        name="province"
-                        value={province}
-                        onChange={(event) => {
-                          setProvince(event.target.value);
-                          setPickupId('');
-                          setFormError('');
-                        }}
-                        required
-                      >
-                        <option value="">Selecteer een provincie</option>
-                        {provinces.map((name) => (
-                          <option key={name} value={name}>
-                            {name}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    {province ? (
+                    <div className="pickup-search-modes" aria-label="Afhaalpunten zoeken">
+                      {['postcode', 'province'].map((mode) => (
+                        <button
+                          type="button"
+                          key={mode}
+                          className="button outline"
+                          aria-pressed={pickupMode === mode}
+                          disabled={searching}
+                          onClick={() => {
+                            setPickupMode(mode);
+                            setPickupId('');
+                            setFormError('');
+                          }}
+                        >
+                          {mode === 'postcode' ? 'Zoek op postcode' : 'Kies op provincie'}
+                        </button>
+                      ))}
+                    </div>
+                    {pickupMode === 'postcode' ? (
+                      <div className="pickup-postcode-search">
+                        <label className="pickup-province" htmlFor="pickup-postcode">
+                          Je postcode
+                          <input
+                            id="pickup-postcode"
+                            value={postcodeSearch}
+                            placeholder="Bijvoorbeeld 3572 BC"
+                            autoComplete="postal-code"
+                            maxLength={7}
+                            disabled={searching}
+                            onChange={(event) => {
+                              setPostcodeSearch(event.target.value);
+                              setSearchResult(null);
+                              setPickupId('');
+                              setSearchError('');
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Enter') {
+                                event.preventDefault();
+                                if (!searching) void searchPickupPoints();
+                              }
+                            }}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          className="button"
+                          disabled={searching}
+                          onClick={() => void searchPickupPoints()}
+                        >
+                          {searching ? 'Zoeken...' : 'Zoek afhaalpunten'}
+                        </button>
+                        {searchError && (
+                          <p role="alert" className="form-error">
+                            {searchError}
+                          </p>
+                        )}
+                        <p className="small muted">
+                          Je postcode wordt opgezocht via PDOK. Afstanden zijn hemelsbreed vanaf het
+                          postcodegebied. Dit zijn de dichtstbijzijnde punten uit onze selectie van
+                          36 locaties.
+                        </p>
+                      </div>
+                    ) : (
+                      <label className="pickup-province" htmlFor="pickup-province">
+                        1. Kies je provincie
+                        <select
+                          id="pickup-province"
+                          name="province"
+                          value={province}
+                          onChange={(event) => {
+                            setProvince(event.target.value);
+                            setPickupId('');
+                            setFormError('');
+                          }}
+                          required
+                        >
+                          <option value="">Selecteer een provincie</option>
+                          {provinces.map((name) => (
+                            <option key={name} value={name}>
+                              {name}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+                    {availablePoints.length > 0 ? (
                       <div className="pickup-options">
                         <p className="small">
-                          <b>2. Kies je afhaalpunt in {province}</b>
+                          <b>
+                            {pickupMode === 'postcode'
+                              ? `Afhaalpunten nabij ${searchResult?.postcode} (${searchResult?.city})`
+                              : `2. Kies je afhaalpunt in ${province}`}
+                          </b>
                         </p>
                         {availablePoints.map((point) => (
                           <label
@@ -239,13 +347,26 @@ export default function CheckoutPage() {
                             <span>
                               <b>{point.name}</b>
                               <small>{point.address}</small>
+                              {'distance' in point && typeof point.distance === 'number' && (
+                                <small>
+                                  <b>
+                                    {point.distance.toLocaleString('nl-NL', {
+                                      minimumFractionDigits: 1,
+                                      maximumFractionDigits: 1,
+                                    })}{' '}
+                                    km hemelsbreed
+                                  </b>
+                                </small>
+                              )}
                             </span>
                           </label>
                         ))}
                       </div>
                     ) : (
                       <p className="small muted">
-                        Kies eerst een provincie om de afhaalpunten te bekijken.
+                        {pickupMode === 'postcode'
+                          ? 'Zoek op je postcode om afhaalpunten te bekijken.'
+                          : 'Kies eerst een provincie om de afhaalpunten te bekijken.'}
                       </p>
                     )}
                   </fieldset>

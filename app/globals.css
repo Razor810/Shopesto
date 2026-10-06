@@ -2513,3 +2513,30 @@ em {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
+
+.pickup-search-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.pickup-search-modes button {
+  flex: 1;
+  font-size: 14px;
+}
+.pickup-search-modes button[aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+}
+.pickup-postcode-search .button {
+  margin-top: 12px;
+  width: 100%;
+}
+.pickup-postcode-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
