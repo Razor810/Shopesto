@@ -2153,6 +2153,33 @@ em {
   background-size: 200% 200%;
 }
 
+.product-slideshow,
+.slideshow-closeup {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.slideshow-closeup,
+.slideshow-overview {
+  transition: opacity 700ms ease;
+}
+
+.slideshow-overview {
+  object-fit: cover;
+  opacity: 0;
+}
+
+.shows-overview .slideshow-closeup { opacity: 0; }
+.shows-overview .slideshow-overview { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slideshow-closeup,
+  .slideshow-overview { transition: none; }
+}
+
 .photo-badge,
 .photo .discount,
 .mini-qty {
