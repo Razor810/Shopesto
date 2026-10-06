@@ -2492,3 +2492,24 @@ em {
     height: 36px;
   }
 }
+
+.pickup-province {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 600;
+}
+.pickup-province select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+.pickup-province select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}

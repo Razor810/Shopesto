@@ -7,33 +7,23 @@ import { Header } from '@/components/site';
 import { useCart } from '@/components/cart-provider';
 import { getLines, DemoOrder, totals } from '@/lib/order';
 import { euros } from '@/lib/store';
+import { provinces, pickupPoints } from '@/lib/pickup-points';
 const shippingOptions = [
   { id: 'std', label: 'Standaard bezorging', sub: 'Levering op het opgegeven adres' },
   { id: 'eve', label: 'Avondbezorging', sub: 'Levering in de avond' },
   { id: 'pick', label: 'Ophalen bij afhaalpunt', sub: 'Kies zelf een afhaalpunt in deze demo' },
 ];
-const pickupPoints = [
-  {
-    id: 'bruna-biltstraat',
-    name: 'PostNL - Bruna Biltstraat',
-    address: 'Biltstraat 46, 3572 BC Utrecht',
-  },
-  {
-    id: 'bruna-lunetten',
-    name: 'PostNL - Bruna Lunetten',
-    address: 'Zevenwouden 220-222, 3524 CX Utrecht',
-  },
-  {
-    id: 'dhl-leidsche-rijn',
-    name: 'DHL ServicePoint Leidsche Rijn',
-    address: 'Willem Frederik Hermansstraat 412, Utrecht',
-  },
-];
+function createDemoReference() {
+  return 'DEMO-' + Math.floor(100000 + Math.random() * 900000);
+}
+
 export default function CheckoutPage() {
   const cart = useCart(),
     router = useRouter();
   const [shipping, setShipping] = useState('std');
+  const [province, setProvince] = useState('');
   const [pickupId, setPickupId] = useState('');
+  const availablePoints = pickupPoints.filter((point) => point.province === province);
   const [formError, setFormError] = useState('');
   const lines = getLines(cart.items),
     sum = totals(cart.items, cart.code, shipping);
@@ -47,14 +37,14 @@ export default function CheckoutPage() {
       );
       return;
     }
-    const pickupPoint = pickupPoints.find((point) => point.id === pickupId);
+    const pickupPoint = availablePoints.find((point) => point.id === pickupId);
     if (shipping === 'pick' && !pickupPoint) {
-      setFormError('Kies een afhaalpunt voordat je de bestelling afrondt.');
+      setFormError('Kies een provincie en afhaalpunt voordat je de bestelling afrondt.');
       return;
     }
     const name = String(form.get('first') || '');
     const order: DemoOrder = {
-      nr: 'DEMO-' + Math.floor(100000 + Math.random() * 900000),
+      nr: createDemoReference(),
       lines: lines.map((l) => ({
         name: l.product.name,
         condition: l.label,
@@ -198,36 +188,66 @@ export default function CheckoutPage() {
                   <fieldset className="pickup-selector">
                     <legend>Kies je afhaalpunt</legend>
                     <p className="small muted" id="pickup-demo-notice">
-                      Echte afhaalpunten in Utrecht, getoond in deze demo. Er wordt geen pakket
-                      verstuurd of afhaling gereserveerd.
+                      Een vaste selectie van echte afhaalpunten, getoond in deze demo. Er wordt geen
+                      pakket verstuurd of afhaling gereserveerd.
                     </p>
-                    <div className="pickup-options">
-                      {pickupPoints.map((point) => (
-                        <label
-                          key={point.id}
-                          className={
-                            pickupId === point.id ? 'pickup-option selected' : 'pickup-option'
-                          }
-                        >
-                          <input
-                            type="radio"
-                            name="pickup"
-                            value={point.id}
-                            checked={pickupId === point.id}
-                            onChange={() => {
-                              setPickupId(point.id);
-                              setFormError('');
-                            }}
-                            aria-describedby="pickup-demo-notice"
-                            required
-                          />
-                          <span>
-                            <b>{point.name}</b>
-                            <small>{point.address}</small>
-                          </span>
-                        </label>
-                      ))}
-                    </div>
+                    <label className="pickup-province" htmlFor="pickup-province">
+                      1. Kies je provincie
+                      <select
+                        id="pickup-province"
+                        name="province"
+                        value={province}
+                        onChange={(event) => {
+                          setProvince(event.target.value);
+                          setPickupId('');
+                          setFormError('');
+                        }}
+                        required
+                      >
+                        <option value="">Selecteer een provincie</option>
+                        {provinces.map((name) => (
+                          <option key={name} value={name}>
+                            {name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {province ? (
+                      <div className="pickup-options">
+                        <p className="small">
+                          <b>2. Kies je afhaalpunt in {province}</b>
+                        </p>
+                        {availablePoints.map((point) => (
+                          <label
+                            key={point.id}
+                            className={
+                              pickupId === point.id ? 'pickup-option selected' : 'pickup-option'
+                            }
+                          >
+                            <input
+                              type="radio"
+                              name="pickup"
+                              value={point.id}
+                              checked={pickupId === point.id}
+                              onChange={() => {
+                                setPickupId(point.id);
+                                setFormError('');
+                              }}
+                              aria-describedby="pickup-demo-notice"
+                              required
+                            />
+                            <span>
+                              <b>{point.name}</b>
+                              <small>{point.address}</small>
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="small muted">
+                        Kies eerst een provincie om de afhaalpunten te bekijken.
+                      </p>
+                    )}
                   </fieldset>
                 )}
               </section>
