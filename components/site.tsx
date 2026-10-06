@@ -127,8 +127,7 @@ export function Footer() {
           </address>
           <span>KvK: {company.kvk}</span>
           <span>Btw-id: {company.vat}</span>
-          <span>E-mail: {company.email}</span>
-          <small>Voorbeeldgegevens · Dit adres en e-mailadres zijn niet in gebruik.</small>
+          <a href={`mailto:${company.email}`}>E-mail: {company.email}</a>
         </div>
       </div>
       <div className="container footer-bottom">© 2026 Shopesto · Demo webshop</div>

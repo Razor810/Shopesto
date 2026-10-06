@@ -1,11 +1,11 @@
-// Voorbeeldgegevens: vervang deze voordat Shopesto echte bestellingen aanneemt.
+// Centrale bedrijfsgegevens voor de footer en contactpagina.
 export const company = {
   name: 'Shopesto',
-  street: 'Voorbeeldstraat 1',
-  postalCode: '1234 AB',
-  city: 'Voorbeeldstad',
+  street: 'Gessel 57',
+  postalCode: '3454 MZ',
+  city: 'Utrecht',
   country: 'Nederland',
-  kvk: '00000000',
-  vat: 'NL000000000B00',
-  email: 'info@shopesto.example',
+  kvk: '98938010',
+  vat: 'NL868711743B01',
+  email: 'info@shopesto.com',
 };

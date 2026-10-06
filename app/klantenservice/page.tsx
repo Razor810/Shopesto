@@ -12,8 +12,7 @@ export default function CustomerService() {
         <span className="eyebrow">We helpen je op weg</span>
         <h1>Klantenservice</h1>
         <p className="notice">
-          Shopesto is een demo. Bestellingen worden niet betaald of verzonden. De contactgegevens
-          zijn voorbeelden.
+          Shopesto is een demo. Bestellingen worden niet betaald of verzonden.
         </p>
         <nav className="service-links" aria-label="Klantenservice onderwerpen">
           <a href="#contact">Contact</a>
@@ -26,13 +25,10 @@ export default function CustomerService() {
             Een vraag over een product? Vermeld de productnaam en de conditie waar je naar kijkt.
           </p>
           <p>
-            <b>Voorbeeld e-mailadres:</b> {company.email}
+            <b>E-mail:</b> <a href={`mailto:${company.email}`}>{company.email}</a>
           </p>
           <p>
             {company.street}, {company.postalCode} {company.city}
-          </p>
-          <p className="muted">
-            Dit e-mailadres is nog niet in gebruik. Er is momenteel geen actieve klantenservice.
           </p>
         </section>
         <section id="verzending">
