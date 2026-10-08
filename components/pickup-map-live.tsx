@@ -253,9 +253,9 @@ export function PickupMapLive({
       <div ref={container} className="pickup-map" aria-label="Kaart met afhaalpunten" />
       <p className="small pickup-map-status" role="status">
         {error
-          ? 'Live punten tijdelijk niet beschikbaar; je ziet de beperkte demoselectie.'
+           ? 'Afhaalpunten tijdelijk niet beschikbaar; je ziet de beperkte demoselectie.'
           : loading && usingFallback
-            ? 'Live afhaalpunten laden; tijdelijk zie je de demoselectie.'
+             ? 'Afhaalpunten laden; tijdelijk zie je de demoselectie.'
             : `${points.length} ${usingFallback ? 'demopunten' : 'OpenStreetMap-punten'} in dit kaartgebied.`}
       </p>
       {selected && dismissedId !== selected.id && (
