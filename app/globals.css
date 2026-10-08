@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 @import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
 
 :root {
   --ink: #14281f;
@@ -984,6 +985,51 @@ em {
 .pickup-option small {
   color: var(--muted);
   line-height: 1.5;
+}
+.pickup-map-wrap {
+  position: relative;
+  margin-top: 12px;
+}
+.pickup-map {
+  width: 100%;
+  height: min(55vh, 440px);
+  min-height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  z-index: 0;
+}
+.pickup-map-pin {
+  background: transparent;
+  border: 0;
+}
+.pickup-map-pin-inner {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border: 3px solid white;
+  border-radius: 50% 50% 50% 0;
+  background: var(--green);
+  box-shadow: 0 2px 8px #0006;
+  transform: rotate(-45deg);
+}
+.pickup-map-pin-inner.is-selected {
+  background: #d35b32;
+  box-shadow:
+    0 0 0 4px #fff9,
+    0 2px 8px #0006;
+}
+.pickup-map-selection {
+  position: absolute;
+  z-index: 500;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 2px 12px #0003;
 }
 
 .filter-toggle {

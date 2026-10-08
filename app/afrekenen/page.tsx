@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { ProductVisual } from '@/components/product-visual';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/site';
 import { useCart } from '@/components/cart-provider';
 import { getLines, DemoOrder, totals } from '@/lib/order';
 import { euros } from '@/lib/store';
 import { provinces, pickupPoints } from '@/lib/pickup-points';
+import { PickupMap } from '@/components/pickup-map';
 const shippingOptions = [
   { id: 'std', label: 'Standaard bezorging', sub: 'Levering op het opgegeven adres' },
   { id: 'eve', label: 'Avondbezorging', sub: 'Levering in de avond' },
@@ -32,10 +33,13 @@ export default function CheckoutPage() {
   const [searchError, setSearchError] = useState('');
   const [province, setProvince] = useState('');
   const [pickupId, setPickupId] = useState('');
-  const availablePoints =
-    pickupMode === 'postcode'
-      ? searchResult?.points || []
-      : pickupPoints.filter((point) => point.province === province);
+  const availablePoints = useMemo(
+    () =>
+      pickupMode === 'postcode'
+        ? searchResult?.points || []
+        : pickupPoints.filter((point) => point.province === province),
+    [pickupMode, searchResult, province],
+  );
   async function searchPickupPoints() {
     setPickupId('');
     setSearchResult(null);
@@ -79,7 +83,9 @@ export default function CheckoutPage() {
     }
     const pickupPoint = availablePoints.find((point) => point.id === pickupId);
     if (shipping === 'pick' && !pickupPoint) {
-      setFormError('Zoek op postcode of kies een provincie en selecteer daarna een afhaalpunt.');
+      setFormError(
+        'Zoek op postcode of kies een provincie en selecteer daarna een pin op de kaart.',
+      );
       return;
     }
     const name = String(form.get('first') || '');
@@ -317,51 +323,24 @@ export default function CheckoutPage() {
                       </label>
                     )}
                     {availablePoints.length > 0 ? (
-                      <div className="pickup-options">
+                      <>
                         <p className="small">
                           <b>
                             {pickupMode === 'postcode'
                               ? `Afhaalpunten nabij ${searchResult?.postcode} (${searchResult?.city})`
-                              : `2. Kies je afhaalpunt in ${province}`}
+                              : `Afhaalpunten in ${province}`}
                           </b>
+                          {' · '}Klik op een pin om je afhaalpunt te kiezen.
                         </p>
-                        {availablePoints.map((point) => (
-                          <label
-                            key={point.id}
-                            className={
-                              pickupId === point.id ? 'pickup-option selected' : 'pickup-option'
-                            }
-                          >
-                            <input
-                              type="radio"
-                              name="pickup"
-                              value={point.id}
-                              checked={pickupId === point.id}
-                              onChange={() => {
-                                setPickupId(point.id);
-                                setFormError('');
-                              }}
-                              aria-describedby="pickup-demo-notice"
-                              required
-                            />
-                            <span>
-                              <b>{point.name}</b>
-                              <small>{point.address}</small>
-                              {'distance' in point && typeof point.distance === 'number' && (
-                                <small>
-                                  <b>
-                                    {point.distance.toLocaleString('nl-NL', {
-                                      minimumFractionDigits: 1,
-                                      maximumFractionDigits: 1,
-                                    })}{' '}
-                                    km hemelsbreed
-                                  </b>
-                                </small>
-                              )}
-                            </span>
-                          </label>
-                        ))}
-                      </div>
+                        <PickupMap
+                          points={availablePoints}
+                          selectedId={pickupId}
+                          onSelect={(id) => {
+                            setPickupId(id);
+                            setFormError('');
+                          }}
+                        />
+                      </>
                     ) : (
                       <p className="small muted">
                         {pickupMode === 'postcode'
