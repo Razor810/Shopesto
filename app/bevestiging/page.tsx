@@ -54,6 +54,11 @@ export default function ConfirmationPage() {
               <div className="notice">
                 <b>Gekozen afhaalpunt</b>
                 <p>{order.pickupPoint}</p>
+                {order.pickupPointMapUrl && (
+                  <a href={order.pickupPointMapUrl} target="_blank" rel="noopener noreferrer">
+                    Bekijk pinlocatie op de kaart
+                  </a>
+                )}
               </div>
             )}
           </>

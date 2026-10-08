@@ -998,25 +998,15 @@ em {
   border-radius: 14px;
   z-index: 0;
 }
+.pickup-map-status {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
 .pickup-map-pin {
-  background: transparent;
-  border: 0;
+  filter: drop-shadow(0 2px 3px #0008);
 }
-.pickup-map-pin-inner {
-  display: block;
-  width: 28px;
-  height: 28px;
-  border: 3px solid white;
-  border-radius: 50% 50% 50% 0;
-  background: var(--green);
-  box-shadow: 0 2px 8px #0006;
-  transform: rotate(-45deg);
-}
-.pickup-map-pin-inner.is-selected {
-  background: #d35b32;
-  box-shadow:
-    0 0 0 4px #fff9,
-    0 2px 8px #0006;
+.pickup-map-pin.is-selected {
+  filter: drop-shadow(0 0 5px #d35b32) drop-shadow(0 2px 3px #0008);
 }
 .pickup-map-selection {
   position: absolute;
@@ -1026,10 +1016,30 @@ em {
   left: 12px;
   display: grid;
   gap: 3px;
-  padding: 12px 14px;
+  padding: 12px 48px 12px 14px;
   border-radius: 10px;
   background: white;
   box-shadow: 0 2px 12px #0003;
+}
+.pickup-map-selection-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+.pickup-map-selection-close:hover,
+.pickup-map-selection-close:focus-visible {
+  background: var(--soft);
 }
 
 .filter-toggle {
