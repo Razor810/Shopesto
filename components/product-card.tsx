@@ -27,7 +27,6 @@ export function ProductCard({
           <ProductVisual id={product.id} name={product.name} />
         )}
         <span className="photo-badge">{conditionLabels[c]}</span>
-        <span className="discount">−{discount(offer.price, product.old)}%</span>
       </Link>
       <div className="card-copy">
         <div className="meta">
@@ -42,6 +41,7 @@ export function ProductCard({
         <div className="price">
           <strong>{euros(offer.price)}</strong>
           <del>{euros(product.old)}</del>
+          <span className="discount inline">−{discount(offer.price, product.old)}%</span>
         </div>
         <span className="muted small">
           {Object.keys(product.offers).length > 1
