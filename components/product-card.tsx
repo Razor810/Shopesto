@@ -4,6 +4,7 @@ import { Condition, Product, conditionLabels, discount, euros } from '@/lib/stor
 import { useCart } from './cart-provider';
 import { ProductVisual } from './product-visual';
 import { ProductSlideshow } from './product-slideshow';
+import { FavoriteButton } from './favorite-button';
 export function ProductCard({
   product,
   condition,
@@ -18,6 +19,7 @@ export function ProductCard({
   const offer = product.offers[c]!;
   return (
     <article className="product-card">
+      <FavoriteButton id={product.id} name={product.name} className="card-favorite" />
       <Link href={`/product/${product.id}?c=${c}`} className="photo">
         {autoSlide ? (
           <ProductSlideshow id={product.id} name={product.name} />

@@ -1,0 +1,133 @@
+/* Favorieten */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.favorites-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 7px 9px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.favorites-link:hover,
+.favorites-link:focus-visible {
+  background: #e3f1e7;
+}
+
+.favorites-link svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.favorites-link b {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #e3f1e7;
+  font-size: 12px;
+}
+
+.product-card {
+  position: relative;
+}
+
+.favorite-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px #173d2d20;
+  cursor: pointer;
+}
+
+.favorite-button svg {
+  width: 21px;
+  height: 21px;
+}
+
+.favorite-button:hover,
+.favorite-button:focus-visible,
+.favorite-button.is-active {
+  color: #a22e48;
+  border-color: #e9b8c4;
+  background: #fff2f5;
+}
+
+.favorite-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.favorite-button:disabled {
+  cursor: wait;
+}
+
+.card-favorite {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  right: 20px;
+}
+
+.detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.favorites-main {
+  padding-top: 28px;
+  padding-bottom: 72px;
+  min-height: 55vh;
+}
+
+.favorites-main > p {
+  margin: 10px 0 26px;
+}
+
+@media (max-width: 900px) {
+  .header-main .header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions {
+    gap: 3px;
+  }
+
+  .favorites-label {
+    display: none;
+  }
+
+  .favorites-link {
+    gap: 3px;
+    padding: 6px 3px;
+  }
+
+  .favorites-link b {
+    min-width: 20px;
+    height: 20px;
+  }
+}

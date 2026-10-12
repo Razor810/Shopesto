@@ -17,6 +17,7 @@ import { Header, Footer } from './site';
 import { ProductCard } from './product-card';
 import { ProductGallery } from './product-gallery';
 import { useCart } from './cart-provider';
+import { FavoriteButton } from './favorite-button';
 export function ProductDetail({ product: p }: { product: Product }) {
   const params = useSearchParams();
   const router = useRouter();
@@ -40,7 +41,10 @@ export function ProductDetail({ product: p }: { product: Product }) {
             <span className="eyebrow">
               {p.cat} · {p.sub}
             </span>
-            <h1>{p.name}</h1>
+            <div className="detail-heading">
+              <h1>{p.name}</h1>
+              <FavoriteButton id={p.id} name={p.name} />
+            </div>
             <div className="rating">
               ★ {p.rating} <span className="muted">({p.reviews} beoordelingen)</span>
             </div>

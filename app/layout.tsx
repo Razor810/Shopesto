@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { CartProvider } from '@/components/cart-provider';
+import { FavoritesProvider } from '@/components/favorites-provider';
 import './globals.css';
+import './favorites.css';
 const geist = localFont({
   src: './fonts/geist-latin.woff2',
   variable: '--font-geist',
@@ -20,7 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="nl">
       <body className={`${geist.variable} ${mono.variable}`}>
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          <FavoritesProvider>{children}</FavoritesProvider>
+        </CartProvider>
       </body>
     </html>
   );

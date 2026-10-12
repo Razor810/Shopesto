@@ -5,8 +5,10 @@ import { FormEvent, useState } from 'react';
 import { categories, categoryHref } from '@/lib/store';
 import { company } from '@/lib/company';
 import { useCart } from './cart-provider';
+import { useFavorites } from './favorites-provider';
 export function Header({ compact = false }: { compact?: boolean }) {
   const { count } = useCart();
+  const { ids } = useFavorites();
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const router = useRouter();
@@ -51,28 +53,49 @@ export function Header({ compact = false }: { compact?: boolean }) {
               <span aria-hidden="true">{menuOpen ? '×' : '☰'}</span>
             </button>
           )}
-          <Link
-            className="cart-link"
-            href="/winkelmand"
-            aria-label={`Winkelmand, ${count} producten`}
-          >
-            <svg
-              className="cart-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          <div className="header-actions">
+            <Link
+              className="favorites-link"
+              href="/favorieten"
+              aria-label={`Favorieten, ${ids.length} producten`}
             >
-              <path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6L22 7H6" />
-              <circle cx="10" cy="20" r="1" />
-              <circle cx="18" cy="20" r="1" />
-            </svg>
-            <span className="cart-label">Winkelmand</span>
-            <b>{count}</b>
-          </Link>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z" />
+              </svg>
+              <span className="favorites-label">Favorieten</span>
+              <b>{ids.length}</b>
+            </Link>
+            <Link
+              className="cart-link"
+              href="/winkelmand"
+              aria-label={`Winkelmand, ${count} producten`}
+            >
+              <svg
+                className="cart-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6L22 7H6" />
+                <circle cx="10" cy="20" r="1" />
+                <circle cx="18" cy="20" r="1" />
+              </svg>
+              <span className="cart-label">Winkelmand</span>
+              <b>{count}</b>
+            </Link>
+          </div>
         </div>
         {!compact && (
           <nav id="shopesto-nav" className={`category-nav container${menuOpen ? ' is-open' : ''}`}>
