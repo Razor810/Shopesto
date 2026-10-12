@@ -12,7 +12,7 @@ export function ProductSlideshow({ id, name }: { id: string; name: string }) {
         <ProductVisual id={id} name={name} />
       </span>
       <Image
-        className="slideshow-overview"
+        className={`slideshow-overview${funko ? ' funko-photo' : ''}`}
         src={
           funko ? funko.detailImage : id === 'steelstofzuiger'
             ? '/products/detail/steelstofzuiger-handheld.webp'

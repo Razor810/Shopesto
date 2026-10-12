@@ -36,7 +36,7 @@ export function ProductGallery({ product, condition }: { product: Product; condi
           <ProductVisual id={product.id} name={product.name} />
         ) : (
           <Image
-            className="gallery-image"
+            className={`gallery-image${funko ? ' funko-photo' : ''}`}
             src={overviewSrc}
             alt={`${funko ? 'Productfoto' : 'Illustratie'}: ${overviewLabel}`}
             fill
@@ -78,7 +78,7 @@ export function ProductGallery({ product, condition }: { product: Product; condi
           aria-label={`Bekijk overzicht: ${overviewLabel}`}
           aria-pressed={active === 1}
         >
-          <Image src={overviewSrc} alt="" fill sizes="80px" />
+          <Image className={funko ? 'funko-photo' : undefined} src={overviewSrc} alt="" fill sizes="80px" />
         </button>
         <span className="gallery-caption" aria-live="polite">
           {active === 0 ? `1 / 2 · ${funko ? 'Figuur' : 'Product dichtbij'}` : `2 / 2 · ${overviewLabel}`}

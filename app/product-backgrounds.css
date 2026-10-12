@@ -1,0 +1,18 @@
+/* The existing product illustrations already use this pale green background.
+   Use the same surface behind transparent Funko photos in every product view. */
+.product-card .photo,
+.cart-photo,
+.detail-gallery .detail-photo,
+.gallery-thumb {
+  background: #eaf5ec;
+}
+
+.product-visual {
+  background-color: #eaf5ec;
+}
+
+.slideshow-overview.funko-photo,
+.gallery-image.funko-photo,
+.gallery-thumb img.funko-photo {
+  object-fit: contain;
+}
