@@ -20,7 +20,7 @@ export const funkoProducts: Record<string, { image: string; detailImage: string;
       detailImage: '/products/detail/Lord-doom-box.png',
       source: 'https://funko.com/pop-lord-doom/91973.html',
     },
-    'Drake Maye': {
+    'drake-maye': {
       image: '/products/Drake-Maye.png',
       detailImage: '/products/detail/Drake-Maye-box.png',
       source: 'https://funko.com/pop-drake-maye-nfl-collection/93058.html',
