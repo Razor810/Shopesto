@@ -22,6 +22,7 @@ export default function CheckoutPage() {
   const cart = useCart(),
     router = useRouter();
   const [shipping, setShipping] = useState('std');
+  const [pickupCandidate, setPickupCandidate] = useState<OsmPickupPoint | null>(null);
   const [pickupPoint, setPickupPoint] = useState<OsmPickupPoint | null>(null);
   const [formError, setFormError] = useState('');
   const lines = getLines(cart.items),
@@ -37,7 +38,7 @@ export default function CheckoutPage() {
       return;
     }
     if (shipping === 'pick' && !pickupPoint) {
-      setFormError('Selecteer een afhaalpunt via een pin op de kaart.');
+      setFormError('Kies een pin op de kaart en bevestig daarna het afhaalpunt.');
       return;
     }
     const name = String(form.get('first') || '');
@@ -176,7 +177,14 @@ export default function CheckoutPage() {
                         type="radio"
                         name="shipping"
                         checked={shipping === x.id}
-                        onChange={() => setShipping(x.id)}
+                        onChange={() => {
+                          setShipping(x.id);
+                          setFormError('');
+                          if (x.id !== 'pick') {
+                            setPickupCandidate(null);
+                            setPickupPoint(null);
+                          }
+                        }}
                       />
                       <span>
                         <b>{x.label}</b>
@@ -198,14 +206,56 @@ export default function CheckoutPage() {
                       je pakket kan ontvangen. Er wordt geen pakket verstuurd of afhaling
                       gereserveerd.
                     </p>
-                    <p className="small">Klik op een pin om je afhaalpunt te kiezen.</p>
+                    <p className="small">
+                      Klik op een pin en bevestig daarna je keuze onder de kaart.
+                    </p>
                     <PickupMapLive
-                      selected={pickupPoint}
+                      selected={pickupCandidate}
                       onSelect={(point) => {
-                        setPickupPoint(point);
+                        setPickupCandidate(point);
+                        if (point?.id !== pickupPoint?.id) setPickupPoint(null);
                         setFormError('');
                       }}
                     />
+                    {pickupCandidate && !pickupPoint && (
+                      <div className="pickup-confirmation-choice">
+                        <b>{pickupCandidate.name}</b>
+                        <span>
+                          {pickupCandidate.address === 'Adres niet vermeld in OpenStreetMap'
+                            ? 'Adres niet bevestigd; bekijk de exacte pinlocatie op de kaart.'
+                            : pickupCandidate.address}
+                        </span>
+                        <button
+                          type="button"
+                          className="button"
+                          onClick={() => {
+                            setPickupPoint(pickupCandidate);
+                            setFormError('');
+                          }}
+                        >
+                          Bevestig dit afhaalpunt
+                        </button>
+                      </div>
+                    )}
+                    {pickupPoint && (
+                      <div className="pickup-confirmation-done" role="status">
+                        <b>✓ Afhaalpunt bevestigd voor deze demo-bestelling</b>
+                        <span>{pickupPoint.name}</span>
+                        <span>
+                          {pickupPoint.address === 'Adres niet vermeld in OpenStreetMap'
+                            ? 'Adres niet bevestigd; gebruik de exacte pinlocatie.'
+                            : pickupPoint.address}
+                        </span>
+                        <small>Er is geen pakket aangemeld of afhaling gereserveerd.</small>
+                        <button
+                          type="button"
+                          className="text-button"
+                          onClick={() => setPickupPoint(null)}
+                        >
+                          Kies een ander afhaalpunt
+                        </button>
+                      </div>
+                    )}
                   </fieldset>
                 )}
               </section>
@@ -253,6 +303,12 @@ export default function CheckoutPage() {
             <span>Bezorging</span>
             <b>{sum.shippingCost ? euros(sum.shippingCost) : 'Gratis'}</b>
           </div>
+          {shipping === 'pick' && pickupPoint && (
+            <div className="summary-row pickup-summary">
+              <span>Afhaalpunt voor deze demo</span>
+              <b>{pickupPoint.name}</b>
+            </div>
+          )}
           <div className="summary-total">
             <span>Totaal</span>
             <strong>{euros(sum.total)}</strong>

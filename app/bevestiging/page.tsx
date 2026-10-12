@@ -52,8 +52,9 @@ export default function ConfirmationPage() {
             </div>
             {order.pickupPoint && (
               <div className="notice">
-                <b>Gekozen afhaalpunt</b>
+                <b>Afhaalpunt gekozen voor deze demo</b>
                 <p>{order.pickupPoint}</p>
+                <p className="small muted">Er is geen pakket aangemeld of afhaling gereserveerd.</p>
                 {order.pickupPointMapUrl && (
                   <a href={order.pickupPointMapUrl} target="_blank" rel="noopener noreferrer">
                     Bekijk pinlocatie op de kaart

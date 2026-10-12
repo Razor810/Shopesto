@@ -268,7 +268,7 @@ export function PickupMapLive({
           >
             ×
           </button>
-          <b>Gekozen afhaalpunt: {selected.name}</b>
+          <b>Afhaalpunt op de kaart: {selected.name}</b>
           {selected.address !== 'Adres niet vermeld in OpenStreetMap' ? (
             <span>{selected.address}</span>
           ) : nearbyLookup?.id !== selected.id ? (

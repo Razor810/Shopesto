@@ -1,0 +1,44 @@
+.pickup-confirmation-choice,
+.pickup-confirmation-done {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  line-height: 1.45;
+}
+
+.pickup-confirmation-choice .button {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.pickup-confirmation-done {
+  border-color: #8cbea0;
+  background: #eef8f0;
+}
+
+.pickup-confirmation-done > b {
+  color: var(--green);
+}
+
+.pickup-confirmation-done small {
+  color: var(--muted);
+}
+
+.pickup-confirmation-done .text-button {
+  justify-self: start;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.pickup-summary {
+  align-items: baseline;
+}
+
+.pickup-summary b {
+  max-width: 60%;
+  text-align: right;
+}

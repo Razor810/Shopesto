@@ -4,6 +4,7 @@ import { CartProvider } from '@/components/cart-provider';
 import { FavoritesProvider } from '@/components/favorites-provider';
 import './globals.css';
 import './favorites.css';
+import './pickup-confirmation.css';
 const geist = localFont({
   src: './fonts/geist-latin.woff2',
   variable: '--font-geist',
