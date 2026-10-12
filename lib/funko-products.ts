@@ -1,0 +1,14 @@
+export const funkoProducts: Record<string, { image: string; source: string }> = {
+  'funko-batman': {
+    image: '/products/funko-batman.png',
+    source: 'https://funko.com/pop-batman-dc-new-classics/86369.html',
+  },
+  'funko-spiderman': {
+    image: '/products/funko-spiderman.png',
+    source: 'https://funko.com/pop-spider-man-brand-new-day/83963.html',
+  },
+  'funko-grogu': {
+    image: '/products/funko-grogu.png',
+    source: 'https://funko.com/pop-grogu-in-pram/90451.html',
+  },
+};

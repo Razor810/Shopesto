@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { funkoProducts } from '@/lib/funko-products';
 
 const imagePanels: Record<string, [number, string]> = {
   koptelefoon: [1, 'left top'],
@@ -27,19 +28,19 @@ const imagePanels: Record<string, [number, string]> = {
 
 export function ProductVisual({ id, name }: { id: string; name: string }) {
   const [sheet, position] = imagePanels[id] || [1, 'left top'];
-  const demoImage = id === 'funko-pop-figuur';
+  const funkoImage = funkoProducts[id]?.image;
   const style: CSSProperties = {
-    backgroundImage: demoImage
-      ? "url('/products/funko-pop-figuur.svg')"
+    backgroundImage: funkoImage
+      ? `url('${funkoImage}')`
       : `url('/products/sheet-${sheet}.webp')`,
-    backgroundPosition: demoImage ? 'center' : position,
-    backgroundSize: demoImage ? 'cover' : undefined,
+    backgroundPosition: funkoImage ? 'center' : position,
+    backgroundSize: funkoImage ? 'contain' : undefined,
   };
   return (
     <span
       className="product-visual"
       role="img"
-      aria-label={`Illustratie van ${name}`}
+      aria-label={`${funkoImage ? 'Productfoto' : 'Illustratie'} van ${name}`}
       style={style}
     />
   );

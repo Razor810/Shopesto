@@ -656,27 +656,65 @@
     ]
   },
   {
-    "id": "funko-pop-figuur",
-    "name": "Funko Pop! vinylfiguur (demo)",
+    "id": "funko-batman",
+    "name": "Funko Pop! Batman (DC New Classics)",
     "cat": "Speelgoed",
     "sub": "Verzamelfiguren",
-    "old": 24.99,
+    "old": 19.99,
     "rating": "0",
     "reviews": 0,
     "sold": 0,
     "primary": "new",
     "offers": {
       "new": {
-        "price": 19.99,
+        "price": 14.99,
         "stock": 5
       }
     },
-    "desc": "Voorbeeld van een Funko Pop! verzamelproduct. Het personage en de exacte uitvoering worden later gekozen. Afbeelding, prijs en voorraad zijn alleen voor deze demo.",
+    "desc": "Batman uit de DC New Classics-serie, Funko-artikel 86369 en doosnummer 598. Echte Funko-productfoto; prijs en voorraad zijn alleen demo-gegevens.",
     "specs": [
       ["Merk", "Funko"],
       ["Serie", "Pop!"],
-      ["Uitvoering", "Nog te bepalen"],
-      ["Conditie", "Nieuw (demo)"]
+      ["Uitvoering", "Batman (DC New Classics)"],
+      ["Funko-artikelnummer", "86369"]
+    ]
+  },
+  {
+    "id": "funko-spiderman",
+    "name": "Funko Pop! Spider-Man (Brand New Day)",
+    "cat": "Speelgoed",
+    "sub": "Verzamelfiguren",
+    "old": 19.99,
+    "rating": "0",
+    "reviews": 0,
+    "sold": 0,
+    "primary": "new",
+    "offers": { "new": { "price": 14.99, "stock": 5 } },
+    "desc": "Spider-Man uit de Brand New Day-serie, Funko-artikel 83963 en doosnummer 1586. Echte Funko-productfoto; prijs en voorraad zijn alleen demo-gegevens.",
+    "specs": [
+      ["Merk", "Funko"],
+      ["Serie", "Pop!"],
+      ["Uitvoering", "Spider-Man (Brand New Day)"],
+      ["Funko-artikelnummer", "83963"]
+    ]
+  },
+  {
+    "id": "funko-grogu",
+    "name": "Funko Pop! Grogu in Pram",
+    "cat": "Speelgoed",
+    "sub": "Verzamelfiguren",
+    "old": 19.99,
+    "rating": "0",
+    "reviews": 0,
+    "sold": 0,
+    "primary": "new",
+    "offers": { "new": { "price": 14.99, "stock": 5 } },
+    "desc": "Grogu in zijn zwevende kinderwagen uit Star Wars: The Mandalorian and Grogu, Funko-artikel 90451 en doosnummer 823. Echte Funko-productfoto; prijs en voorraad zijn alleen demo-gegevens.",
+    "specs": [
+      ["Merk", "Funko"],
+      ["Serie", "Pop!"],
+      ["Uitvoering", "Grogu in Pram"],
+      ["Funko-artikelnummer", "90451"]
     ]
   }
 ]

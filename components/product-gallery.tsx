@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import type { Condition, Product } from '@/lib/store';
 import { conditionLabels } from '@/lib/store';
+import { funkoProducts } from '@/lib/funko-products';
 import { ProductVisual } from './product-visual';
 
 const overviewLabels: Record<string, string> = {
@@ -21,13 +22,12 @@ const overviewLabels: Record<string, string> = {
 
 export function ProductGallery({ product, condition }: { product: Product; condition: Condition }) {
   const [active, setActive] = useState(0);
+  const funko = funkoProducts[product.id];
   const overviewLabel = overviewLabels[product.id] ?? `${product.name} van een andere kant`;
   const overviewSrc =
     product.id === 'steelstofzuiger'
       ? '/products/detail/steelstofzuiger-handheld.webp'
-      : product.id === 'funko-pop-figuur'
-        ? '/products/detail/funko-pop-figuur.svg'
-        : `/products/detail/${product.id}.webp?v=2`;
+      : `/products/detail/${product.id}.webp?v=2`;
 
   return (
     <div className="detail-gallery">
@@ -44,22 +44,22 @@ export function ProductGallery({ product, condition }: { product: Product; condi
           />
         )}
         <span className="photo-badge">{conditionLabels[condition]}</span>
-        <button
+        {!funko && <button
           type="button"
           className="gallery-arrow gallery-arrow-prev"
           onClick={() => setActive((active + 1) % 2)}
           aria-label="Vorige afbeelding"
         >
           ←
-        </button>
-        <button
+        </button>}
+        {!funko && <button
           type="button"
           className="gallery-arrow gallery-arrow-next"
           onClick={() => setActive((active + 1) % 2)}
           aria-label="Volgende afbeelding"
         >
           →
-        </button>
+        </button>}
       </div>
       <div className="gallery-thumbnails" role="group" aria-label="Productafbeeldingen">
         <button
@@ -71,7 +71,7 @@ export function ProductGallery({ product, condition }: { product: Product; condi
         >
           <ProductVisual id={product.id} name={product.name} />
         </button>
-        <button
+        {!funko && <button
           type="button"
           className={`gallery-thumb ${active === 1 ? 'is-active' : ''}`}
           onClick={() => setActive(1)}
@@ -79,13 +79,13 @@ export function ProductGallery({ product, condition }: { product: Product; condi
           aria-pressed={active === 1}
         >
           <Image src={overviewSrc} alt="" fill sizes="80px" />
-        </button>
+        </button>}
         <span className="gallery-caption" aria-live="polite">
-          {active === 0 ? '1 / 2 · Product dichtbij' : `2 / 2 · ${overviewLabel}`}
+          {funko ? 'Productfoto van Funko' : active === 0 ? '1 / 2 · Product dichtbij' : `2 / 2 · ${overviewLabel}`}
         </span>
       </div>
       <p className="gallery-disclaimer">
-        Illustraties van demo-producten; geen exacte merkmodellen.
+        {funko ? <>Foto: <a href={funko.source} target="_blank" rel="noopener noreferrer">Funko</a>. Prijs en voorraad zijn demo-gegevens.</> : 'Illustraties van demo-producten; geen exacte merkmodellen.'}
       </p>
     </div>
   );
