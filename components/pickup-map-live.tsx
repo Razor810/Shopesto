@@ -35,7 +35,7 @@ export function PickupMapLive({
   onSelect,
 }: {
   selected: OsmPickupPoint | null;
-  onSelect: (point: OsmPickupPoint) => void;
+  onSelect: (point: OsmPickupPoint | null) => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
@@ -46,12 +46,53 @@ export function PickupMapLive({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [usingFallback, setUsingFallback] = useState(true);
+  const [carrierFilter, setCarrierFilter] = useState<'postnl' | 'all'>('postnl');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<OsmPickupPoint[]>([]);
+  const [searchMessage, setSearchMessage] = useState('');
+  const [searchLoading, setSearchLoading] = useState(false);
   const [dismissedId, setDismissedId] = useState<string | null>(null);
   const [nearbyLookup, setNearbyLookup] = useState<{
     id: string;
     address?: string;
     distance?: number;
   } | null>(null);
+  const visiblePointCount = points.filter(
+    (point) => carrierFilter === 'all' || point.carrier.toLowerCase().includes('postnl'),
+  ).length;
+  const searchPickupPoints = async () => {
+    const query = searchQuery.trim();
+    if (query.length < 3) {
+      setSearchMessage('Vul minimaal 3 tekens in.');
+      return;
+    }
+
+    setSearchLoading(true);
+    setSearchResults([]);
+    setSearchMessage('');
+    try {
+      const params = new URLSearchParams({ q: query, carrier: carrierFilter });
+      const response = await fetch(`/api/osm-pickup-points?${params}`);
+      const data: { points?: OsmPickupPoint[]; total?: number; error?: string } =
+        await response.json();
+      if (!response.ok) throw new Error(data.error || 'Zoeken is niet gelukt.');
+      const results = data.points ?? [];
+      setSearchResults(results);
+      setSearchMessage(
+        results.length
+          ? `${data.total ?? results.length} afhaalpunten gevonden${
+              (data.total ?? results.length) > results.length
+                ? `; de eerste ${results.length} worden getoond`
+                : ''
+            }.`
+          : 'Geen afhaalpunten gevonden. Controleer postcode of plaatsnaam.',
+      );
+    } catch (reason) {
+      setSearchMessage(reason instanceof Error ? reason.message : 'Zoeken is niet gelukt.');
+    } finally {
+      setSearchLoading(false);
+    }
+  };
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -185,6 +226,9 @@ export function PickupMapLive({
         currentMarkers.clear();
         const groups = new Map<string, OsmPickupPoint[]>();
         for (const point of points) {
+          if (carrierFilter === 'postnl' && !point.carrier.toLowerCase().includes('postnl')) {
+            continue;
+          }
           const position = leafletMap.project(
             [point.latitude, point.longitude],
             leafletMap.getZoom(),
@@ -246,17 +290,116 @@ export function PickupMapLive({
       for (const marker of currentMarkers.values()) marker.remove();
       currentMarkers.clear();
     };
-  }, [points]);
+  }, [carrierFilter, points]);
 
   return (
     <div className="pickup-map-wrap">
+      <label className="pickup-map-filter">
+        <span>Vervoerder</span>
+        <select
+          value={carrierFilter}
+          disabled={usingFallback}
+          onChange={(event) => {
+            const nextFilter = event.currentTarget.value === 'all' ? 'all' : 'postnl';
+            setCarrierFilter(nextFilter);
+            setSearchResults([]);
+            setSearchMessage('');
+            if (
+              nextFilter === 'postnl' &&
+              selected &&
+              !selected.carrier.toLowerCase().includes('postnl')
+            ) {
+              setDismissedId(null);
+              onSelect(null);
+            }
+          }}
+        >
+          <option value="postnl">PostNL</option>
+          <option value="all">Alle vervoerders</option>
+        </select>
+      </label>
+      <div className="pickup-map-search" role="search">
+        <label htmlFor="pickup-point-search">Zoek op plaats of postcode</label>
+        <div className="pickup-map-search-controls">
+          <input
+            id="pickup-point-search"
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.currentTarget.value)}
+            placeholder="Bijv. 1234 AB of Utrecht"
+            autoComplete="postal-code"
+            minLength={3}
+            maxLength={100}
+            disabled={usingFallback || searchLoading}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                void searchPickupPoints();
+              }
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => void searchPickupPoints()}
+            disabled={usingFallback || searchLoading || searchQuery.trim().length < 3}
+          >
+            {searchLoading ? 'Zoeken...' : 'Zoek'}
+          </button>
+        </div>
+      </div>
+      {searchMessage && (
+        <p className="small pickup-map-search-message" role="status">
+          {searchMessage}
+        </p>
+      )}
+      {searchResults.length > 0 && (
+        <ul className="pickup-map-search-results" aria-label="Zoekresultaten afhaalpunten">
+          {searchResults.map((point) => (
+            <li key={point.id}>
+              <div className="pickup-map-search-result">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchResults([]);
+                    setSearchMessage('');
+                    setDismissedId(null);
+                    onSelectRef.current(point);
+                    map.current?.setView(
+                      [point.latitude, point.longitude],
+                      Math.max(map.current.getZoom(), 14),
+                    );
+                  }}
+                >
+                  <span>
+                    <b>{point.name}</b>
+                    <small>
+                      {point.address === 'Adres niet vermeld in OpenStreetMap'
+                        ? `Geen adres in OpenStreetMap · pin ${point.latitude.toFixed(5)}, ${point.longitude.toFixed(5)}`
+                        : point.address}
+                    </small>
+                  </span>
+                  <small>{point.carrier}</small>
+                </button>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${point.latitude}%2C${point.longitude}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open exacte kaartpin voor ${point.name}`}
+                >
+                  Exacte pin
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
       <div ref={container} className="pickup-map" aria-label="Kaart met afhaalpunten" />
       <p className="small pickup-map-status" role="status">
         {error
-           ? 'Afhaalpunten tijdelijk niet beschikbaar; je ziet de beperkte demoselectie.'
+          ? 'Afhaalpunten tijdelijk niet beschikbaar; je ziet de beperkte demoselectie.'
           : loading && usingFallback
-             ? 'Afhaalpunten laden; tijdelijk zie je de demoselectie.'
-            : `${points.length} ${usingFallback ? 'demopunten' : 'OpenStreetMap-punten'} in dit kaartgebied.`}
+            ? 'Afhaalpunten laden; tijdelijk zie je de demoselectie.'
+            : `${visiblePointCount} ${usingFallback ? 'demopunten' : carrierFilter === 'postnl' ? 'PostNL-punten' : 'OpenStreetMap-punten (alle vervoerders)'} in dit kaartgebied.`}
       </p>
       {selected && dismissedId !== selected.id && (
         <div className="pickup-map-selection" role="status">

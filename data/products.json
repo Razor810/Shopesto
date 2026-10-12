@@ -716,5 +716,24 @@
       ["Uitvoering", "Grogu in Pram"],
       ["Funko-artikelnummer", "90451"]
     ]
+  },
+  {
+    "id": "Lord-Doom",
+    "name": "Funko Pop! Lord Doom",
+    "cat": "Speelgoed",
+    "sub": "Verzamelfiguren",
+    "old": 19.99,
+    "rating": "0",
+    "reviews": 0,
+    "sold": 0,
+    "primary": "new",
+    "offers": { "new": { "price": 14.99, "stock": 5 } },
+    "desc": "Lord Doom uit de Doomsday, Funko-artikel 91973 en doosnummer 1643. Echte Funko-productfoto; prijs en voorraad zijn alleen demo-gegevens.",
+    "specs": [
+      ["Merk", "Funko"],
+      ["Serie", "Pop!"],
+      ["Uitvoering", "Lord Doom uit Doomsday"],
+      ["Funko-artikelnummer", "91973"]
+    ]
   }
 ]

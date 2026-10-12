@@ -153,7 +153,7 @@ export function Footer() {
           <a href={`mailto:${company.email}`}>E-mail: {company.email}</a>
         </div>
       </div>
-      <div className="container footer-bottom">© 2026 Shopesto · Demo webshop</div>
+      <div className="container footer-bottom">© 2026 Shopesto</div>
     </footer>
   );
 }

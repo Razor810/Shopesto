@@ -5,6 +5,11 @@ import type { Map as LeafletMap, Marker } from 'leaflet';
 import type { pickupPoints } from '@/lib/pickup-points';
 
 type Point = (typeof pickupPoints)[number] & { distance?: number };
+const pinUrl =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="42" viewBox="0 0 32 42"><path d="M16 1C7.7 1 1 7.7 1 16c0 11 15 25 15 25s15-14 15-25C31 7.7 24.3 1 16 1Z" fill="#1e5b43" stroke="white" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="white"/></svg>',
+  );
 
 export function PickupMap({
   points,
@@ -45,9 +50,9 @@ export function PickupMap({
         const position = L.latLng(point.latitude, point.longitude);
         bounds.extend(position);
         const marker = L.marker(position, {
-          icon: L.divIcon({
-            className: 'pickup-map-pin',
-            html: `<span class="pickup-map-pin-inner${point.id === selectedIdRef.current ? ' is-selected' : ''}"></span>`,
+          icon: L.icon({
+            iconUrl: pinUrl,
+            className: `pickup-map-pin${point.id === selectedIdRef.current ? ' is-selected' : ''}`,
             iconSize: [32, 40],
             iconAnchor: [16, 40],
           }),
@@ -70,7 +75,7 @@ export function PickupMap({
 
   useEffect(() => {
     for (const [id, marker] of markers.current) {
-      marker.getElement()?.querySelector('.pickup-map-pin-inner')?.classList.toggle('is-selected', id === selectedId);
+      marker.getElement()?.classList.toggle('is-selected', id === selectedId);
     }
   }, [selectedId, points]);
 
