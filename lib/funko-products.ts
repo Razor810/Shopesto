@@ -25,4 +25,9 @@ export const funkoProducts: Record<string, { image: string; detailImage: string;
       detailImage: '/products/detail/Drake-Maye-box.png',
       source: 'https://funko.com/pop-drake-maye-nfl-collection/93058.html',
     },
+    'obi-wan': {
+      image: '/products/Obi-Wan.png',
+      detailImage: '/products/detail/Obi-Wan-box.png',
+      source: 'https://funko.com/pop-obi-wan/94253.html',
+    },
   };

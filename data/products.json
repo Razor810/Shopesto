@@ -754,5 +754,24 @@
       ["Uitvoering", "Drake Maye NFL collection"],
       ["Funko-artikelnummer", "93058"]
     ]
+  },
+  {
+    "id": "obi-wan",
+    "name": "Funko Pop! Obi-Wan Kenobi (Star Wars)",
+    "cat": "Speelgoed",
+    "sub": "Verzamelfiguren",
+    "old": 19.99,
+    "rating": "0",
+    "reviews": 0,
+    "sold": 0,
+    "primary": "new",
+    "offers": { "new": { "price": 14.99, "stock": 5 } },
+    "desc": "Obi-Wan Kenobi uit Star Wars, Funko-artikel 94253 en doosnummer 861. Echte Funko-productfoto; prijs en voorraad zijn alleen demo-gegevens.",
+    "specs": [
+      ["Merk", "Funko"],
+      ["Serie", "Pop!"],
+      ["Uitvoering", "Obi-Wan Kenobi (Star Wars)"],
+      ["Funko-artikelnummer", "94253"]
+    ]
   }
 ]
