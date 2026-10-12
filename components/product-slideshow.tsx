@@ -5,16 +5,16 @@ import { ProductVisual } from './product-visual';
 import { funkoProducts } from '@/lib/funko-products';
 
 export function ProductSlideshow({ id, name }: { id: string; name: string }) {
-  const funkoImage = funkoProducts[id]?.image;
+  const funko = funkoProducts[id];
   return (
-    <span className={`product-slideshow${funkoImage ? ' single-photo' : ''}`} role="img" aria-label={`${funkoImage ? 'Productfoto' : 'Illustraties'} van ${name}`}>
+    <span className="product-slideshow" role="img" aria-label={`${funko ? 'Productfoto’s' : 'Illustraties'} van ${name}`}>
       <span className="slideshow-closeup" aria-hidden="true">
         <ProductVisual id={id} name={name} />
       </span>
-      {!funkoImage && <Image
+      <Image
         className="slideshow-overview"
         src={
-          id === 'steelstofzuiger'
+          funko ? funko.detailImage : id === 'steelstofzuiger'
             ? '/products/detail/steelstofzuiger-handheld.webp'
             : `/products/detail/${id}.webp?v=2`
         }
@@ -22,7 +22,7 @@ export function ProductSlideshow({ id, name }: { id: string; name: string }) {
         fill
         sizes="(max-width: 720px) 100vw, 40vw"
         aria-hidden="true"
-      />}
+      />
     </span>
   );
 }
