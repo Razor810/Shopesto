@@ -32,7 +32,9 @@ export function ProductCard({
         <div className="meta">
           <span>{product.sub}</span>
           <span>
-            ★ {product.rating} ({product.reviews})
+            {product.reviews > 0
+              ? `★ ${product.rating} (${product.reviews})`
+              : 'Nog geen beoordelingen'}
           </span>
         </div>
         <Link href={`/product/${product.id}?c=${c}`} className="card-name">

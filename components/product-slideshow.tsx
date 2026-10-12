@@ -14,7 +14,9 @@ export function ProductSlideshow({ id, name }: { id: string; name: string }) {
         src={
           id === 'steelstofzuiger'
             ? '/products/detail/steelstofzuiger-handheld.webp'
-            : `/products/detail/${id}.webp?v=2`
+            : id === 'funko-pop-figuur'
+              ? '/products/detail/funko-pop-figuur.svg'
+              : `/products/detail/${id}.webp?v=2`
         }
         alt=""
         fill

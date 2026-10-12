@@ -75,7 +75,7 @@ export default function Home() {
           <div className="category-grid">
             {categories.map((cat, i) => (
               <Link href={categoryHref(cat)} className="category-tile" key={cat}>
-                <span className="category-icon">{['⌁', '✦', '◉', '♡', '⚒', '◌'][i]}</span>
+                <span className="category-icon">{['⌁', '✦', '◉', '♡', '⚒', '◌', '☆'][i]}</span>
                 <b>{cat}</b>
                 <span>{products.filter((p) => p.cat === cat).length} deals →</span>
               </Link>

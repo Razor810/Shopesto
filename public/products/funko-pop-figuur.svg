@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Illustratie van een verzamelpop voor de demo">
+  <defs>
+    <filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="#dcefe3"/>
+  <circle cx="640" cy="150" r="170" fill="#fff" opacity=".25"/>
+  <ellipse cx="395" cy="694" rx="230" ry="35" fill="#173d2d" opacity=".18" filter="url(#shadow)"/>
+  <path d="M267 525c17-40 64-65 133-65s116 25 133 65l32 151H235z" fill="#245e47" stroke="#173d2d" stroke-width="10"/>
+  <path d="M313 486l87 98 87-98" fill="none" stroke="#d9eee0" stroke-width="15" stroke-linecap="round"/>
+  <path d="M240 541c-32 9-48 51-43 95l28 31 51-14-8-100M560 541c32 9 48 51 43 95l-28 31-51-14 8-100" fill="#e1aa84" stroke="#70483b" stroke-width="8"/>
+  <path d="M310 654l-12 35h75l20-37M490 654l12 35h-75l-20-37" fill="#2b3036" stroke="#1d2429" stroke-width="8"/>
+  <rect x="196" y="134" width="408" height="385" rx="122" fill="#e7b18d" stroke="#70483b" stroke-width="11"/>
+  <path d="M196 308V258c0-89 73-151 180-151h52c106 0 176 62 176 151v56c-19-36-38-55-67-69-43 25-110 31-181 26-70-5-126 8-160 37z" fill="#303a38" stroke="#202b29" stroke-width="10"/>
+  <ellipse cx="307" cy="358" rx="37" ry="48" fill="#202a2d"/><ellipse cx="493" cy="358" rx="37" ry="48" fill="#202a2d"/>
+  <ellipse cx="296" cy="341" rx="10" ry="14" fill="#fff" opacity=".9"/><ellipse cx="482" cy="341" rx="10" ry="14" fill="#fff" opacity=".9"/>
+  <path d="M383 423q17 16 34 0" fill="none" stroke="#985b54" stroke-width="7" stroke-linecap="round"/>
+  <rect x="34" y="714" width="162" height="53" rx="26" fill="#fff" opacity=".92"/>
+  <text x="115" y="748" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#245c43">DEMO</text>
+</svg>

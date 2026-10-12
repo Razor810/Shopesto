@@ -46,7 +46,13 @@ export function ProductDetail({ product: p }: { product: Product }) {
               <FavoriteButton id={p.id} name={p.name} />
             </div>
             <div className="rating">
-              ★ {p.rating} <span className="muted">({p.reviews} beoordelingen)</span>
+              {p.reviews > 0 ? (
+                <>
+                  ★ {p.rating} <span className="muted">({p.reviews} beoordelingen)</span>
+                </>
+              ) : (
+                <span className="muted">Nog geen beoordelingen</span>
+              )}
             </div>
             <p>{p.desc}</p>
             <div className="detail-price">

@@ -654,5 +654,29 @@
       ["Warmhouden", "Ja"],
       ["Binnenpan", "Uitneembaar"]
     ]
+  },
+  {
+    "id": "funko-pop-figuur",
+    "name": "Funko Pop! vinylfiguur (demo)",
+    "cat": "Speelgoed",
+    "sub": "Verzamelfiguren",
+    "old": 24.99,
+    "rating": "0",
+    "reviews": 0,
+    "sold": 0,
+    "primary": "new",
+    "offers": {
+      "new": {
+        "price": 19.99,
+        "stock": 5
+      }
+    },
+    "desc": "Voorbeeld van een Funko Pop! verzamelproduct. Het personage en de exacte uitvoering worden later gekozen. Afbeelding, prijs en voorraad zijn alleen voor deze demo.",
+    "specs": [
+      ["Merk", "Funko"],
+      ["Serie", "Pop!"],
+      ["Uitvoering", "Nog te bepalen"],
+      ["Conditie", "Nieuw (demo)"]
+    ]
   }
 ]

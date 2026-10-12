@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Demo-verpakking van een verzamelpop">
+  <rect width="800" height="800" fill="#e7f4eb"/>
+  <ellipse cx="400" cy="720" rx="280" ry="35" fill="#173d2d" opacity=".12"/>
+  <rect x="160" y="72" width="480" height="630" rx="24" fill="#f9f9f0" stroke="#b6d2bf" stroke-width="10"/>
+  <path d="M160 96a24 24 0 0 1 24-24h432a24 24 0 0 1 24 24v100H160z" fill="#246448"/>
+  <text x="400" y="139" font-family="Arial,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#fff">VERZAMELFIGUUR</text>
+  <text x="400" y="178" font-family="Arial,sans-serif" font-size="22" text-anchor="middle" fill="#e2f2e7">VOORBEELDPRODUCT</text>
+  <rect x="198" y="220" width="404" height="375" rx="16" fill="#e4f3e9" stroke="#b3d3bf" stroke-width="8"/>
+  <path d="M286 516q26-58 114-58t114 58l18 53H268z" fill="#245e47"/>
+  <rect x="272" y="263" width="256" height="228" rx="78" fill="#e7b18d" stroke="#70483b" stroke-width="7"/>
+  <path d="M272 375v-40q0-85 105-85h45q106 0 106 85v40q-22-39-63-47-91 30-193 47z" fill="#303a38"/>
+  <ellipse cx="344" cy="404" rx="25" ry="33" fill="#202a2d"/><ellipse cx="456" cy="404" rx="25" ry="33" fill="#202a2d"/>
+  <circle cx="336" cy="392" r="7" fill="#fff"/><circle cx="448" cy="392" r="7" fill="#fff"/>
+  <path d="M389 453q11 10 22 0" fill="none" stroke="#985b54" stroke-width="5" stroke-linecap="round"/>
+  <rect x="160" y="615" width="480" height="87" rx="0" fill="#246448"/>
+  <text x="400" y="664" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">DEMO · MODEL NOG TE KIEZEN</text>
+</svg>

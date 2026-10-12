@@ -25,7 +25,9 @@ export function ProductGallery({ product, condition }: { product: Product; condi
   const overviewSrc =
     product.id === 'steelstofzuiger'
       ? '/products/detail/steelstofzuiger-handheld.webp'
-      : `/products/detail/${product.id}.webp?v=2`;
+      : product.id === 'funko-pop-figuur'
+        ? '/products/detail/funko-pop-figuur.svg'
+        : `/products/detail/${product.id}.webp?v=2`;
 
   return (
     <div className="detail-gallery">

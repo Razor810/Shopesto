@@ -23,6 +23,7 @@ export const categories = [
   'Verzorging',
   'Tuin & klussen',
   'Sport',
+  'Speelgoed',
 ];
 export const conditionLabels: Record<Condition, string> = {
   new: 'Nieuw',

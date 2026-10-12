@@ -27,9 +27,13 @@ const imagePanels: Record<string, [number, string]> = {
 
 export function ProductVisual({ id, name }: { id: string; name: string }) {
   const [sheet, position] = imagePanels[id] || [1, 'left top'];
+  const demoImage = id === 'funko-pop-figuur';
   const style: CSSProperties = {
-    backgroundImage: `url('/products/sheet-${sheet}.webp')`,
-    backgroundPosition: position,
+    backgroundImage: demoImage
+      ? "url('/products/funko-pop-figuur.svg')"
+      : `url('/products/sheet-${sheet}.webp')`,
+    backgroundPosition: demoImage ? 'center' : position,
+    backgroundSize: demoImage ? 'cover' : undefined,
   };
   return (
     <span
