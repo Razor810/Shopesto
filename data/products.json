@@ -735,5 +735,24 @@
       ["Uitvoering", "Lord Doom uit Doomsday"],
       ["Funko-artikelnummer", "91973"]
     ]
+  }, 
+  {
+    "id": "Drake Maye",
+    "name": "Funko Pop! Drake Maye NFL collection",
+    "cat": "Speelgoed",
+    "sub": "Verzamelfiguren",
+    "old": 19.99,
+    "rating": "0",
+    "reviews": 0,
+    "sold": 0,
+    "primary": "new",
+    "offers": { "new": { "price": 14.99, "stock": 5 } },
+    "desc": "Drake Maye uit de NFL collection, Funko-artikel 93058 en doosnummer 349. Echte Funko-productfoto; prijs en voorraad zijn alleen demo-gegevens.",
+    "specs": [
+      ["Merk", "Funko"],
+      ["Serie", "Pop!"],
+      ["Uitvoering", "Drake Maye NFL collection"],
+      ["Funko-artikelnummer", "93058"]
+    ]
   }
 ]
