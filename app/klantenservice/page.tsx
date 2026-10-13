@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Header, Footer } from '@/components/site';
 import { company } from '@/lib/company';
+import ShopestoContactForm from '@/components/ShopestoContactForm';
 
 export const metadata: Metadata = { title: 'Klantenservice | Shopesto' };
 
@@ -27,6 +28,8 @@ export default function CustomerService() {
           <p>
             <b>E-mail:</b> <a href={`mailto:${company.email}`}>{company.email}</a>
           </p>
+          <p>Je kunt ook direct via dit formulier een bericht sturen.</p>
+          <ShopestoContactForm />
           <p>
             {company.street}, {company.postalCode} {company.city}
           </p>

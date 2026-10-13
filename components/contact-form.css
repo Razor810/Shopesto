@@ -1,0 +1,23 @@
+.contact-form {
+  display: grid;
+  gap: 10px;
+  max-width: 620px;
+  margin-top: 24px;
+}
+
+.contact-form label { font-weight: 600; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d7ded7;
+  border-radius: 8px;
+  background: #fff;
+  color: #17251b;
+  font: inherit;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form .button { justify-self: start; margin-top: 8px; }
+.contact-form .button:disabled { opacity: .6; cursor: wait; }
+.contact-error { color: #a32525; }
+.contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
